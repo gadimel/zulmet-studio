@@ -1,0 +1,23 @@
+name: images
+on:
+  workflow_dispatch:
+    inputs:
+      config: { description: "image config", default: "samples/looks_sdxl.json" }
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: hf-sdxl-lightning-v1 }
+      - run: python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu && python3 -m pip install -q diffusers transformers accelerate safetensors huggingface_hub
+      - run: python3 scripts/gen_images.py "${{ github.event.inputs.config || 'samples/looks_sdxl.json' }}" images-out
+      - name: Save results on branch images-output
+        if: always()
+        run: |
+          git config user.name "zulmet-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan images-output
+          git rm -rq --cached . ; find . -mindepth 1 -maxdepth 1 ! -name images-out ! -name .git -exec rm -rf {} +
+          git add images-out && git commit -qm "images $(date -u +%F-%H%M)" && git push -f origin images-output

@@ -1,0 +1,10 @@
+{
+ "style": "cinematic film still, photorealistic, dark fantasy horror, volumetric fog, low-key lighting, 35mm, film grain, muted colors, highly detailed",
+ "looks": [
+  {"id": "A-kolge-rahib", "prompt": "tall hooded figure in black tattered robes, face hidden in total darkness, two faint glowing orange eyes inside the hood, ruined gothic cathedral, many melting candles on stone floor, smoke"},
+  {"id": "B-guzgudeki", "prompt": "cracked antique gold mirror in dark victorian room, inside the reflection a tall pale faceless ghostly figure with black hollow eyes, single candle, cold teal light, dust"},
+  {"id": "C-qedim-ruh", "prompt": "towering shadow creature with crown of twisted dead branches like antlers, body of black smoke, small glowing white eyes, dead misty forest at night, huge full moon behind"}
+ ],
+ "seeds": [7, 42],
+ "width": 768, "height": 1344, "steps": 8
+}
