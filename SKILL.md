@@ -47,7 +47,14 @@ as history; do not use it.
    a lying man's eyes squeeze shut and open again (`eyelids`), a clock's hands really move with the ticking
    (`clock`, the drawn hands are erased first), blood flows through the vessels of an anatomical drawing
    (`blood`), a man turns his head and breathes, an arm jabs, breath leaves the nose, curtains move, a shadow
-   creeps up a wall. Motions stay realistic and serious, never cartoonish. Before sending, compare two frames
+   creeps up a wall. Motions stay realistic and serious, never cartoonish.
+   **Only the moving part moves.** Each moving part (hand and forearm, head, chest, curtain) is cut out on
+   its own layer with a tight outline (`cut: "region"` with a hand-traced polygon, pivot on the joint), the
+   background behind it is filled once, and only that layer turns or breathes (`scripts/layers.py`). The
+   picture around a hand or head must never bend or wave. Eyes close with drawn lids inside the eye opening
+   only (`eyelids` with the upper and lower lid lines). Check: with camera and TV effect in mind, the
+   background next to a moving part must look exactly the same in every frame; look at enlarged frames of
+   the edges. Before sending, compare two frames
    from the start and the end of every scene: if the people look the same, the motion is too small.
 5. **Camera in scenes:** choose per shot: slow push-in, slow pull-out, slow pan, or still. Not every shot
    needs a move.
