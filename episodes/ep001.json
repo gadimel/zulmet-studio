@@ -1,0 +1,64 @@
+{
+ "id": "ep001",
+ "number": 1,
+ "title": "SİRR · 1",
+ "topic": "Səni yoran şey",
+ "lines": [
+  {
+   "text": "Bunu sənə heç kim deməyəcək.",
+   "pause": 0.9,
+   "fx": "hook"
+  },
+  {
+   "text": "Mən Zülmətəm.",
+   "pause": 0.7,
+   "fx": "name"
+  },
+  {
+   "text": "Min illərdir insanları izləyirəm.",
+   "pause": 0.8
+  },
+  {
+   "text": "Və gördüyüm ən böyük sirr budur.",
+   "pause": 1.0,
+   "fx": "reveal"
+  },
+  {
+   "text": "Səni ən çox yoran iş deyil.",
+   "pause": 0.6
+  },
+  {
+   "text": "Gecələr başında təkrar-təkrar qurduğun söhbətlərdir.",
+   "pause": 0.5
+  },
+  {
+   "text": "Heç vaxt baş verməyəcək söhbətlər.",
+   "pause": 1.0,
+   "fx": "accent"
+  },
+  {
+   "text": "Onları burax.",
+   "pause": 0.6
+  },
+  {
+   "text": "Qoy mənə qalsın.",
+   "pause": 1.1,
+   "fx": "accent"
+  },
+  {
+   "text": "Növbəti sirri yalnız qalanlara deyəcəyəm.",
+   "pause": 1.6,
+   "fx": "outro"
+  }
+ ],
+ "emphasis": [
+  "kim",
+  "Zülmətəm",
+  "sirr",
+  "söhbətlərdir",
+  "burax",
+  "qalsın",
+  "qalanlara"
+ ],
+ "end_line": "Növbəti sirr tezliklə"
+}

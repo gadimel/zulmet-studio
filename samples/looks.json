@@ -1,0 +1,12 @@
+{
+ "common": "vertical 9:16 cinematic film still, photorealistic, dark fantasy horror, volumetric fog, dramatic low-key lighting, shallow depth of field, 35mm film grain, muted desaturated colors, highly detailed, no text, no watermark",
+ "looks": [
+  {"id": "A-kolge-rahib", "name": "Kölgə rahib",
+   "prompt": "a tall hooded figure in heavy black tattered robes, its face completely hidden in absolute darkness inside the hood except two faint glowing ember-orange eyes, standing in a ruined gothic stone hall, dozens of melting candles on the floor, thin smoke rising, faint cold moonlight from a high broken window"},
+  {"id": "B-guzgudeki", "name": "Güzgüdəki",
+   "prompt": "an old cracked antique gilded mirror in a dark abandoned Victorian room, inside the mirror reflection a tall gaunt pale faceless entity with hollow dark eye sockets stands behind where the viewer would be, one candle on a dusty table, cold teal light, dust in the air"},
+  {"id": "C-qedim-ruh", "name": "Qədim ruh",
+   "prompt": "an ancient towering shadow being with a crown of twisted dead branches like antlers, made of black smoke and bark, small glowing white eyes, standing between dead trees in a misty dark forest at night, huge pale full moon behind it, ash falling slowly"}
+ ],
+ "seeds": [11, 29]
+}

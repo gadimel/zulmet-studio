@@ -1,0 +1,14 @@
+{
+ "text": "Bunu sənə heç kim deməyəcək. Səni ən çox yoran iş deyil. Gecələr başında qurduğun söhbətlərdir. Onları burax.",
+ "variants": [
+  {"id": "1-babek-tebii", "name": "Babək, emalsız", "voice": "az-AZ-BabekNeural", "rate": "-12%", "pitch": "-6Hz", "chain": []},
+  {"id": "2-derin-sakit", "name": "Dərin və sakit", "voice": "az-AZ-BabekNeural", "rate": "-18%", "pitch": "-14Hz",
+   "chain": ["pitch", "-260", "bass", "+6", "110", "treble", "-2", "reverb", "28", "60", "60", "100", "6"]},
+  {"id": "3-piciltili", "name": "Pıçıltılı", "voice": "az-AZ-BabekNeural", "rate": "-20%", "pitch": "-10Hz", "whisper": true,
+   "chain": ["pitch", "-180", "reverb", "45", "50", "90", "100", "10"]},
+  {"id": "4-ikiqat-varliq", "name": "İkiqat varlıq", "voice": "az-AZ-BabekNeural", "rate": "-18%", "pitch": "-12Hz", "double": true,
+   "chain": ["pitch", "-330", "overdrive", "3", "40", "reverb", "38", "55", "85", "100", "8"]},
+  {"id": "5-qadin-ruh", "name": "Qadın ruh (Banu)", "voice": "az-AZ-BanuNeural", "rate": "-22%", "pitch": "-20Hz", "whisper": true,
+   "chain": ["pitch", "-120", "reverb", "50", "50", "95", "100", "12"]}
+ ]
+}

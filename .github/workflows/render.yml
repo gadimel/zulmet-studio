@@ -1,0 +1,38 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode file, e.g. episodes/ep002.json"
+        required: true
+      engine:
+        description: "edge | azure | espeak"
+        default: "edge"
+  push:
+    paths: ["episodes/*.json"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: ./setup.sh
+      - name: Pick episodes
+        id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.episode }}" ]; then echo "list=${{ github.event.inputs.episode }}" >> $GITHUB_OUTPUT;
+          else echo "list=$(git diff --name-only HEAD~1 HEAD -- 'episodes/*.json' | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
+      - name: Render
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: for e in ${{ steps.pick.outputs.list }}; do ./make.sh "$e" "${{ github.event.inputs.engine || 'edge' }}"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zulmet-videos
+          path: |
+            out/*/zulmet-*.mp4
+            out/*/cover.jpg
+            out/*/sheet.jpg
+            out/*/report.json

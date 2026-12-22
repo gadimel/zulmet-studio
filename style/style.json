@@ -1,0 +1,89 @@
+{
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "render_scale": 0.6667
+ },
+ "timing": {
+  "lead_in": 0.9,
+  "tail": 2.2
+ },
+ "voice": {
+  "engine": "edge",
+  "edge_voice": "az-AZ-BabekNeural",
+  "edge_rate": "-18%",
+  "edge_pitch": "-12Hz",
+  "espeak_voice": "az",
+  "espeak_speed": 118,
+  "espeak_pitch": 28,
+  "process": {
+   "pitch_cents": -330,
+   "sub_cents": -1200,
+   "sub_gain_db": -7,
+   "whisper_cents": -150,
+   "whisper_gain_db": -13,
+   "grit": 3,
+   "reverb": 38
+  }
+ },
+ "palette": {
+  "void": [
+   0.008,
+   0.011,
+   0.016
+  ],
+  "fog": [
+   0.2,
+   0.25,
+   0.3
+  ],
+  "corona": [
+   0.78,
+   0.82,
+   0.88
+  ],
+  "eyes": [
+   1.0,
+   0.4,
+   0.1
+  ],
+  "candle": [
+   1.0,
+   0.58,
+   0.22
+  ],
+  "blood": [
+   0.8,
+   0.06,
+   0.04
+  ]
+ },
+ "captions": {
+  "font": "NotoSerifDisplay-SemiBold.ttf",
+  "font_emph": "NotoSerifDisplay-Black.ttf",
+  "size": 66,
+  "y": 0.7,
+  "max_words_on_screen": 5,
+  "color": [
+   238,
+   232,
+   222
+  ],
+  "emph_color": [
+   214,
+   40,
+   24
+  ],
+  "glow": [
+   255,
+   90,
+   30
+  ]
+ },
+ "music": {
+  "key_hz": 55.0,
+  "drone_gain_db": -17,
+  "sting_gain_db": -6
+ }
+}

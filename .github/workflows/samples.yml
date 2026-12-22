@@ -1,0 +1,20 @@
+name: samples
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: "looks | voices | all", default: "all" }
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg >/dev/null && python3 -m pip install -q edge-tts
+      - run: python3 scripts/samples.py samples-out "${{ github.event.inputs.what || 'all' }}"
+      - name: Save results on branch samples-output
+        run: |
+          git config user.name "zulmet-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan samples-output
+          git rm -rq --cached . ; find . -mindepth 1 -maxdepth 1 ! -name samples-out ! -name .git -exec rm -rf {} +
+          git add samples-out && git commit -qm "samples $(date -u +%F-%H%M)" && git push -f origin samples-output
