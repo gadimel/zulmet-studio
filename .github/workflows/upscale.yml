@@ -1,0 +1,42 @@
+name: upscale
+on:
+  workflow_dispatch:
+    inputs:
+      files: { description: "comma separated image paths in the repo", required: true }
+      out_branch: { description: "branch for results", default: "upscaled" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { files: "${{ steps.f.outputs.files }}" }
+    steps:
+      - id: f
+        run: echo "files=$(echo '${{ github.event.inputs.files }}' | jq -Rc 'split(",")')" >> $GITHUB_OUTPUT
+  up:
+    needs: plan
+    strategy: { matrix: { file: "${{ fromJson(needs.plan.outputs.files) }}" }, fail-fast: false }
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu && python3 -m pip install -q spandrel pillow numpy
+      - run: curl -sSL -o w.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+      - run: |
+          mkdir -p up-out
+          f="${{ matrix.file }}"; n=$(echo "$f" | tr '/' '_')
+          python3 scripts/upscale.py "$f" "up-out/$n" w.pth
+      - uses: actions/upload-artifact@v4
+        with: { name: "up-${{ strategy.job-index }}", path: up-out }
+  save:
+    needs: up
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - run: |
+          mkdir out && find arts -name '*.png' -exec cp {} out/ \;
+          cd out && git init -q && git checkout -q -b "${{ github.event.inputs.out_branch }}"
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add . && git commit -qm upscaled
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:"${{ github.event.inputs.out_branch }}"
