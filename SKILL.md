@@ -74,8 +74,12 @@ unless he asks.
    `branch_shadows`) and sounds. Find coordinates by drawing a 50 px grid on the picture.
 4. **Render:** `python3 scripts/ink_render.py episodes/ink-sinaq3.json out/video.mp4` (needs
    `opencv-python-headless numpy pillow soundfile`, ffmpeg). About 40 s of CPU per second of video.
+   The renderer always writes H.264 High, **yuv420p**, AAC, and then runs `scripts/check.py`, which fails
+   on any other pixel format (yuv444p / High 4:4:4 will not play on Android phones), wrong size or loudness.
+   Any later ffmpeg step (colour fix, trim, re-encode) must also keep `-pix_fmt yuv420p`; run
+   `python3 scripts/check.py out/video.mp4` again on the final file before sending.
 5. **Check before sending:** take full-size frames across the whole video and look for white slivers in or
-   around the entity, frozen finger pieces, smeared patches on the corridor, swirls where a mover bends lines,
+   around the entity, a light gap between the feet and the floor shadow, frozen finger pieces, smeared patches on the corridor, swirls where a mover bends lines,
    captions covering faces. Fix and render again.
 
 ## 6. Files

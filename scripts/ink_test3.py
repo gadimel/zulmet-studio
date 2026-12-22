@@ -189,7 +189,7 @@ dust0 = make_dust(SW, SH)
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                        "-r", str(FPS), "-i", "-", "-i", str(wav), "-vf", "noise=alls=9:allf=t+u,format=yuv420p",
-                       "-c:v", "libx264", "-crf", "21", "-preset", "slow", "-c:a", "aac", "-b:a", "192k",
+                       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "21", "-preset", "slow", "-c:a", "aac", "-b:a", "192k",
                        "-af", "loudnorm=I=-14:TP=-1.5", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
 jit = (0, 0, 0)
 first_scene_t = spec["scenes"][0]["t0"]
@@ -261,4 +261,8 @@ for i in range(int(T * FPS)):
     if i % 60 == 0:
         print("frame", i, flush=True)
 ff.stdin.close(); ff.wait(); wav.unlink()
+# hard check: size, yuv420p, loudness; a failed check stops here
+chk = subprocess.run([sys.executable, str(Path(__file__).parent / "check.py"), str(out)])
+if chk.returncode != 0:
+    sys.exit("check failed: see the report above")
 print("ok", out)
