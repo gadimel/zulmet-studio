@@ -399,7 +399,7 @@ if spec.get("voice"):
         vo = np.interp(np.arange(int(len(vo) * X.SR / vsr)) / X.SR, np.arange(len(vo)) / vsr, vo)
     vbuf = np.zeros(n); X.put(vbuf, vo, spec["voice"].get("at", 0.0), spec["voice"].get("gain", 0))
     env = X.lp(np.abs(vbuf), 6); env = np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
-    mix = mix * (1 - 0.55 * env) + vbuf * 1.25
+    mix = mix * (1 - 0.78 * env) + vbuf * 1.6     # the voice sits clearly on top of the atmosphere
 fade = np.ones(n); fade[-int(0.5 * X.SR):] = np.linspace(1, 0, int(0.5 * X.SR)) ** 2
 mix = X.norm(mix * fade, 0.85)
 wav = out.with_suffix(".wav"); sf.write(str(wav), np.stack([mix, mix * 0.97], 1).astype(np.float32), X.SR)

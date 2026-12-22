@@ -78,11 +78,11 @@ not human but the manner of speaking stays human (pauses, stress, breath). He re
 lines on his phone; the file goes in `voice/epNNN.(m4a|wav|mp3)`. Do not replace it with a TTS voice
 unless he asks.
 
-**How the voice is made (as in Sirr 1):** split his recording into the lines by its pauses, shorten any
+**How the voice is made (as in Sirr 1):** first clean the hiss (`sox noiseprof` on a pause, `noisered 0.21`). Find retakes (a line said twice, first wrong): a speech piece whose sound matches the start of a later piece is the first take, cut it and keep the later one (a speech recogniser does this better when one can be downloaded). Then split the recording into the lines by its pauses, shorten any
 pause longer than 0.85 s, put line 1 at 1.4 s (right after the snap), then: pitch down about 3 semitones,
-a sub-octave layer quietly under it, a thin airy whisper layer, light compression and grit, and a dark
-room reverb (`sox`, see the episode's `voice` block). The music ducks under the voice so every word is
-clear. Scenes start 0.35 s before their line, word-by-word captions follow the speech by syllables, and a
+a quiet sub-octave layer under it, a very thin airy layer, presence boost at 3 kHz, compression, light
+grit and a short dark room reverb (keep consonants clear) (`sox`, see the episode's `voice` block). The atmosphere ducks hard under the voice so every word is
+clear. `scripts/fit_voice.py` fits scenes and captions to the voice timing. Scenes start 0.35 s before their line, word-by-word captions follow the speech by syllables, and a
 line over 7 s gets a second, closer shot of the same picture. Keep the voice files out of the public repo.
 
 ## 5. Making an episode
