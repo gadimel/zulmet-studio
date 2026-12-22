@@ -4,6 +4,7 @@ on:
     inputs:
       config: { description: "image config", default: "samples/looks_sdxl.json" }
       groups: { description: "comma separated id prefixes run in parallel", default: "" }
+      out_branch: { description: "branch for results", default: "images-output" }
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -40,6 +41,6 @@ jobs:
         with: { path: dl, pattern: "img-*", merge-multiple: true }
       - run: |
           git config user.name "zulmet-bot"; git config user.email "actions@users.noreply.github.com"
-          git checkout --orphan images-output
+          B="${{ github.event.inputs.out_branch || 'images-output' }}"; git checkout --orphan "$B"
           git rm -rq --cached . ; mkdir -p images-out && cp dl/* images-out/ ; find . -mindepth 1 -maxdepth 1 ! -name images-out ! -name .git -exec rm -rf {} +
-          git add images-out && git commit -qm "images $(date -u +%F-%H%M)" && git push -f origin images-output
+          git add images-out && git commit -qm "images $(date -u +%F-%H%M)" && git push -f origin "$B"

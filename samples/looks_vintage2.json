@@ -1,0 +1,13 @@
+{
+ "style": "",
+ "looks": [
+  {"id": "S4-char", "prompt": "vintage 1950s animated horror film still, complete darkness, only two huge glowing yellow eyes with thin slit pupils staring out of pitch black shadow, faint outline of an old wooden doorway, heavy film grain, scratches, faded colors, eerie, minimal"},
+  {"id": "S4-scene", "prompt": "vintage 1950s animated horror film still, a small man lying awake in bed at night in a dark room, in the black corner two glowing yellow eyes watch him, ghostly speech bubbles of people float above him, heavy film grain, scratches, faded colors, eerie"},
+  {"id": "S5-char", "prompt": "rough pencil and charcoal sketch animation frame, hand drawn loose lines on off-white paper, a tall hooded shadow creature with glowing eyes, scribbled darkness around it, smudges, eraser marks, eerie, unsettling, storyboard sketch"},
+  {"id": "S5-scene", "prompt": "rough pencil and charcoal sketch animation frame, hand drawn loose lines on off-white paper, a man lying awake in bed at night, scribbled ghostly faces of people talking float above him, smudges, eraser marks, eerie, storyboard sketch"},
+  {"id": "S6-char", "prompt": "vintage paper cutout shadow puppet animation, black silhouette of a tall hooded creature with long thin fingers and two small glowing eyes, against a glowing orange paper backdrop, old film grain, eerie fairy tale, silhouette animation"},
+  {"id": "S6-scene", "prompt": "vintage paper cutout shadow puppet animation, black silhouettes, a man lying in bed at night, silhouettes of ghostly people talking float above him, glowing blue paper backdrop with a moon, old film grain, eerie fairy tale"}
+ ],
+ "seeds": [5, 23],
+ "width": 768, "height": 1344, "steps": 8
+}
