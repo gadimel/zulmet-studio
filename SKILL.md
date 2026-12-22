@@ -23,8 +23,12 @@ as history; do not use it.
   It is cut into parts (head, torso, arms, legs); every part moves on its own (head sway and twitch,
   arm raise, breathing torso, slight leg sway). Fingers are part of the arm cut-outs, so nothing stays
   frozen on the background.
-- **Frame:** torn paper edge, paper folds and stains overlay, **light vignette**, film grain, floating
-  dust, slight camera jitter.
+- **Frame:** torn paper edge, paper folds and stains overlay, **light vignette**, floating dust, slight
+  camera jitter.
+- **Broken-TV look (every video):** fine TV static over the picture, scan lines, a slow rolling light bar,
+  red/blue colour fringes, now and then a torn line; on every cut and on the snap a short burst of
+  torn lines, a vertical jump and stronger static. Captions are drawn on top, after the effect, so they
+  stay clean and readable.
 - **Captions:** word by word, font Caveat Brush (`assets/fonts`, full Azerbaijani letters), white with
   a soft shadow, emphasised words in ember orange. Entity shot: lower third (y 0.70). Scenes: top (y 0.10–0.12)
   so faces stay clear.
@@ -32,9 +36,10 @@ as history; do not use it.
 ## 2. Structure of every video (fixed)
 
 1. **First instant (0–0.55 s):** the whole entity is visible, full body, eyes dark.
-2. **Cane strike at ~0.55 s:** a dry, heavy sound of a cane struck on the floor of a closed room
-   (`sfx_dark.cane_strike`, with a sub hit). On that same frame the eyes ignite and the camera
-   **snaps** (0.14 s ease, short shake) to the head and upper body. This happens in every video.
+2. **Dread rumble at ~1.0 s:** a short sucking swell, then a frightening, tense thunder-like rumble with
+   a dark distorted brass hit and a sub drop (`sfx_dark.dread_rumble`). On the hit frame the eyes ignite
+   and the camera **snaps** (0.14 s ease, short shake) to the face and upper body. This happens in every
+   video. (The cane strike was dropped: Elcan did not like it.)
 3. **Entity speaks the hook** (one line) while it moves: head twitch, arm raise, breathing.
 4. **The idea is shown over several different moving pictures** (one picture per sentence, usually 3–5),
    never one picture for the whole idea. Each picture has **real, realistic moving things**: people breathe,
@@ -42,12 +47,15 @@ as history; do not use it.
    a man jabs his finger. Motions are small and slow, serious, never cartoonish.
 5. **Camera in scenes:** choose per shot: slow push-in, slow pull-out, slow pan, or still. Not every shot
    needs a move.
-6. **Ending:** everything fades to black except the two eyes, and a second softer cane strike.
+6. **Ending:** everything fades to black except the two eyes, with a second, shorter rumble.
+7. **Length:** more than 30 s, usually 35–45 s. The idea is explained fully, and where it fits, with a
+   real scientific finding (see 5).
 
 ## 3. Sound (fixed)
 
 - Dark sinking drone (dissonant cluster, glass, low rumble, air) at −11 dB, reversed whispers at −19 dB.
-- Cane strike at the snap and at the end. A riser into each scene and a low sub hit on each cut.
+- Dread rumble at the snap and a shorter one at the end. A riser into each scene and a low sub hit on
+  each cut. TV hiss under everything (−27 dB) and a short static burst on every cut.
 - Scene sounds that match the picture: heartbeat, breath, scrape. **No creak / squeak sounds.**
 - Voice on top (see 4). Master −14 LUFS.
 
@@ -60,19 +68,23 @@ unless he asks.
 
 ## 5. Making an episode
 
-1. **Write the lines** in Azerbaijani: one hook line for the entity, then 3–5 short sentences, each one a
-   picture. Calm, certain, uncomfortable truth. No self-harm, no real people, no health or money claims
-   stated as fact.
+1. **Write the lines** in Azerbaijani: one hook line for the entity, then 8–10 short sentences, each one a
+   picture: the uncomfortable truth, then the explanation, then a sharp closing line. Calm, certain.
+   No self-harm, no real people, no health or money claims stated as fact.
+   **Science:** where it fits, add one or two real findings. Open the study or the university's own page
+   first, keep the claim no stronger than the source (who was studied, how many, what exactly was found),
+   and list every source in the episode file under `"sources"`. Never invent a study, a number or a name.
 2. **Make the pictures.** Write a config like `samples/scenes_sirr1.json` (prompt starts with
    "black and white ink illustration with crosshatching on old creased paper, …, realistic, graphic novel,
    serious, eerie"; 768x1344; seeds 5 and 23). Run the `images` workflow by hand on GitHub with that config
    and a new `out_branch`; fetch the branch, pick the best seed (no extra limbs, eyes as wanted), copy into `scenes/`.
-3. **Write the episode file** like `episodes/ink-sinaq3.json`: duration, `cane_at` 0.55, `end_at`, emphasised
+3. **Write the episode file** like `episodes/sirr-001.json`: duration, `cane_at` 1.0 (the snap; the name is kept for compatibility), `end_at`, emphasised
    words, the entity's caption with word times, then one block per picture with time span, caption words,
    camera (`z0 z1 cx0 cx1 cy0 cy1`), tint, **movers** (`breathe`, `head_turn`, `gesture`, `sway`, `fingers`,
    `curtain`, each a polygon or ellipse on the picture plus a pivot), objects (`breath` puffs from a nose,
-   `branch_shadows`) and sounds. Find coordinates by drawing a 50 px grid on the picture.
-4. **Render:** `python3 scripts/ink_render.py episodes/ink-sinaq3.json out/video.mp4` (needs
+   `branch_shadows`, `clock_hand` ticking second hand, `steam`, `glow` flickering lamp, `sparks` along nerves,
+   `wall_shadow` the entity's own shadow creeping up a wall) and sounds (`breath`, `heartbeat`, `scrape`, `ticks`, `whispers`). Find coordinates by drawing a 50 px grid on the picture.
+4. **Render:** `python3 scripts/ink_render.py episodes/sirr-001.json out/video.mp4` (needs
    `opencv-python-headless numpy pillow soundfile`, ffmpeg). About 40 s of CPU per second of video.
    The renderer always writes H.264 High, **yuv420p**, AAC, and then runs `scripts/check.py`, which fails
    on any other pixel format (yuv444p / High 4:4:4 will not play on Android phones), wrong size or loudness.

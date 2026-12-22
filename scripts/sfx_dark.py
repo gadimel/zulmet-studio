@@ -136,3 +136,66 @@ def cane_strike(dur=2.5):
     tail = lp(rng.standard_normal(n), 900) * np.exp(-t / 0.35) * 0.05
     y = lp(y, 3500) + np.convolve(np.abs(x[:2000]).sum() * 0 + tail, [1], "same")
     return norm(y)
+
+
+def dread_rumble(dur=5.5, pre=0.9):
+    """Tense, frightening rumble for the snap to the face: a short sucking swell, then a thunder-like
+    low rumble with a distorted dark brass 'braam' and a sub drop. The hit lands at `pre` seconds."""
+    n = int(dur * SR); t = np.arange(n) / SR; h = t - pre
+    after = (h >= 0).astype(float)
+    # 1. swell before the hit: reversed noise rising in pitch and level
+    k = int(pre * SR)
+    sw = np.zeros(n)
+    nz = rng.standard_normal(k)
+    sw[:k] = bp(nz, 200, 3000) * (np.linspace(0, 1, k) ** 3) * 0.5 + lp(nz, 120) * np.linspace(0, 1, k) ** 2 * 1.2
+    # 2. thunder rumble: brown noise, low-passed, with slow random swells, long decay
+    brown = np.cumsum(rng.standard_normal(n)); brown -= lp(brown, 8)
+    am = lp(np.abs(rng.standard_normal(n)), 3); am /= am.max()
+    rumble = lp(hp(brown, 22), 140, 4) * (0.55 + 0.9 * am) * after * np.exp(-np.clip(h, 0, None) / 2.2)
+    rumble /= np.abs(rumble).max() + 1e-9
+    # 3. braam: detuned dark sawtooth cluster, fast attack, distorted, filtered
+    br = np.zeros(n)
+    for f in (41.2, 43.6, 55.0, 58.3, 82.4):
+        ph = 2 * np.pi * f * (1 + 0.004 * np.sin(2 * np.pi * 0.3 * t + f)) * t
+        br += 2 * ((ph / (2 * np.pi)) % 1) - 1
+    env = after * (1 - np.exp(-np.clip(h, 0, None) / 0.03)) * np.exp(-np.clip(h, 0, None) / 1.6)
+    br = lp(np.tanh(2.2 * br / 5), 420, 4) * env
+    br /= np.abs(br).max() + 1e-9
+    # 4. impact: sub drop and a dull body
+    sub = np.sin(2 * np.pi * np.cumsum(30 + 60 * np.exp(-np.clip(h, 0, None) / 0.12)) / SR) * after * np.exp(-np.clip(h, 0, None) / 0.9)
+    body = lp(rng.standard_normal(n), 300) * after * np.exp(-np.clip(h, 0, None) / 0.08) * 3
+    # 5. faint bowed-metal shriek on top, very low
+    metal = bp(rng.standard_normal(n), 2600, 2900, 4) * after * np.exp(-np.clip(h, 0, None) / 1.2) * 0.9
+    y = 0.7 * sw + 1.0 * rumble + 0.85 * br + 0.9 * sub + 0.35 * body + 0.12 * metal / (np.abs(metal).max() + 1e-9)
+    y = np.tanh(1.3 * y / np.abs(y).max())
+    # dark room: a few reflections
+    out = y.copy()
+    for d, g in [(0.019, 0.35), (0.033, 0.28), (0.061, 0.2), (0.097, 0.14)]:
+        kk = int(d * SR); out[kk:] += g * y[:-kk]
+    fade = np.ones(n); fade[-int(0.6 * SR):] = np.linspace(1, 0, int(0.6 * SR)) ** 2
+    return norm(out * fade)
+
+
+def tv_static(dur, level=1.0):
+    """Broken-TV hiss with crackles and short dropouts, to sit low under everything."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    hiss = hp(rng.standard_normal(n), 2500) * 0.35 + bp(rng.standard_normal(n), 600, 1800) * 0.25
+    hum = 0.25 * np.sin(2 * np.pi * 50 * t) + 0.12 * np.sin(2 * np.pi * 150 * t)
+    crack = np.zeros(n)
+    for c in rng.integers(0, n - 2000, int(dur * 6)):
+        crack[c:c + 600] += hp(rng.standard_normal(600), 1500) * np.exp(-np.arange(600) / 120) * rng.uniform(0.5, 2)
+    gate = np.ones(n)
+    for c in rng.integers(0, n - 8000, int(dur * 0.6)):
+        gate[c:c + int(rng.integers(1500, 7000))] = rng.uniform(1.8, 3.0)   # brief bursts
+    return norm((hiss * gate + hum + crack) * level)
+
+
+def clock_ticks(dur, first=0.0):
+    """An old clock ticking once a second: a dry click with a small wooden body."""
+    n = int(dur * SR); y = np.zeros(n); m = int(0.06 * SR); tt = np.arange(m) / SR
+    for k, at in enumerate(np.arange(first, dur, 1.0)):
+        f = 2300 if k % 2 == 0 else 1900
+        c = (np.sin(2 * np.pi * f * tt) * 0.5 + hp(rng.standard_normal(m), 3000) * 0.6) * np.exp(-tt / 0.006)
+        c += np.sin(2 * np.pi * 420 * tt) * np.exp(-tt / 0.015) * 0.4
+        i = int(at * SR); j = min(n, i + m); y[i:j] += c[:j - i]
+    return norm(y)

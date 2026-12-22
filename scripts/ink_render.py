@@ -115,6 +115,70 @@ def breath_puffs(img, t, x, y, period, start=0.0):
             d.ellipse([px - r, py - r * 0.7, px + r, py + r * 0.7], fill=(240, 240, 245, a))
     img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(9)))
 
+def clock_hand(img, t, cx, cy, R, t_offset=0.0):
+    """A ticking second hand: jumps 6 degrees each second with a small overshoot."""
+    d = ImageDraw.Draw(img); sec = t + t_offset
+    k = math.floor(sec); f = sec - k
+    a = math.radians(6 * (k + min(1.0, f / 0.08) + 0.15 * math.exp(-f / 0.05) * math.sin(f * 60)) - 90)
+    d.line([(cx - 0.18 * R * math.cos(a), cy - 0.18 * R * math.sin(a)), (cx + R * math.cos(a), cy + R * math.sin(a))],
+           fill=(20, 20, 22, 255), width=3)
+    d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(20, 20, 22, 255))
+
+def steam(img, t, x, y, h=170):
+    """Thin steam rising from a cup."""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(14):
+        k = ((t * 0.35 + j / 14) % 1)
+        px = x + 18 * math.sin(k * 7 + j + t) * k + (j % 3 - 1) * 8; py = y - h * k
+        r = 8 + 26 * k
+        d.ellipse([px - r, py - r, px + r, py + r], fill=(245, 245, 248, int(115 * (1 - k) * min(1, k * 6))))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(8)))
+
+def glow(img, t, x, y, r=110, power=90, seed=0):
+    """Flickering soft light of a lamp or a bulb."""
+    fl = 0.8 + 0.2 * math.sin(t * 23 + seed) * math.sin(t * 5.1 + seed * 2)
+    if (int(t * 7 + seed) % 23) == 0:
+        fl *= 0.45
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 225, 170, int(power * fl)))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(r * 0.45)))
+
+def sparks(img, t, box, n=26, seed=0):
+    """Small sparks running along nerves: bright dots that travel and fade."""
+    d = ImageDraw.Draw(img); r2 = np.random.default_rng(seed); x0, y0, x1, y1 = box
+    for j in range(n):
+        sx, sy = r2.uniform(x0, x1), r2.uniform(y0, y1); ang = r2.uniform(0, 2 * math.pi); sp = r2.uniform(25, 70)
+        k = (t * r2.uniform(0.4, 0.9) + r2.random()) % 1
+        px = sx + math.cos(ang) * sp * k * 3 + 6 * math.sin(k * 9 + j); py = sy + math.sin(ang) * sp * k * 3
+        a = int(230 * math.sin(math.pi * k)); r = 2.2
+        d.ellipse([px - r * 3, py - r * 3, px + r * 3, py + r * 3], fill=(255, 190, 120, a // 5))
+        d.ellipse([px - r, py - r, px + r, py + r], fill=(255, 240, 210, a))
+
+SIL = None
+def wall_shadow(img, t, cx, top, height, grow_at=0.4, alpha=0.62):
+    """The entity's shadow creeping up a wall: it grows, sways and leans in. Made from the entity's own outline."""
+    global SIL
+    if SIL is None:
+        ys, xs = np.nonzero(mask > 0)
+        m = (mask[ys.min():ys.max(), xs.min():xs.max()] > 0).astype(np.float32)
+        SIL = cv2.GaussianBlur(m, (0, 0), 5)
+    g = ease((t - grow_at) / 1.6)
+    if g <= 0:
+        return
+    hh = int(height * (0.75 + 0.25 * g)); ww = int(SIL.shape[1] * hh / SIL.shape[0])
+    sil = cv2.resize(SIL, (ww, hh))
+    sk = 0.06 * math.sin(t * 0.8) + 0.05 * g
+    M = np.float32([[1, sk, -sk * hh * 0.5], [0, 1, 0]])
+    sil = cv2.warpAffine(sil, M, (ww, hh))
+    sw, sh = img.size
+    lay = np.zeros((sh, sw), np.float32)
+    x0 = int(cx - ww / 2); y0 = int(top + height - hh)
+    xa, ya = max(0, x0), max(0, y0); xb, yb = min(sw, x0 + ww), min(sh, y0 + hh)
+    lay[ya:yb, xa:xb] = sil[ya - y0:yb - y0, xa - x0:xb - x0]
+    a = (lay * alpha * g * 255).astype(np.uint8)
+    L = Image.fromarray(np.dstack([np.full_like(a, 8), np.full_like(a, 8), np.full_like(a, 12), a]), "RGBA")
+    img.alpha_composite(L)
+
 def moving_shadows(img, t, speed=0.25, seed=0):
     """Shadows of bare branches drifting across the picture (moonlight through a window)."""
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); sw, sh = img.size
@@ -166,15 +230,18 @@ cane_t = spec["cane_at"]
 n = int(T * X.SR)
 mix = X.drone(n) * X.db(-11)
 X.put(mix, X.whispers(T), 0.0, -19)
-X.put(mix, X.cane_strike(), cane_t, 0)
-X.put(mix, X.sub_hit(3.2, 60, 24), cane_t, -8)
+X.put(mix, X.dread_rumble(5.5, 0.9), cane_t - 0.9, 0)
+X.put(mix, X.tv_static(T), 0.0, -27)
+for tc in [cane_t] + [s_["t0"] for s_ in spec["scenes"]]:
+    X.put(mix, X.tv_static(0.35), tc - 0.05, -13)
 for s in spec["scenes"]:
     X.put(mix, X.riser(0.6), s["t0"] - 0.6, -15)
     X.put(mix, X.sub_hit(2.5, 55, 26), s["t0"], -10)
     for kind, at, g in s.get("sounds", []):
-        snd = {"breath": lambda: X.breath(2.6), "heartbeat": lambda: X.heartbeat(4, 56), "scrape": lambda: X.scrape(1.2)}[kind]()
+        snd = {"breath": lambda: X.breath(2.6), "heartbeat": lambda: X.heartbeat(4, 56), "scrape": lambda: X.scrape(1.2),
+               "ticks": lambda: X.clock_ticks(s["t1"] - s["t0"] - at, 0.0), "whispers": lambda: X.whispers(s["t1"] - s["t0"] - at)}[kind]()
         X.put(mix, snd, s["t0"] + at, g)
-X.put(mix, X.cane_strike(), spec["end_at"] + 0.05, -3)
+X.put(mix, X.dread_rumble(4.0, 0.5), spec["end_at"] - 0.45, -5)
 fade = np.ones(n); fade[-int(0.5 * X.SR):] = np.linspace(1, 0, int(0.5 * X.SR)) ** 2
 mix = X.norm(mix * fade, 0.85)
 wav = out.with_suffix(".wav"); sf.write(str(wav), np.stack([mix, mix * 0.97], 1).astype(np.float32), X.SR)
@@ -189,8 +256,40 @@ dust0 = make_dust(SW, SH)
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                        "-r", str(FPS), "-i", "-", "-i", str(wav), "-vf", "noise=alls=9:allf=t+u,format=yuv420p",
-                       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "21", "-preset", "slow", "-c:a", "aac", "-b:a", "192k",
+                       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "23", "-maxrate", "6000k", "-bufsize", "12000k", "-preset", "slow", "-c:a", "aac", "-b:a", "192k",
                        "-af", "loudnorm=I=-14:TP=-1.5", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+CUTS = [cane_t] + [s_["t0"] for s_ in spec["scenes"]] + [spec["end_at"]]
+SCAN = (1 - 0.10 * ((np.arange(H) % 3) == 0)).astype(np.float32)[:, None, None]
+YS = np.arange(H, dtype=np.float32)[:, None, None]
+glitch_until = -1.0
+
+def tv_fx(g, t, i):
+    """Broken-TV look: static, scan lines, a rolling bar, colour fringes, torn lines and jumps on cuts."""
+    global glitch_until
+    b = max([max(0.0, 1 - abs(t - c) / 0.22) for c in CUTS] + [0.0])
+    if t > glitch_until and rng.random() < 0.012:
+        glitch_until = t + rng.uniform(0.05, 0.16)
+    if t < glitch_until:
+        b = max(b, 0.6)
+    st = rng.random((H // 3, W // 3)).astype(np.float32)
+    st = cv2.resize(st, (W, H), interpolation=cv2.INTER_NEAREST)[..., None]
+    a = 0.17 + 0.30 * b
+    g = g * (1 - a) + st * a * (0.55 + 0.45 * g.mean(axis=2, keepdims=True))
+    g = g * SCAN
+    pos = (t * 260) % (H + 400) - 200
+    g = g + 0.045 * np.exp(-((YS - pos) / 90) ** 2)
+    sh = int(2 + 10 * b)
+    g[..., 0] = np.roll(g[..., 0], sh, axis=1); g[..., 2] = np.roll(g[..., 2], -sh, axis=1)
+    if b > 0.05:
+        for _ in range(int(3 + 9 * b)):
+            y0 = int(rng.integers(0, H - 60)); hh = int(rng.integers(6, 60))
+            g[y0:y0 + hh] = np.roll(g[y0:y0 + hh], int(rng.normal(0, 60 * b)), axis=1)
+        if b > 0.75:
+            g = np.roll(g, int(rng.normal(0, 40 * b)), axis=0)
+    elif rng.random() < 0.08:
+        y0 = int(rng.integers(0, H - 20)); g[y0:y0 + 14] = np.roll(g[y0:y0 + 14], int(rng.integers(-18, 18)), axis=1)
+    return g * (0.96 + 0.06 * rng.random())
+
 jit = (0, 0, 0)
 first_scene_t = spec["scenes"][0]["t0"]
 for i in range(int(T * FPS)):
@@ -240,6 +339,16 @@ for i in range(int(T * FPS)):
                 breath_puffs(pil, tt, obj["x"], obj["y"], obj.get("period", 3.4), obj.get("start", 0.4))
             elif obj["kind"] == "branch_shadows":
                 moving_shadows(pil, tt, obj.get("speed", 0.2), obj.get("seed", 0))
+            elif obj["kind"] == "clock_hand":
+                clock_hand(pil, tt, obj["x"], obj["y"], obj["r"], obj.get("t_offset", 0))
+            elif obj["kind"] == "steam":
+                steam(pil, tt, obj["x"], obj["y"], obj.get("h", 170))
+            elif obj["kind"] == "glow":
+                glow(pil, tt, obj["x"], obj["y"], obj.get("r", 110), obj.get("power", 90), obj.get("seed", 0))
+            elif obj["kind"] == "sparks":
+                sparks(pil, tt, obj["box"], obj.get("n", 26), obj.get("seed", 0))
+            elif obj["kind"] == "wall_shadow":
+                wall_shadow(pil, tt, obj["x"], obj["top"], obj["height"], obj.get("grow_at", 0.4), obj.get("alpha", 0.62))
         draw_dust(pil, S["dust"], tt)
         f = np.asarray(pil.convert("RGB")).astype(np.float32) / 255
         if i % 2 == 0:
@@ -252,6 +361,7 @@ for i in range(int(T * FPS)):
         words, caps.y = sc["caption"], sc.get("caption_y", 0.12)
     g = np.asarray(frame).astype(np.float32) / 255
     g = g * paper * vig * tmask
+    g = tv_fx(g, t, i)
     if t > T - 0.4:
         g *= max(0.0, (T - t) / 0.4)
     img = Image.fromarray((np.clip(g, 0, 1) * 255).astype(np.uint8)).convert("RGBA")

@@ -1,0 +1,1529 @@
+{
+ "duration": 38.6,
+ "cane_at": 1.0,
+ "end_at": 37.4,
+ "emphasis": [
+  "kim",
+  "yoran",
+  "söhbətlərdir",
+  "vaxt",
+  "Harvard",
+  "yarısında",
+  "xoşbəxt",
+  "doqquzu",
+  "qazandın",
+  "xəbər"
+ ],
+ "character": {
+  "rig": "../rigs/k1-ink-shadow.json",
+  "image": "../rigs/k1/char.png",
+  "plate": "../rigs/k1/plate-7.png",
+  "caption": [
+   [
+    "Bunu",
+    1.35
+   ],
+   [
+    "sənə",
+    1.65
+   ],
+   [
+    "heç",
+    1.94
+   ],
+   [
+    "kim",
+    2.2
+   ],
+   [
+    "deməyəcək.",
+    2.45
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "image": "../scenes/face.png",
+   "t0": 4.4,
+   "t1": 7.4,
+   "caption": [
+    [
+     "Səni",
+     4.65
+    ],
+    [
+     "ən",
+     5.03
+    ],
+    [
+     "çox",
+     5.3
+    ],
+    [
+     "yoran",
+     5.62
+    ],
+    [
+     "iş",
+     6.05
+    ],
+    [
+     "deyil.",
+     6.32
+    ]
+   ],
+   "camera": {
+    "z0": 1.05,
+    "z1": 1.22,
+    "cx0": 0.5,
+    "cx1": 0.55,
+    "cy0": 0.47,
+    "cy1": 0.46
+   },
+   "tint": [
+    0.8,
+    0.83,
+    0.93
+   ],
+   "movers": {
+    "head": {
+     "kind": "head_turn",
+     "ellipse": [
+      400,
+      560,
+      230,
+      300
+     ],
+     "pivot": [
+      470,
+      880
+     ],
+     "turn_deg": -2.5,
+     "turn_at": 1.4,
+     "feather": 40
+    },
+    "jaw": {
+     "kind": "breathe",
+     "poly": [
+      [
+       400,
+       700
+      ],
+      [
+       640,
+       700
+      ],
+      [
+       650,
+       880
+      ],
+      [
+       420,
+       880
+      ]
+     ],
+     "pivot": [
+      520,
+      880
+     ],
+     "period": 3.2,
+     "amp": 0.8,
+     "feather": 30
+    },
+    "blanket": {
+     "kind": "breathe",
+     "poly": [
+      [
+       300,
+       960
+      ],
+      [
+       768,
+       900
+      ],
+      [
+       768,
+       1344
+      ],
+      [
+       250,
+       1344
+      ]
+     ],
+     "pivot": [
+      500,
+      1344
+     ],
+     "period": 3.2,
+     "phase": 0.4,
+     "feather": 40
+    }
+   },
+   "objects": [
+    {
+     "kind": "breath",
+     "x": 432,
+     "y": 700,
+     "period": 3.2,
+     "start": 0.3
+    },
+    {
+     "kind": "branch_shadows",
+     "speed": 0.12,
+     "seed": 7
+    }
+   ],
+   "sounds": [
+    [
+     "breath",
+     0.2,
+     -11
+    ]
+   ],
+   "caption_y": 0.1
+  },
+  {
+   "image": "../scenes/bed.png",
+   "t0": 7.4,
+   "t1": 11.2,
+   "caption": [
+    [
+     "Gecələr",
+     7.65
+    ],
+    [
+     "başında",
+     8.08
+    ],
+    [
+     "təkrar-təkrar",
+     8.52
+    ],
+    [
+     "qurduğun",
+     9.21
+    ],
+    [
+     "söhbətlərdir.",
+     9.69
+    ]
+   ],
+   "camera": {
+    "z0": 1.12,
+    "z1": 1.26,
+    "cx0": 0.5,
+    "cx1": 0.5,
+    "cy0": 0.42,
+    "cy1": 0.5
+   },
+   "tint": [
+    0.78,
+    0.82,
+    0.94
+   ],
+   "movers": {
+    "chest": {
+     "kind": "breathe",
+     "poly": [
+      [
+       180,
+       700
+      ],
+      [
+       530,
+       700
+      ],
+      [
+       570,
+       1010
+      ],
+      [
+       160,
+       1010
+      ]
+     ],
+     "pivot": [
+      360,
+      1010
+     ],
+     "period": 3.6,
+     "feather": 25
+    },
+    "head": {
+     "kind": "head_turn",
+     "ellipse": [
+      355,
+      615,
+      78,
+      98
+     ],
+     "pivot": [
+      360,
+      705
+     ],
+     "turn_deg": 4,
+     "turn_at": 1.3,
+     "feather": 18
+    },
+    "arm": {
+     "kind": "sway",
+     "poly": [
+      [
+       440,
+       700
+      ],
+      [
+       525,
+       720
+      ],
+      [
+       535,
+       885
+      ],
+      [
+       445,
+       885
+      ]
+     ],
+     "pivot": [
+      455,
+      712
+     ],
+     "amp": 0.7,
+     "feather": 14
+    },
+    "hand": {
+     "kind": "fingers",
+     "ellipse": [
+      487,
+      848,
+      42,
+      40
+     ],
+     "pivot": [
+      470,
+      812
+     ],
+     "feather": 10
+    },
+    "curtain_l": {
+     "kind": "curtain",
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       128,
+       0
+      ],
+      [
+       128,
+       600
+      ],
+      [
+       0,
+       600
+      ]
+     ],
+     "pivot": [
+      60,
+      0
+     ],
+     "feather": 20
+    },
+    "curtain_r": {
+     "kind": "curtain",
+     "poly": [
+      [
+       655,
+       0
+      ],
+      [
+       768,
+       0
+      ],
+      [
+       768,
+       720
+      ],
+      [
+       655,
+       720
+      ]
+     ],
+     "pivot": [
+      710,
+      0
+     ],
+     "phase": 1.3,
+     "feather": 20
+    }
+   },
+   "objects": [
+    {
+     "kind": "breath",
+     "x": 350,
+     "y": 652,
+     "period": 3.6,
+     "start": 0.2
+    },
+    {
+     "kind": "branch_shadows",
+     "speed": 0.08,
+     "seed": 3
+    }
+   ],
+   "sounds": [
+    [
+     "heartbeat",
+     0.4,
+     -6
+    ],
+    [
+     "breath",
+     1.2,
+     -12
+    ]
+   ],
+   "caption_y": 0.12
+  },
+  {
+   "image": "../scenes/argue.png",
+   "t0": 11.2,
+   "t1": 14.2,
+   "caption": [
+    [
+     "Heç",
+     11.45
+    ],
+    [
+     "vaxt",
+     11.74
+    ],
+    [
+     "baş",
+     12.07
+    ],
+    [
+     "verməyəcək",
+     12.36
+    ],
+    [
+     "söhbətlər.",
+     12.99
+    ]
+   ],
+   "camera": {
+    "z0": 1.18,
+    "z1": 1.1,
+    "cx0": 0.42,
+    "cx1": 0.56,
+    "cy0": 0.4,
+    "cy1": 0.42
+   },
+   "tint": [
+    0.8,
+    0.82,
+    0.9
+   ],
+   "movers": {
+    "arm_r": {
+     "kind": "gesture",
+     "poly": [
+      [
+       345,
+       470
+      ],
+      [
+       565,
+       425
+      ],
+      [
+       590,
+       575
+      ],
+      [
+       350,
+       545
+      ]
+     ],
+     "pivot": [
+      575,
+      490
+     ],
+     "beats": [
+      0.5,
+      1.3,
+      2.2
+     ],
+     "beat_deg": -5,
+     "feather": 16
+    },
+    "head_r": {
+     "kind": "head_turn",
+     "ellipse": [
+      553,
+      372,
+      52,
+      74
+     ],
+     "pivot": [
+      565,
+      445
+     ],
+     "turn_deg": 3,
+     "turn_at": 0.9,
+     "feather": 16
+    },
+    "head_l": {
+     "kind": "sway",
+     "ellipse": [
+      222,
+      340,
+      52,
+      66
+     ],
+     "pivot": [
+      228,
+      410
+     ],
+     "amp": 1.1,
+     "speed": 1.7,
+     "feather": 16
+    },
+    "hand_l": {
+     "kind": "gesture",
+     "poly": [
+      [
+       255,
+       495
+      ],
+      [
+       340,
+       490
+      ],
+      [
+       345,
+       560
+      ],
+      [
+       258,
+       565
+      ]
+     ],
+     "pivot": [
+      250,
+      530
+     ],
+     "beats": [
+      0.9,
+      1.8
+     ],
+     "beat_deg": 6,
+     "phase": 1.0,
+     "feather": 12
+    },
+    "chest_l": {
+     "kind": "breathe",
+     "poly": [
+      [
+       115,
+       390
+      ],
+      [
+       285,
+       390
+      ],
+      [
+       295,
+       620
+      ],
+      [
+       120,
+       620
+      ]
+     ],
+     "pivot": [
+      200,
+      620
+     ],
+     "period": 2.4,
+     "amp": 1.2,
+     "feather": 22
+    }
+   },
+   "objects": [
+    {
+     "kind": "branch_shadows",
+     "speed": 0.18,
+     "seed": 11
+    }
+   ],
+   "sounds": [
+    [
+     "scrape",
+     0.3,
+     -16
+    ]
+   ],
+   "caption_y": 0.1
+  },
+  {
+   "image": "../scenes/brain.png",
+   "t0": 14.2,
+   "t1": 18.0,
+   "caption": [
+    [
+     "2010-cu",
+     14.45
+    ],
+    [
+     "ildə",
+     14.77
+    ],
+    [
+     "Harvard",
+     15.0
+    ],
+    [
+     "alimləri",
+     15.32
+    ],
+    [
+     "2250",
+     15.67
+    ],
+    [
+     "könüllünün",
+     15.9
+    ],
+    [
+     "fikirlərini",
+     16.32
+    ],
+    [
+     "izlədilər.",
+     16.77
+    ]
+   ],
+   "camera": {
+    "z0": 1.0,
+    "z1": 1.12,
+    "cx0": 0.46,
+    "cx1": 0.46,
+    "cy0": 0.46,
+    "cy1": 0.4
+   },
+   "tint": [
+    0.82,
+    0.82,
+    0.86
+   ],
+   "movers": {
+    "brain": {
+     "kind": "curtain",
+     "ellipse": [
+      330,
+      330,
+      250,
+      175
+     ],
+     "pivot": [
+      330,
+      330
+     ],
+     "amp": 0.5,
+     "feather": 40
+    },
+    "head": {
+     "kind": "breathe",
+     "poly": [
+      [
+       60,
+       120
+      ],
+      [
+       700,
+       120
+      ],
+      [
+       700,
+       1000
+      ],
+      [
+       60,
+       1000
+      ]
+     ],
+     "pivot": [
+      380,
+      1000
+     ],
+     "period": 4.0,
+     "amp": 0.6,
+     "feather": 60
+    }
+   },
+   "objects": [
+    {
+     "kind": "sparks",
+     "box": [
+      90,
+      170,
+      520,
+      480
+     ],
+     "n": 30,
+     "seed": 2
+    },
+    {
+     "kind": "sparks",
+     "box": [
+      200,
+      640,
+      420,
+      1000
+     ],
+     "n": 18,
+     "seed": 5
+    }
+   ],
+   "sounds": [
+    [
+     "whispers",
+     0.2,
+     -16
+    ]
+   ],
+   "caption_y": 0.1
+  },
+  {
+   "image": "../scenes/clock.png",
+   "t0": 18.0,
+   "t1": 22.6,
+   "caption": [
+    [
+     "İnsan",
+     18.25
+    ],
+    [
+     "oyaq",
+     18.49
+    ],
+    [
+     "vaxtının",
+     18.71
+    ],
+    [
+     "təxminən",
+     19.04
+    ],
+    [
+     "yarısında",
+     19.37
+    ],
+    [
+     "gördüyü",
+     19.74
+    ],
+    [
+     "işdən",
+     20.04
+    ],
+    [
+     "başqa",
+     20.29
+    ],
+    [
+     "bir",
+     20.53
+    ],
+    [
+     "şey",
+     20.71
+    ],
+    [
+     "haqqında",
+     20.89
+    ],
+    [
+     "düşünür.",
+     21.23
+    ]
+   ],
+   "camera": {
+    "z0": 1.25,
+    "z1": 1.05,
+    "cx0": 0.62,
+    "cx1": 0.55,
+    "cy0": 0.62,
+    "cy1": 0.52
+   },
+   "tint": [
+    0.78,
+    0.82,
+    0.94
+   ],
+   "movers": {
+    "curtain_l": {
+     "kind": "curtain",
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       270,
+       0
+      ],
+      [
+       270,
+       1000
+      ],
+      [
+       0,
+       1000
+      ]
+     ],
+     "pivot": [
+      130,
+      0
+     ],
+     "feather": 24
+    },
+    "curtain_r": {
+     "kind": "curtain",
+     "poly": [
+      [
+       600,
+       0
+      ],
+      [
+       768,
+       0
+      ],
+      [
+       768,
+       700
+      ],
+      [
+       600,
+       700
+      ]
+     ],
+     "pivot": [
+      690,
+      0
+     ],
+     "phase": 1.1,
+     "feather": 24
+    }
+   },
+   "objects": [
+    {
+     "kind": "clock_hand",
+     "x": 490,
+     "y": 878,
+     "r": 78,
+     "t_offset": 11
+    },
+    {
+     "kind": "steam",
+     "x": 322,
+     "y": 890,
+     "h": 200
+    },
+    {
+     "kind": "branch_shadows",
+     "speed": 0.07,
+     "seed": 9
+    }
+   ],
+   "sounds": [
+    [
+     "ticks",
+     0.0,
+     -9
+    ]
+   ],
+   "caption_y": 0.1
+  },
+  {
+   "image": "../scenes/bathroom.png",
+   "t0": 22.6,
+   "t1": 26.0,
+   "caption": [
+    [
+     "Fikri",
+     22.85
+    ],
+    [
+     "dolaşan",
+     23.13
+    ],
+    [
+     "insan",
+     23.47
+    ],
+    [
+     "isə",
+     23.75
+    ],
+    [
+     "adətən",
+     23.95
+    ],
+    [
+     "daha",
+     24.26
+    ],
+    [
+     "az",
+     24.5
+    ],
+    [
+     "xoşbəxt",
+     24.68
+    ],
+    [
+     "olur.",
+     25.02
+    ]
+   ],
+   "camera": {
+    "z0": 1.1,
+    "z1": 1.24,
+    "cx0": 0.55,
+    "cx1": 0.6,
+    "cy0": 0.45,
+    "cy1": 0.44
+   },
+   "tint": [
+    0.78,
+    0.81,
+    0.92
+   ],
+   "movers": {
+    "head": {
+     "kind": "head_turn",
+     "ellipse": [
+      455,
+      545,
+      58,
+      72
+     ],
+     "pivot": [
+      470,
+      620
+     ],
+     "turn_deg": -4,
+     "turn_at": 1.2,
+     "feather": 18
+    },
+    "body": {
+     "kind": "breathe",
+     "poly": [
+      [
+       400,
+       600
+      ],
+      [
+       620,
+       600
+      ],
+      [
+       620,
+       850
+      ],
+      [
+       400,
+       850
+      ]
+     ],
+     "pivot": [
+      510,
+      850
+     ],
+     "period": 3.4,
+     "feather": 26
+    },
+    "hands": {
+     "kind": "fingers",
+     "ellipse": [
+      485,
+      728,
+      48,
+      38
+     ],
+     "pivot": [
+      500,
+      700
+     ],
+     "feather": 12
+    },
+    "curtain": {
+     "kind": "curtain",
+     "poly": [
+      [
+       165,
+       300
+      ],
+      [
+       250,
+       300
+      ],
+      [
+       250,
+       860
+      ],
+      [
+       165,
+       860
+      ]
+     ],
+     "pivot": [
+      210,
+      300
+     ],
+     "amp": 0.6,
+     "feather": 18
+    }
+   },
+   "objects": [
+    {
+     "kind": "glow",
+     "x": 373,
+     "y": 150,
+     "r": 120,
+     "power": 110,
+     "seed": 3
+    }
+   ],
+   "sounds": [
+    [
+     "breath",
+     0.5,
+     -13
+    ]
+   ],
+   "caption_y": 0.1
+  },
+  {
+   "image": "../scenes/fear.png",
+   "t0": 26.0,
+   "t1": 31.4,
+   "caption": [
+    [
+     "Başqa",
+     26.25
+    ],
+    [
+     "bir",
+     26.48
+    ],
+    [
+     "kiçik",
+     26.64
+    ],
+    [
+     "araşdırmada",
+     26.87
+    ],
+    [
+     "daimi",
+     27.26
+    ],
+    [
+     "narahatlıq",
+     27.49
+    ],
+    [
+     "pozuntusu",
+     27.86
+    ],
+    [
+     "olan",
+     28.19
+    ],
+    [
+     "insanların",
+     28.39
+    ],
+    [
+     "qorxularının",
+     28.76
+    ],
+    [
+     "onda",
+     29.18
+    ],
+    [
+     "doqquzu",
+     29.38
+    ],
+    [
+     "baş",
+     29.66
+    ],
+    [
+     "vermədi.",
+     29.83
+    ]
+   ],
+   "camera": {
+    "z0": 1.25,
+    "z1": 1.05,
+    "cx0": 0.55,
+    "cx1": 0.47,
+    "cy0": 0.45,
+    "cy1": 0.48
+   },
+   "tint": [
+    0.76,
+    0.79,
+    0.92
+   ],
+   "movers": {
+    "head": {
+     "kind": "head_turn",
+     "ellipse": [
+      545,
+      430,
+      48,
+      62
+     ],
+     "pivot": [
+      552,
+      495
+     ],
+     "turn_deg": 3,
+     "turn_at": 1.0,
+     "feather": 16
+    },
+    "body": {
+     "kind": "breathe",
+     "poly": [
+      [
+       490,
+       480
+      ],
+      [
+       605,
+       480
+      ],
+      [
+       605,
+       820
+      ],
+      [
+       490,
+       820
+      ]
+     ],
+     "pivot": [
+      545,
+      820
+     ],
+     "period": 2.2,
+     "amp": 1.3,
+     "feather": 22
+    },
+    "curtain_m": {
+     "kind": "curtain",
+     "poly": [
+      [
+       215,
+       290
+      ],
+      [
+       365,
+       290
+      ],
+      [
+       365,
+       1000
+      ],
+      [
+       215,
+       1000
+      ]
+     ],
+     "pivot": [
+      290,
+      290
+     ],
+     "amp": 0.35,
+     "feather": 22
+    }
+   },
+   "objects": [
+    {
+     "kind": "wall_shadow",
+     "x": 330,
+     "top": 80,
+     "height": 960,
+     "grow_at": 0.5,
+     "alpha": 0.78
+    },
+    {
+     "kind": "glow",
+     "x": 130,
+     "y": 640,
+     "r": 140,
+     "power": 120,
+     "seed": 7
+    }
+   ],
+   "sounds": [
+    [
+     "heartbeat",
+     0.3,
+     -6
+    ],
+    [
+     "scrape",
+     2.6,
+     -15
+    ]
+   ],
+   "caption_y": 0.1
+  },
+  {
+   "image": "../scenes/face.png",
+   "t0": 31.4,
+   "t1": 34.6,
+   "caption": [
+    [
+     "Sən",
+     31.65
+    ],
+    [
+     "o",
+     31.89
+    ],
+    [
+     "mübahisəni",
+     32.05
+    ],
+    [
+     "başında",
+     32.56
+    ],
+    [
+     "yüz",
+     32.96
+    ],
+    [
+     "dəfə",
+     33.2
+    ],
+    [
+     "qazandın.",
+     33.48
+    ]
+   ],
+   "camera": {
+    "z0": 1.45,
+    "z1": 1.6,
+    "cx0": 0.55,
+    "cx1": 0.58,
+    "cy0": 0.45,
+    "cy1": 0.44
+   },
+   "tint": [
+    0.8,
+    0.83,
+    0.93
+   ],
+   "movers": {
+    "head": {
+     "kind": "head_turn",
+     "ellipse": [
+      400,
+      560,
+      230,
+      300
+     ],
+     "pivot": [
+      470,
+      880
+     ],
+     "turn_deg": -2.5,
+     "turn_at": 1.4,
+     "feather": 40
+    },
+    "jaw": {
+     "kind": "breathe",
+     "poly": [
+      [
+       400,
+       700
+      ],
+      [
+       640,
+       700
+      ],
+      [
+       650,
+       880
+      ],
+      [
+       420,
+       880
+      ]
+     ],
+     "pivot": [
+      520,
+      880
+     ],
+     "period": 3.2,
+     "amp": 0.8,
+     "feather": 30
+    },
+    "blanket": {
+     "kind": "breathe",
+     "poly": [
+      [
+       300,
+       960
+      ],
+      [
+       768,
+       900
+      ],
+      [
+       768,
+       1344
+      ],
+      [
+       250,
+       1344
+      ]
+     ],
+     "pivot": [
+      500,
+      1344
+     ],
+     "period": 3.2,
+     "phase": 0.4,
+     "feather": 40
+    }
+   },
+   "objects": [
+    {
+     "kind": "breath",
+     "x": 432,
+     "y": 700,
+     "period": 3.2,
+     "start": 0.3
+    },
+    {
+     "kind": "branch_shadows",
+     "speed": 0.12,
+     "seed": 7
+    }
+   ],
+   "sounds": [
+    [
+     "breath",
+     0.3,
+     -12
+    ]
+   ],
+   "caption_y": 0.1
+  },
+  {
+   "image": "../scenes/argue.png",
+   "t0": 34.6,
+   "t1": 37.4,
+   "caption": [
+    [
+     "Qarşındakı",
+     34.85
+    ],
+    [
+     "isə",
+     35.34
+    ],
+    [
+     "bundan",
+     35.57
+    ],
+    [
+     "heç",
+     35.92
+    ],
+    [
+     "xəbər",
+     36.14
+    ],
+    [
+     "tutmadı.",
+     36.45
+    ]
+   ],
+   "camera": {
+    "z0": 1.05,
+    "z1": 1.35,
+    "cx0": 0.55,
+    "cx1": 0.66,
+    "cy0": 0.42,
+    "cy1": 0.35
+   },
+   "tint": [
+    0.8,
+    0.82,
+    0.9
+   ],
+   "movers": {
+    "arm_r": {
+     "kind": "gesture",
+     "poly": [
+      [
+       345,
+       470
+      ],
+      [
+       565,
+       425
+      ],
+      [
+       590,
+       575
+      ],
+      [
+       350,
+       545
+      ]
+     ],
+     "pivot": [
+      575,
+      490
+     ],
+     "beats": [
+      0.5,
+      1.3,
+      2.2
+     ],
+     "beat_deg": -5,
+     "feather": 16
+    },
+    "head_r": {
+     "kind": "head_turn",
+     "ellipse": [
+      553,
+      372,
+      52,
+      74
+     ],
+     "pivot": [
+      565,
+      445
+     ],
+     "turn_deg": 3,
+     "turn_at": 0.9,
+     "feather": 16
+    },
+    "head_l": {
+     "kind": "sway",
+     "ellipse": [
+      222,
+      340,
+      52,
+      66
+     ],
+     "pivot": [
+      228,
+      410
+     ],
+     "amp": 1.1,
+     "speed": 1.7,
+     "feather": 16
+    },
+    "hand_l": {
+     "kind": "gesture",
+     "poly": [
+      [
+       255,
+       495
+      ],
+      [
+       340,
+       490
+      ],
+      [
+       345,
+       560
+      ],
+      [
+       258,
+       565
+      ]
+     ],
+     "pivot": [
+      250,
+      530
+     ],
+     "beats": [
+      0.9,
+      1.8
+     ],
+     "beat_deg": 6,
+     "phase": 1.0,
+     "feather": 12
+    },
+    "chest_l": {
+     "kind": "breathe",
+     "poly": [
+      [
+       115,
+       390
+      ],
+      [
+       285,
+       390
+      ],
+      [
+       295,
+       620
+      ],
+      [
+       120,
+       620
+      ]
+     ],
+     "pivot": [
+      200,
+      620
+     ],
+     "period": 2.4,
+     "amp": 1.2,
+     "feather": 22
+    }
+   },
+   "objects": [
+    {
+     "kind": "branch_shadows",
+     "speed": 0.18,
+     "seed": 11
+    }
+   ],
+   "sounds": [],
+   "caption_y": 0.1
+  }
+ ],
+ "sources": [
+  {
+   "claim": "2250 volunteers; minds wandered 46.9% of waking hours; mind-wandering typically made people less happy",
+   "source": "Killingsworth & Gilbert (2010), A wandering mind is an unhappy mind, Science 330:932",
+   "url": "https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/",
+   "also": "https://pubmed.ncbi.nlm.nih.gov/21071660/"
+  },
+  {
+   "claim": "29 people with generalized anxiety disorder; 91.4% of their worry predictions did not come true",
+   "source": "LaFreniere & Newman (2020), Exposing worry's deceit, Behavior Therapy 51(3):413-423",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480"
+  }
+ ]
+}
