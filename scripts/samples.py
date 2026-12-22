@@ -20,7 +20,7 @@ if what in ("all", "looks"):
                    f"?width=1080&height=1920&seed={seed}&model=flux&nologo=true&enhance=false")
             dst = out / f"look-{lk['id']}-{seed}.jpg"
             ok, err = False, ""
-            for attempt in range(4):
+            for attempt in range(7):
                 try:
                     data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "zulmet-studio"}), timeout=180).read()
                     if len(data) > 20000:
@@ -28,7 +28,7 @@ if what in ("all", "looks"):
                     err = f"small response {len(data)}"
                 except Exception as e:
                     err = str(e)
-                time.sleep(8 * (attempt + 1))
+                time.sleep(15 * (attempt + 1))
             report["looks"].append({"id": lk["id"], "seed": seed, "ok": ok, "err": None if ok else err})
             print("look", lk["id"], seed, ok, err if not ok else "")
 
@@ -48,12 +48,12 @@ if what in ("all", "voices"):
         mix_in = [main]
         if v.get("double"):
             sub = out / f"_{v['id']}_sub.wav"
-            sh("sox", "-G", str(dry), str(sub), "pitch", "-1200", "lowpass", "700", "gain", "-7")
+            sh("sox", str(dry), str(sub), "pitch", "-1200", "lowpass", "700", "gain", "-7")
             mix_in.append(sub)
         if v.get("whisper"):
             wh = out / f"_{v['id']}_wh.wav"
             # breathy layer: high band of the voice, tremolo, a few ms later
-            sh("sox", "-G", str(dry), str(wh), "highpass", "2200", "tremolo", "28", "40", "gain", "-4", "delay", "0.012")
+            sh("sox", str(dry), str(wh), "highpass", "2200", "tremolo", "28", "40", "gain", "-4", "delay", "0.012")
             mix_in.append(wh)
         mixed = out / f"_{v['id']}_mix.wav"
         if len(mix_in) > 1:
@@ -62,7 +62,7 @@ if what in ("all", "voices"):
             sh("cp", str(mix_in[0]), str(mixed))
         post = v["chain"][v["chain"].index("reverb"):] if "reverb" in v["chain"] else []
         final = out / f"voice-{v['id']}.wav"
-        sh("sox", "-G", str(mixed), "-c", "2", str(final), "gain", "-6", *post, "norm", "-1")
+        sh("sox", str(mixed), "-c", "2", str(final), "gain", "-6", *post, "norm", "-1")
         sh("ffmpeg", "-y", "-loglevel", "error", "-i", str(final), "-b:a", "192k", str(out / f"voice-{v['id']}.mp3"))
         final.unlink()
         for f in out.glob(f"_{v['id']}*"):
