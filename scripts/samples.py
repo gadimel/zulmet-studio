@@ -44,7 +44,7 @@ if what in ("all", "voices"):
         sh("ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "48000", "-ac", "1", str(dry))
         layers = [dry]
         main = out / f"_{v['id']}_main.wav"
-        sh("sox", "-G", str(dry), str(main), *v["chain"][:v["chain"].index("reverb")] if "reverb" in v["chain"] else v["chain"]) if v["chain"] else sh("cp", str(dry), str(main))
+        sh("sox", str(dry), str(main), *v["chain"][:v["chain"].index("reverb")] if "reverb" in v["chain"] else v["chain"]) if v["chain"] else sh("cp", str(dry), str(main))
         mix_in = [main]
         if v.get("double"):
             sub = out / f"_{v['id']}_sub.wav"
