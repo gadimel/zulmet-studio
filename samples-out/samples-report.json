@@ -1,0 +1,67 @@
+{
+ "looks": [
+  {
+   "id": "A-kolge-rahib",
+   "seed": 11,
+   "ok": true,
+   "err": null
+  },
+  {
+   "id": "A-kolge-rahib",
+   "seed": 29,
+   "ok": true,
+   "err": null
+  },
+  {
+   "id": "B-guzgudeki",
+   "seed": 11,
+   "ok": true,
+   "err": null
+  },
+  {
+   "id": "B-guzgudeki",
+   "seed": 29,
+   "ok": true,
+   "err": null
+  },
+  {
+   "id": "C-qedim-ruh",
+   "seed": 11,
+   "ok": true,
+   "err": null
+  },
+  {
+   "id": "C-qedim-ruh",
+   "seed": 29,
+   "ok": true,
+   "err": null
+  }
+ ],
+ "voices": [
+  {
+   "id": "1-babek-tebii",
+   "name": "Babək, emalsız",
+   "ok": true
+  },
+  {
+   "id": "2-derin-sakit",
+   "name": "Dərin və sakit",
+   "ok": true
+  },
+  {
+   "id": "3-piciltili",
+   "name": "Pıçıltılı",
+   "ok": true
+  },
+  {
+   "id": "4-ikiqat-varliq",
+   "name": "İkiqat varlıq",
+   "ok": true
+  },
+  {
+   "id": "5-qadin-ruh",
+   "name": "Qadın ruh (Banu)",
+   "ok": true
+  }
+ ]
+}
