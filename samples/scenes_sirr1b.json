@@ -1,0 +1,11 @@
+{
+ "style": "",
+ "looks": [
+  {"id": "C3-brain", "prompt": "black and white ink illustration with crosshatching on old creased paper, vintage anatomical engraving of a human head in profile with the brain visible, tangled threads and scribbled lines spinning out of the brain, old medical book style, realistic, detailed, serious, eerie"},
+  {"id": "C4-clock", "prompt": "black and white ink illustration with crosshatching on old creased paper, old alarm clock on a bedside table showing three o'clock at night, a glass of water, dark bedroom, cold moonlight from the window, realistic, graphic novel, serious, eerie"},
+  {"id": "C5-shadow", "prompt": "black and white ink illustration with crosshatching on old creased paper, a frightened man in pajamas standing in a dark room looking at a huge monstrous shadow on the wall, the shadow is cast by a coat hanging on a chair, lamp light, realistic proportions, graphic novel, serious, eerie"},
+  {"id": "C6-mirror", "prompt": "black and white ink illustration with crosshatching on old creased paper, a tired man standing alone in a small bathroom at night talking angrily to his reflection in the mirror, hands on the sink, single bulb light, realistic proportions, graphic novel, serious, eerie"}
+ ],
+ "seeds": [5, 23],
+ "width": 768, "height": 1344, "steps": 8
+}
