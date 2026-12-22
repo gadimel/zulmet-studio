@@ -63,12 +63,12 @@ class SceneLayers:
         taken = np.zeros((self.H, self.W), np.float32)
         for n in reversed(order):
             masks[n] = np.clip(masks[n] - taken, 0, 1); taken = np.maximum(taken, masks[n])
-        grow = np.ones((int(7 * k) | 1,) * 2, np.uint8)      # include the drawn outline around each part
+        grow = np.ones((int(3 * k) | 1,) * 2, np.uint8)      # just the drawn outline: no background is carried along
         hole = (cv2.dilate((taken > 0.05).astype(np.uint8), grow) > 0).astype(np.uint8)
         self.plate = fill(hd_rgb, hole, fill_mode)
         self.layers = []
         for n in order:
-            a = cv2.GaussianBlur(cv2.dilate(masks[n], np.ones((int(8 * k) | 1,) * 2, np.uint8)), (0, 0), 1.0 * k)   # covers its hole and outline
+            a = cv2.GaussianBlur(cv2.dilate(masks[n], np.ones((int(4 * k) | 1,) * 2, np.uint8)), (0, 0), 0.8 * k)   # covers its hole and outline
             m = movers_base[n]
             ys, xs = np.nonzero(a > 0.01)
             if len(ys) == 0:
