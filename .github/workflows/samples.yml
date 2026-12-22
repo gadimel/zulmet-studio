@@ -2,7 +2,7 @@ name: samples
 on:
   workflow_dispatch:
     inputs:
-      what: { description: "looks | voices | all", default: "all" }
+      what: { description: "looks | voices | gemini | all", default: "all" }
 jobs:
   samples:
     runs-on: ubuntu-latest
@@ -11,7 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg >/dev/null && python3 -m pip install -q edge-tts
-      - run: python3 scripts/samples.py samples-out "${{ github.event.inputs.what || 'all' }}"
+      - if: ${{ github.event.inputs.what != 'gemini' }}
+        run: python3 scripts/samples.py samples-out "${{ github.event.inputs.what || 'all' }}"
+      - if: ${{ github.event.inputs.what == 'gemini' }}
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 scripts/samples_gemini.py samples-out
       - name: Save results on branch samples-output
         if: always()
         run: |

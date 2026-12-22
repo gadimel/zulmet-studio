@@ -1,0 +1,17 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "text": "Bunu sənə heç kim deməyəcək. <short pause> Səni ən çox yoran iş deyil. <breath> Gecələr başında qurduğun söhbətlərdir. <long pause> <whispers> Onları burax.",
+ "style": "Azerbaijani. Slow, deep and menacing but intimate, like an ancient being quietly sharing a forbidden secret with one person. Natural human rhythm, real pauses and breaths, calm, never shouting.",
+ "variants": [
+  {"id": "g1-algenib-tebii", "voice": "Algenib", "fx": "none"},
+  {"id": "g2-algenib-varliq", "voice": "Algenib", "fx": "entity"},
+  {"id": "g3-charon-varliq", "voice": "Charon", "fx": "entity"},
+  {"id": "g4-enceladus-piciltili", "voice": "Enceladus", "fx": "whisper"},
+  {"id": "g5-gacrux-varliq", "voice": "Gacrux", "fx": "entity"}
+ ],
+ "fx": {
+  "none": {"pitch": 0, "sub_db": null, "whisper_db": null, "reverb": 12},
+  "entity": {"pitch": -230, "sub_db": -11, "whisper_db": -16, "reverb": 30},
+  "whisper": {"pitch": -120, "sub_db": -14, "whisper_db": -8, "reverb": 38}
+ }
+}
