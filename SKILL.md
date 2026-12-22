@@ -1,102 +1,86 @@
 ---
 name: zulmet-video
-description: Use when making, writing or checking a "Zülmət" short video — the Azerbaijani page where a dark hooded entity in front of a black eclipse reveals one "secret of life" per video (TikTok, Reels, Shorts, 9:16). Covers the character bible, how to write an episode script in Azerbaijani, and how to render it with this folder's scripts so every video keeps the same look, voice, sound and captions.
+description: Use when making, writing or checking a "Zülmət" short video — the Azerbaijani page where a dark ink-shadow entity with glowing ember eyes tells people one "secret of life" per video (TikTok, Reels, Shorts, 9:16). Covers the fixed look and sound rules, how to write an episode in Azerbaijani, how to make the scene pictures, and how to render with this repo so every video keeps the same format.
 ---
 
-# Zülmət — format bible and production
+# Zülmət — format bible v2 ("Mürəkkəb kölgə" / ink shadow)
 
 Zülmət is a page of its own. It has nothing to do with Gadimel or any other brand: no Gadimel name,
-logo, link, repo or account in any video, caption or file.
+logo, link, repo or account in any video, caption or file. Everything here runs with free tools
+(Python, ffmpeg, sox, GitHub Actions on this public repo). Nothing depends on Claude Duet.
 
-## 1. The character (fixed, never change in a single episode)
+The v1 look (hooded figure before an eclipse, `scripts/render.py`, `scene.frag`) is retired. Keep it only
+as history; do not use it.
 
-- **Who:** Zülmət, an ancient dark entity. It has watched people "for a thousand years" and tells
-  one uncomfortable truth about life per video. Calm, slow, certain. Never shouts. Unsettling, not gory.
-- **Look:** a tall hooded figure made of black smoke, standing in front of a black **eclipse** with a
-  cold silver corona and a thin blood-red inner edge. Inside the hood only darkness and two ember
-  eyes with vertical slit pupils, slanted (angry). A thin ember crack of a mouth glows only when it
-  speaks. Smoke drips from its edges and rises.
-- **Place:** an old stone chamber in near darkness. Three candles in front (two left/right, one small
-  right), rising embers and grey ash, ground fog, faint cold light from behind.
-- **Palette:** void black-blue, fog grey-blue, corona silver, ember orange eyes, candle amber, blood red
-  for emphasis. Stored in `style/style.json` → `palette`.
-- **Voice:** Azerbaijani male neural voice `az-AZ-BabekNeural`, slowed (-18 %) and lowered, then the
-  entity chain: main voice −330 cents, a sub-octave layer, a whisper double, light grit, a dark room
-  reverb. Offline fallback: espeak-ng Azerbaijani through the same chain (sounds more robotic).
-- **Sound:** synthesised dark drone in A (55 Hz) with wind and sub rumble, ducked under the voice.
-  Story beats get stings: hook = swell + deep boom + metal hit, name = boom, reveal = two heartbeats,
-  accent = soft boom + shimmer, end = swell + final boom and a cut to black. Master −14 LUFS.
-- **On screen:** top header "Z Ü L M Ə T" and "SİRR · N" (red). Word-by-word captions in Noto Serif
-  Display at 70 % height, emphasised words in blood red with ember glow. Effects: eyes open at 0.3 s,
-  glitch tear on hook/name/end, slow push-in, shake + corona flare + red flash on stings, random blinks,
-  film grain, light chromatic aberration. End card: wordmark + the episode's `end_line`.
+## 1. The look (fixed)
 
-## 2. Writing an episode (the only part that changes)
+- **Style:** black-and-white ink drawing with crosshatching on old creased paper, in the spirit of
+  graphic-novel horror reels. Clean and polished, not sketchy, not photoreal. Colours stay **pale**
+  (cold, washed blue-grey tint per scene). The only strong colour is **ember orange** (eyes, emphasised words).
+- **The entity:** a tall thin creature made of black ink strokes, round head, two big round eyes,
+  long arms with long clawed fingers, standing in a narrow wooden corridor under one hanging bulb
+  (`rigs/k1/char.png`, rig `rigs/k1-ink-shadow.json`, clean background `rigs/k1/plate-7.png`).
+  It is cut into parts (head, torso, arms, legs); every part moves on its own (head sway and twitch,
+  arm raise, breathing torso, slight leg sway). Fingers are part of the arm cut-outs, so nothing stays
+  frozen on the background.
+- **Frame:** torn paper edge, paper folds and stains overlay, **light vignette**, film grain, floating
+  dust, slight camera jitter.
+- **Captions:** word by word, font Caveat Brush (`assets/fonts`, full Azerbaijani letters), white with
+  a soft shadow, emphasised words in ember orange. Entity shot: lower third (y 0.70). Scenes: top (y 0.10–0.12)
+  so faces stay clear.
 
-Make `episodes/epNNN.json` (copy `episodes/ep001.json`):
+## 2. Structure of every video (fixed)
 
-```json
-{"id": "ep002", "number": 2, "title": "SİRR · 2", "topic": "...",
- "lines": [{"text": "...", "pause": 0.8, "fx": "hook"}, ...],
- "emphasis": ["exact", "words"], "end_line": "Növbəti sirr tezliklə"}
-```
+1. **First instant (0–0.55 s):** the whole entity is visible, full body, eyes dark.
+2. **Cane strike at ~0.55 s:** a dry, heavy sound of a cane struck on the floor of a closed room
+   (`sfx_dark.cane_strike`, with a sub hit). On that same frame the eyes ignite and the camera
+   **snaps** (0.14 s ease, short shake) to the head and upper body. This happens in every video.
+3. **Entity speaks the hook** (one line) while it moves: head twitch, arm raise, breathing.
+4. **The idea is shown over several different moving pictures** (one picture per sentence, usually 3–5),
+   never one picture for the whole idea. Each picture has **real, realistic moving things**: people breathe,
+   turn their head, move an arm or fingers, breath leaves the nose, curtains move, shadows of branches pass,
+   a man jabs his finger. Motions are small and slow, serious, never cartoonish.
+5. **Camera in scenes:** choose per shot: slow push-in, slow pull-out, slow pan, or still. Not every shot
+   needs a move.
+6. **Ending:** everything fades to black except the two eyes, and a second softer cane strike.
 
-Structure (8–11 lines, 35–48 s, about 45–60 words):
-1. **Hook** (`fx: hook`), 3–7 words, a line that stops the scroll and promises something hidden.
-   e.g. "Bunu sənə heç kim deməyəcək." / "Bu gün sənə bir sirr açacağam."
-2. **Who speaks** (optional after episode 1, `fx: name`): "Mən Zülmətəm."
-3. **Set-up** 1–2 lines: what people believe or do.
-4. **Reveal** (`fx: reveal`): "Və gördüyüm ən böyük sirr budur." or a variation.
-5. **The secret** in 2–4 short lines, the last one with `fx: accent`.
-6. **The turn**: one short instruction or image (`fx: accent`), e.g. "Onları burax."
-7. **Outro** (`fx: outro`): a hook for the next video ("Növbəti sirri yalnız qalanlara deyəcəyəm.").
+## 3. Sound (fixed)
 
-Rules:
-- Correct literary Azerbaijani (ə, ı, ğ, ş, ç, ö, ü). Short sentences, 3–9 words. Full stops between
-  sentences; no "...", dashes or emoji in `text`. Numbers in words.
-- One idea per video. Real, useful life insight (time, fear, regret, people, habits, attention,
-  loneliness, choices) told darkly. Not a horoscope, not fortune telling, not fake facts.
-- Safe bounds: no self-harm or suicide themes, no threats to the viewer, no real people, no medical,
-  money or legal claims stated as fact, no religion mocking, nothing sexual, nothing for children to fear.
-  Unsettling tone is the style; the message underneath is caring.
-- `emphasis`: 4–7 exact words (as written, punctuation ignored) shown in red.
-- `pause`: 0.5–1.1 s normally, 1.4–1.8 after the outro.
-- Keep the hook, reveal and outro formula; vary the wording so videos don't repeat.
+- Dark sinking drone (dissonant cluster, glass, low rumble, air) at −11 dB, reversed whispers at −19 dB.
+- Cane strike at the snap and at the end. A riser into each scene and a low sub hit on each cut.
+- Scene sounds that match the picture: heartbeat, breath, scrape. **No creak / squeak sounds.**
+- Voice on top (see 4). Master −14 LUFS.
 
-## 3. Rendering
+## 4. Voice
 
-Needs Linux with apt (Claude Code on claude.ai/code, GitHub Actions, any Ubuntu machine):
+The entity speaks with **Elcan's own recorded voice**, run through a timbre chain so the tone is
+not human but the manner of speaking stays human (pauses, stress, breath). He records each episode's
+lines on his phone; the file goes in `voice/epNNN.(m4a|wav|mp3)`. Do not replace it with a TTS voice
+unless he asks.
 
-```bash
-./setup.sh                         # once: ffmpeg, sox, espeak-ng, Noto fonts, Mesa (GL), Python libs
-./make.sh episodes/ep002.json      # voice -> sound -> picture -> check
-./make.sh episodes/ep002.json espeak   # offline voice if the neural voice can't be reached
-```
+## 5. Making an episode
 
-Output in `out/<id>/`: `zulmet-<id>.mp4`, `cover.jpg`, `sheet.jpg` (8 frames), `report.json`.
-Render time ≈ 6 min on 4 CPU cores (software GL, no GPU needed).
+1. **Write the lines** in Azerbaijani: one hook line for the entity, then 3–5 short sentences, each one a
+   picture. Calm, certain, uncomfortable truth. No self-harm, no real people, no health or money claims
+   stated as fact.
+2. **Make the pictures.** Write a config like `samples/scenes_sirr1.json` (prompt starts with
+   "black and white ink illustration with crosshatching on old creased paper, …, realistic, graphic novel,
+   serious, eerie"; 768x1344; seeds 5 and 23). Run the `images` workflow by hand on GitHub with that config
+   and a new `out_branch`; fetch the branch, pick the best seed (no extra limbs, eyes as wanted), copy into `scenes/`.
+3. **Write the episode file** like `episodes/ink-sinaq3.json`: duration, `cane_at` 0.55, `end_at`, emphasised
+   words, the entity's caption with word times, then one block per picture with time span, caption words,
+   camera (`z0 z1 cx0 cx1 cy0 cy1`), tint, **movers** (`breathe`, `head_turn`, `gesture`, `sway`, `fingers`,
+   `curtain`, each a polygon or ellipse on the picture plus a pivot), objects (`breath` puffs from a nose,
+   `branch_shadows`) and sounds. Find coordinates by drawing a 50 px grid on the picture.
+4. **Render:** `python3 scripts/ink_render.py episodes/ink-sinaq3.json out/video.mp4` (needs
+   `opencv-python-headless numpy pillow soundfile`, ffmpeg). About 40 s of CPU per second of video.
+5. **Check before sending:** take full-size frames across the whole video and look for white slivers in or
+   around the entity, frozen finger pieces, smeared patches on the corridor, swirls where a mover bends lines,
+   captions covering faces. Fix and render again.
 
-The neural voice needs internet access to Microsoft's speech service (`edge-tts`, free, no key). In a
-sandbox that blocks it, voice.py falls back to espeak and `report.json` says so. For the official
-route set `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` (Azure Speech free tier) and use engine `azure`.
-On GitHub, `.github/workflows/render.yml` renders an episode on push or by hand and uploads the MP4.
+## 6. Files
 
-## 4. Checking before you hand it over
-
-- `report.json` → `ok: true`, `voice_engine` = `edge` or `azure` (say so if it is `espeak`).
-- Look at `sheet.jpg` and `cover.jpg`: eyes visible, captions readable, nothing cut by the
-  TikTok side buttons (captions stay within the middle 76 %).
-- Listen for wrong stress or mispronounced words; rewrite the line rather than changing the voice.
-
-## 5. Posting copy (suggested)
-
-Caption: one line of the secret as a question + "Növbəti sirr üçün izlə." Hashtags (3–5):
-#zülmət #sirr #həyatdərsləri #azərbaycan #fyp. Posting is done by the owner; never post or schedule
-from an automated run without the owner's yes.
-
-## Files
-
-- `style/style.json` — every fixed setting (size, voice, palette, captions, music). Owner decisions.
-- `scripts/scene.frag` — the whole picture (GLSL). `scripts/still.py` — one frame for look checks.
-- `scripts/voice.py`, `scripts/sound.py`, `scripts/render.py`, `scripts/check.py` — the pipeline.
-- `episodes/` — one JSON per video. `out/` — renders (not kept in git).
+- `scripts/ink_render.py` renderer · `scripts/ink.py` paper, torn edge, captions, framing ·
+  `scripts/rig.py` cut-out rig · `scripts/warp.py` scene movers · `scripts/sfx_dark.py` all sounds.
+- `scripts/gen_images.py` + `.github/workflows/images.yml` free SDXL-Lightning pictures on GitHub.
+- `.github/workflows/inpaint.yml` redraws a background behind a cut-out (used for `rigs/k1/plate-*.png`).

@@ -117,3 +117,22 @@ def put(buf, x, t, gain):
     i = int(max(0, t) * SR); m = min(len(x), len(buf) - i)
     if m > 0:
         buf[i:i + m] += x[:m] * db(gain)
+
+
+def cane_strike(dur=2.5):
+    """A heavy cane struck once on a wooden floor in a closed room: dull knock, deep body, short room."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    x = np.zeros(n)
+    for f, tau, g in [(92, 0.28, 1.0), (158, 0.18, 0.7), (243, 0.12, 0.5), (412, 0.07, 0.35), (735, 0.035, 0.25), (1210, 0.02, 0.15)]:
+        x += g * np.sin(2 * np.pi * f * (1 - 0.04 * (1 - np.exp(-t / 0.05))) * t + rng.random()) * np.exp(-t / tau)
+    x += 1.2 * np.sin(2 * np.pi * 44 * t) * np.exp(-t / 0.42)                  # weight of the floor
+    click = hp(rng.standard_normal(n), 1800) * np.exp(-t / 0.004) * 0.6        # wood contact
+    x = x + click
+    x = np.tanh(1.6 * x / np.abs(x).max())
+    # closed room: a few early reflections + short dark tail
+    y = x.copy()
+    for d, g in [(0.011, 0.45), (0.017, 0.35), (0.023, 0.3), (0.031, 0.22), (0.047, 0.15)]:
+        k = int(d * SR); y[k:] += g * x[:-k]
+    tail = lp(rng.standard_normal(n), 900) * np.exp(-t / 0.35) * 0.05
+    y = lp(y, 3500) + np.convolve(np.abs(x[:2000]).sum() * 0 + tail, [1], "same")
+    return norm(y)
