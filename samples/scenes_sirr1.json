@@ -1,0 +1,9 @@
+{
+ "style": "",
+ "looks": [
+  {"id": "C1-argue", "prompt": "black and white ink illustration with crosshatching on old creased paper, two people standing face to face arguing in a dark empty room, one man pointing his finger, tense faces, dramatic side light and long shadows, realistic proportions, graphic novel, serious, eerie"},
+  {"id": "C2-face", "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a tired man's face lying on a pillow at night, eyes wide open staring at the ceiling, dark circles under his eyes, cold moonlight on his face, realistic, graphic novel, serious, eerie"}
+ ],
+ "seeds": [5, 23],
+ "width": 768, "height": 1344, "steps": 8
+}
