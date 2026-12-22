@@ -1,0 +1,9 @@
+{
+ "style": "",
+ "looks": [
+  {"id": "B1-bed", "prompt": "black and white ink illustration with dense crosshatching on old creased paper, one single man lying alone in his bed at night with open eyes staring at the ceiling, small empty bedroom, one window with moonlight, nobody else in the room, graphic novel, eerie, clean composition"},
+  {"id": "B2-bed", "prompt": "black and white ink illustration with crosshatching on old creased paper, top-down view of one lonely man lying awake in bed at night, blanket, empty dark room around him, long shadows, nobody else, graphic novel, eerie, clean composition"}
+ ],
+ "seeds": [5, 23],
+ "width": 768, "height": 1344, "steps": 8
+}
