@@ -1,0 +1,13 @@
+{
+ "style": "",
+ "looks": [
+  {"id": "K1-char", "prompt": "black and white ink illustration with dense crosshatching on old creased folded paper, paper cutout animation look, a tall shadow creature made of scribbled black ink with long thin fingers, two glowing ember orange eyes and a wide jagged white grin, standing in a dim stone corridor, monochrome except the eyes, grainy, eerie, graphic novel"},
+  {"id": "K1-scene", "prompt": "black and white ink illustration with dense crosshatching on old creased folded paper, paper cutout animation look, a man lying awake in bed at night staring at the ceiling, above him floating cutout heads of people talking to each other, monochrome, grainy, eerie, graphic novel"},
+  {"id": "K2-char", "prompt": "black and white ink illustration on old creased paper, a ragged torn hole in the paper revealing total darkness, inside the darkness only two glowing ember eyes and a wide jagged white grin staring at the viewer, crosshatched paper edges, monochrome except the eyes, grainy, eerie, graphic novel"},
+  {"id": "K2-scene", "prompt": "black and white ink illustration with crosshatching on old creased paper, paper cutout animation look, a crowded city street with people walking, one man in the middle frozen and looking up, a giant shadow with glowing eyes looms over the buildings, monochrome, grainy, eerie, graphic novel"},
+  {"id": "K3-char", "prompt": "sepia brown ink illustration with crosshatching on yellowed aged creased paper, paper cutout animation look, a tall hooded shadow figure with two glowing red eyes, holding an old candle, dark crooked room, red accent only on the eyes and candle flame, grainy, eerie, graphic novel"},
+  {"id": "K3-scene", "prompt": "sepia brown ink illustration with crosshatching on yellowed aged creased paper, paper cutout animation look, a man sitting on the edge of his bed at night holding his head, around him floating cutout speech bubbles and faces of people, small red accent, grainy, eerie, graphic novel"}
+ ],
+ "seeds": [5],
+ "width": 768, "height": 1344, "steps": 8
+}
