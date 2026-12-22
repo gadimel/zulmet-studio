@@ -3,21 +3,43 @@ on:
   workflow_dispatch:
     inputs:
       config: { description: "image config", default: "samples/looks_sdxl.json" }
+      groups: { description: "comma separated id prefixes run in parallel", default: "" }
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { groups: "${{ steps.g.outputs.groups }}" }
+    steps:
+      - id: g
+        run: |
+          G="${{ github.event.inputs.groups }}"; [ -z "$G" ] && G="ALL"
+          echo "groups=$(echo "$G" | jq -Rc 'split(",")')" >> $GITHUB_OUTPUT
   images:
+    needs: plan
+    strategy: { matrix: { group: "${{ fromJson(needs.plan.outputs.groups) }}" }, fail-fast: false }
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: hf-sdxl-lightning-v1 }
       - run: python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu && python3 -m pip install -q diffusers transformers accelerate safetensors huggingface_hub
-      - run: python3 scripts/gen_images.py "${{ github.event.inputs.config || 'samples/looks_sdxl.json' }}" images-out
-      - name: Save results on branch images-output
+      - run: |
+          P="${{ matrix.group }}"; [ "$P" = "ALL" ] && P=""
+          python3 scripts/gen_images.py "${{ github.event.inputs.config || 'samples/looks_sdxl.json' }}" images-out "$P"
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: |
+        with: { name: "img-${{ matrix.group }}", path: images-out }
+  save:
+    needs: images
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dl, pattern: "img-*", merge-multiple: true }
+      - run: |
           git config user.name "zulmet-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout --orphan images-output
-          git rm -rq --cached . ; find . -mindepth 1 -maxdepth 1 ! -name images-out ! -name .git -exec rm -rf {} +
+          git rm -rq --cached . ; mkdir -p images-out && cp dl/* images-out/ ; find . -mindepth 1 -maxdepth 1 ! -name images-out ! -name .git -exec rm -rf {} +
           git add images-out && git commit -qm "images $(date -u +%F-%H%M)" && git push -f origin images-output

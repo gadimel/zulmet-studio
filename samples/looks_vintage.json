@@ -1,0 +1,13 @@
+{
+ "style": "",
+ "looks": [
+  {"id": "S1-char", "prompt": "1930s vintage black and white cartoon, rubber hose animation style, a tall spooky hooded shadow creature with big glowing white eyes and a wide grin, haunted old attic with candles and cobwebs, heavy film grain, scratched old film, vignette, eerie, ink and paint cel"},
+  {"id": "S1-scene", "prompt": "1930s vintage black and white cartoon, rubber hose animation style, a small man lying awake in bed at night, worried, above him ghostly cartoon heads arguing in a cloud of thought, moonlight through window, heavy film grain, scratched old film, vignette, eerie"},
+  {"id": "S2-char", "prompt": "antique victorian engraving illustration, detailed ink crosshatching on aged yellowed paper, sepia, a tall hooded dark entity with glowing eyes standing among candles in a gothic crypt, old book plate, eerie, mysterious, stains on paper"},
+  {"id": "S2-scene", "prompt": "antique victorian engraving illustration, detailed ink crosshatching on aged yellowed paper, sepia, a man lying awake in bed at night, faint ghostly figures of people talking float above him like smoke, old book plate, eerie, stains on paper"},
+  {"id": "S3-char", "prompt": "1970s vintage hand-painted animated film still, faded muted colors, grainy 16mm film, painterly cel animation, a tall hooded dark spirit with glowing amber eyes in a misty candlelit old stone room, eerie, melancholic, dust and scratches"},
+  {"id": "S3-scene", "prompt": "1970s vintage hand-painted animated film still, faded muted colors, grainy 16mm film, painterly cel animation, a lonely man lying awake in bed at night, translucent ghostly people talking float above him, blue moonlight, eerie, melancholic, dust and scratches"}
+ ],
+ "seeds": [5, 23],
+ "width": 768, "height": 1344, "steps": 8
+}
