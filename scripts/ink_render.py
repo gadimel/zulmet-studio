@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ink import paper_overlay, torn_mask, place, Captions
 from rig import figure_mask, clean_plate, Rig
 from warp import Mover, Warper
+from layers import SceneLayers, LAYER_KINDS
 import sfx_dark as X
 
 W, H, FPS = 1080, 1920, 30
@@ -245,46 +246,61 @@ def moving_shadows(img, t, speed=0.25, seed=0):
     img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(14 * K)))
 
 def lid_prep(im, eyes):
-    """Skin without the eyes: the eye areas filled from the skin around them, to draw closing lids from."""
-    hole = np.zeros(im.shape[:2], np.uint8)
-    for cx, cy, rx, ry in eyes:
-        cv2.ellipse(hole, (int(cx), int(cy)), (int(rx * 1.1), int(ry * 1.25)), 0, 0, 360, 255, -1)
-    skin = cv2.inpaint(im, hole, int(9 * K), cv2.INPAINT_TELEA).astype(np.float32)
-    # lid texture: the skin just above each eye, moved down, so the lid keeps the drawing's ink lines
-    for cx, cy, rx, ry in eyes:
-        sh = int(ry * 1.35)
-        x0, x1 = int(cx - rx * 1.3), int(cx + rx * 1.3); y0, y1 = int(cy - ry * 1.6), int(cy + ry * 1.6)
-        src = im[y0 - sh:y1 - sh, x0:x1].astype(np.float32)
-        skin[y0:y1, x0:x1] = 0.35 * skin[y0:y1, x0:x1] + 0.65 * src
-    return np.clip(skin, 0, 255).astype(np.uint8)
+    """Skin tone for each closing lid, taken from the light skin around that eye.
+    eyes: [{"upper": [[x,y],..], "lower": [[x,y],..]}, ..] the two lid lines of the eye opening, corner to corner."""
+    g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY); tones = []
+    for e in eyes:
+        pts = np.array(e["upper"] + e["lower"], np.float32)
+        x0, y0 = pts.min(0); x1, y1 = pts.max(0); w, h = x1 - x0, y1 - y0
+        X0, X1, Y0, Y1 = int(x0 - w), int(x1 + w), int(y0 - h), int(y1 + h)
+        patch = im[Y0:Y1, X0:X1].reshape(-1, 3).astype(np.float32); pg = g[Y0:Y1, X0:X1].reshape(-1)
+        tones.append(patch[pg >= np.percentile(pg, 75)].mean(0))
+    return tones
 
-def lids(im, skin, eyes, c):
-    """Upper lids come down over the eyes (c = 0 open .. 1 shut); a dark lash line follows the lid edge."""
+def lids(im, tones, eyes, c):
+    """The upper lid closes over the eye opening only: skin tone inside the opening down to the lid edge,
+    a crisp ink lash line on the edge, and two short creases when squeezed. Nothing outside the eye changes."""
     if c <= 0.01:
         return im
-    out = im.copy(); H_, W_ = im.shape[:2]
-    for cx, cy, rx, ry in eyes:
-        x0, x1 = int(max(0, cx - rx * 1.3)), int(min(W_, cx + rx * 1.3)); y0, y1 = int(max(0, cy - ry * 1.6)), int(min(H_, cy + ry * 1.6))
-        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
-        u = (xx - cx) / (rx * 1.1)
-        inside = np.clip(1 - u ** 2, 0, 1)
-        top = cy - ry * 1.2 * np.sqrt(inside); bot = cy + ry * 1.15 * np.sqrt(inside)
-        edge = top + (bot - top) * c                      # lid edge travels from the top of the eye down
-        cover = np.clip((edge - yy) / (2.0 * K), 0, 1) * (yy > top - 3 * K) * (inside > 0)
-        cover = cv2.GaussianBlur(cover.astype(np.float32), (0, 0), 1.0 * K)[..., None]
+    out = im.copy()
+    for e, tone in zip(eyes, tones):
+        up = np.array(e["upper"], np.float32); lo = np.array(e["lower"], np.float32)
+        up = up[np.argsort(up[:, 0])]; lo = lo[np.argsort(lo[:, 0])]
+        x0 = int(min(up[:, 0].min(), lo[:, 0].min())) - 2; x1 = int(max(up[:, 0].max(), lo[:, 0].max())) + 3
+        y0 = int(min(up[:, 1].min(), lo[:, 1].min()) - 14 * K); y1 = int(max(up[:, 1].max(), lo[:, 1].max()) + 6 * K)
+        xs = np.arange(x0, x1, dtype=np.float32)
+        yu = np.interp(xs, up[:, 0], up[:, 1]); yl = np.interp(xs, lo[:, 0], lo[:, 1])
+        span = np.clip((xs - xs.min()) / max(1, xs.max() - xs.min()), 0, 1); mid = np.sin(np.pi * span)
+        yl_in = np.maximum(yl - 1.0 * K, yu)                   # stay just inside the lower lid line
+        edge = yu + (yl_in - yu) * c
+        yy = np.arange(y0, y1, dtype=np.float32)[:, None]
+        cover = np.clip((edge[None] - yy) / (1.2 * K) + 0.5, 0, 1) * np.clip((yy - (yu[None] - 1.5 * K)) / (1.2 * K), 0, 1)
+        depth = np.clip((yy - yu[None]) / np.maximum(edge[None] - yu[None], 1), 0, 1)
+        lid = tone[None, None, :] * (1 - 0.18 * depth[..., None])
         reg = out[y0:y1, x0:x1].astype(np.float32)
-        reg = reg * (1 - cover) + skin[y0:y1, x0:x1].astype(np.float32) * cover
-        lash = np.exp(-((yy - edge) / (2.8 * K)) ** 2) * (inside > 0.05) * min(1.0, c * 1.6)
-        reg = reg * (1 - 0.95 * lash[..., None])
-        if c > 0.9:                                        # squeezed: two short creases
-            for k_, off in ((0.6, -0.55), (0.45, -0.95)):
-                cr = np.exp(-((yy - (cy + ry * off - 0.15 * ry * u ** 2)) / (1.6 * K)) ** 2) * (np.abs(u) < k_)
-                reg = reg * (1 - 0.5 * cr[..., None])
+        reg = reg * (1 - cover[..., None]) + lid * cover[..., None]
+        for dpos, alpha_ in ((0.33, 0.22), (0.62, 0.3)):      # two thin ink strokes give the lid the drawing's hatching
+            yh = yu + (edge - yu) * dpos
+            hl = np.clip(1 - np.abs(yy - yh[None]) / (0.7 * K), 0, 1) * (np.abs(span - 0.5) < 0.38)[None] * cover
+            reg = reg * (1 - alpha_ * hl[..., None])
+        w = (1.0 + 1.4 * c) * K * (0.3 + 0.7 * mid)[None]     # lash line: thick in the middle, thin at the corners
+        lash = np.clip(1 - np.abs(yy - edge[None]) / w, 0, 1) * min(1.0, c * 1.8)
+        reg = reg * (1 - 0.9 * lash[..., None]) + 10 * lash[..., None]
+        if c > 0.7:                                            # short lashes along the closed lid
+            for j in range(4, len(xs) - 4, max(3, int(5 * K))):
+                L_ = (2.5 + 2.5 * mid[j]) * K * min(1, (c - 0.7) / 0.3)
+                cv2.line(reg, (j, int(edge[j] - y0)), (int(j - 0.4 * L_), int(edge[j] - y0 + L_)), (25, 25, 25), max(1, int(0.8 * K)), cv2.LINE_AA)
+        if c > 0.85:                                           # squeezed: two short creases above the lid line
+            k_ = (c - 0.85) / 0.15
+            for off, part in ((5.0, 0.7), (9.0, 0.45)):
+                yc = yu - off * K * (0.6 + 0.4 * mid)
+                cr = np.clip(1 - np.abs(yy - yc[None]) / (0.9 * K), 0, 1) * (np.abs(span - 0.5) < part / 2)[None]
+                reg = reg * (1 - 0.55 * k_ * cr[..., None])
         out[y0:y1, x0:x1] = np.clip(reg, 0, 255).astype(np.uint8)
     return out
 
 # ---------------- scenes with puppet-warp movers ----------------
-GEOM = {"eyes", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather"}
+GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather"}
 def scaled(d, k):
     """Coordinates in a scene file are written for a 768 px wide picture; scale them to the real picture."""
     if isinstance(d, dict):
@@ -311,10 +327,16 @@ for sc0 in spec["scenes"]:
             vms[j] = vessel_mask(im, o["box"])
         if o["kind"] == "eyelids":
             o["_skin"] = lid_prep(im, o["eyes"])
-    movers = {}
-    for name, m in sc["movers"].items():
-        movers[name] = Mover("x", sh_, sw_, feather=m.get("feather", 18 * ks), poly=m.get("poly"), ellipse=m.get("ellipse"), pivot=tuple(m["pivot"]))
-    scenes.append(dict(sc=sc, img=im, k=ks, vms=vms, movers=movers, warper=Warper(sh_, sw_), dust=make_dust(sw_, sh_)))
+    movers = {}; layers = None
+    if sc0.get("layers", True) and any(m["kind"] in LAYER_KINDS for m in sc0.get("movers", {}).values()):
+        # every moving part is cut out on its own layer; the background behind it stays perfectly still
+        base_path = root / sc0.get("image_base", sc0["image"].replace("scenes_hd", "scenes"))
+        base = cv2.cvtColor(cv2.imread(str(base_path)), cv2.COLOR_BGR2RGB)
+        layers = SceneLayers(base, im, sc0["movers"], ks, sc0.get("fill", "both"))
+    else:
+        for name, m in sc["movers"].items():
+            movers[name] = Mover("x", sh_, sw_, feather=m.get("feather", 18 * ks), poly=m.get("poly"), ellipse=m.get("ellipse"), pivot=tuple(m["pivot"]))
+    scenes.append(dict(sc=sc, img=im, k=ks, vms=vms, movers=movers, layers=layers, warper=Warper(sh_, sw_), dust=make_dust(sw_, sh_)))
 K = 1.0
 
 def blink_curve(tt, times, close=0.10, hold=0.38, opn=0.22):
@@ -330,25 +352,25 @@ def scene_moves(sc, movers, tt, k=1.0):
     """Clearly visible but realistic motions per mover kind, driven by time."""
     out = []
     for name, m in sc.get("movers", {}).items():
-        kind = m["kind"]; mv = movers[name]; ph = m.get("phase", 0.0); amp = m.get("amp", 1.0)
+        kind = m["kind"]; mv = movers.get(name); ph = m.get("phase", 0.0); amp = m.get("amp", 1.0)
         if kind == "breathe":                  # chest/blanket rises and falls
             b = math.sin(2 * math.pi * tt / m.get("period", 3.4) + ph)
-            out.append((mv, {"sx": 1 + 0.010 * amp * b, "sy": 1 + 0.032 * amp * b}))
+            out.append((name, mv, {"sx": 1 + 0.010 * amp * b, "sy": 1 + 0.032 * amp * b}))
         elif kind == "head_turn":              # slow drift + one deliberate turn
             turn = m.get("turn_deg", 5) * ease((tt - m.get("turn_at", 1.2)) / 0.9)
-            out.append((mv, {"rot": 2.2 * amp * math.sin(tt * 0.9 + ph) + turn}))
+            out.append((name, mv, {"rot": 2.2 * amp * math.sin(tt * 0.9 + ph) + turn}))
         elif kind == "gesture":                # an arm jabs or lifts a few times
             jab = sum(math.exp(-((tt - s_) / 0.18) ** 2) for s_ in m.get("beats", [0.6, 1.6, 2.4]))
-            out.append((mv, {"rot": amp * (2.5 * math.sin(tt * 1.3 + ph) + m.get("beat_deg", 4) * jab)}))
+            out.append((name, mv, {"rot": amp * (2.5 * math.sin(tt * 1.3 + ph) + m.get("beat_deg", 4) * jab)}))
         elif kind == "sway":
-            out.append((mv, {"rot": amp * 2.5 * math.sin(tt * m.get("speed", 1.1) + ph)}))
+            out.append((name, mv, {"rot": amp * 2.5 * math.sin(tt * m.get("speed", 1.1) + ph)}))
         elif kind == "curtain":
-            out.append((mv, {"wave": (amp * 7 * k * math.sin(tt * 0.9 + ph), 260 * k, tt * 1.7 + ph, "x")}))
+            out.append((name, mv, {"wave": (amp * 7 * k * math.sin(tt * 0.9 + ph), 260 * k, tt * 1.7 + ph, "x")}))
         elif kind == "fingers":
-            out.append((mv, {"rot": amp * 5 * math.sin(tt * 3.1 + ph) * (0.4 + 0.6 * abs(math.sin(tt * 0.7)))}))
+            out.append((name, mv, {"rot": amp * 5 * math.sin(tt * 3.1 + ph) * (0.4 + 0.6 * abs(math.sin(tt * 0.7)))}))
         elif kind == "blink":                  # eyes squeeze shut and open again
             c = blink_curve(tt, m.get("times", [0.9]))
-            out.append((mv, {"sy": 1 - 0.88 * c, "sx": 1 + 0.06 * c}))
+            out.append((name, mv, {"sy": 1 - 0.88 * c, "sx": 1 + 0.06 * c}))
     return out
 
 # ---------------- sound ----------------
@@ -484,7 +506,13 @@ for i in range(int(T * FPS)):
         for o in sc["objects"]:
             if o["kind"] == "eyelids":
                 base = lids(base, o["_skin"], o["eyes"], blink_curve(tt, o.get("times", [0.9])))
-        img = S["warper"].warp(base, scene_moves(sc, S["movers"], tt, K))
+        if S["layers"] is not None:
+            img = S["layers"].compose({n: p_ for n, _mv, p_ in scene_moves(sc, S["movers"], tt, K)})
+            for o in sc["objects"]:
+                if o["kind"] == "eyelids":
+                    img = lids(img, o["_skin"], o["eyes"], blink_curve(tt, o.get("times", [0.9])))
+        else:
+            img = S["warper"].warp(base, [(mv, p_) for _n, mv, p_ in scene_moves(sc, S["movers"], tt, K)])
         f = pale(img.astype(np.float32) / 255, tuple(sc.get("tint", (0.8, 0.84, 0.94))))
         for j, vm in S["vms"].items():
             o = sc["objects"][j]
