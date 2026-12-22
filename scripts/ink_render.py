@@ -254,7 +254,7 @@ def lid_prep(im, eyes):
         x0, y0 = pts.min(0); x1, y1 = pts.max(0); w, h = x1 - x0, y1 - y0
         X0, X1, Y0, Y1 = int(x0 - w), int(x1 + w), int(y0 - h), int(y1 + h)
         patch = im[Y0:Y1, X0:X1].reshape(-1, 3).astype(np.float32); pg = g[Y0:Y1, X0:X1].reshape(-1)
-        tones.append(patch[pg >= np.percentile(pg, 75)].mean(0))
+        tones.append(patch[pg >= np.percentile(pg, 75)].mean(0) * 0.74)   # a lid is in shadow: darker than the lit skin
     return tones
 
 def lids(im, tones, eyes, c):
@@ -276,7 +276,7 @@ def lids(im, tones, eyes, c):
         yy = np.arange(y0, y1, dtype=np.float32)[:, None]
         cover = np.clip((edge[None] - yy) / (1.2 * K) + 0.5, 0, 1) * np.clip((yy - (yu[None] - 1.5 * K)) / (1.2 * K), 0, 1)
         depth = np.clip((yy - yu[None]) / np.maximum(edge[None] - yu[None], 1), 0, 1)
-        lid = tone[None, None, :] * (1 - 0.18 * depth[..., None])
+        lid = tone[None, None, :] * (1 - 0.28 * depth[..., None])
         reg = out[y0:y1, x0:x1].astype(np.float32)
         reg = reg * (1 - cover[..., None]) + lid * cover[..., None]
         for dpos, alpha_ in ((0.33, 0.22), (0.62, 0.3)):      # two thin ink strokes give the lid the drawing's hatching
@@ -391,6 +391,15 @@ for s in spec["scenes"]:
                "ticks": lambda: X.clock_ticks(s["t1"] - s["t0"] - at, 0.0), "whispers": lambda: X.whispers(s["t1"] - s["t0"] - at)}[kind]()
         X.put(mix, snd, s["t0"] + at, g)
 X.put(mix, X.dread_rumble(4.0, 0.5), spec["end_at"] - 0.45, -5)
+if spec.get("voice"):
+    # the entity's voice on top; the bed ducks under it so every word stays clear
+    vo, vsr = sf.read(str(root / spec["voice"]["file"]))
+    if vo.ndim > 1: vo = vo.mean(1)
+    if vsr != X.SR:
+        vo = np.interp(np.arange(int(len(vo) * X.SR / vsr)) / X.SR, np.arange(len(vo)) / vsr, vo)
+    vbuf = np.zeros(n); X.put(vbuf, vo, spec["voice"].get("at", 0.0), spec["voice"].get("gain", 0))
+    env = X.lp(np.abs(vbuf), 6); env = np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
+    mix = mix * (1 - 0.55 * env) + vbuf * 1.25
 fade = np.ones(n); fade[-int(0.5 * X.SR):] = np.linspace(1, 0, int(0.5 * X.SR)) ** 2
 mix = X.norm(mix * fade, 0.85)
 wav = out.with_suffix(".wav"); sf.write(str(wav), np.stack([mix, mix * 0.97], 1).astype(np.float32), X.SR)
@@ -549,7 +558,7 @@ for i in range(int(T * FPS)):
     if kb > 0:
         g = cv2.GaussianBlur(g, (0, 0), 1 + 30 * kb) * (1 - 0.96 * kb)
     g = g * paper * vig * tmask
-    ke = ease((t - (END - 0.7)) / 1.1) if t >= END - 0.7 else 0.0
+    ke = ease((t - (END - 0.1)) / 1.0) if t >= END - 0.1 else 0.0   # the eyes come only once the picture is dark
     if ke > 0:
         g = g + END_EYES * ke * (0.9 + 0.1 * math.sin(t * 9))
     g = tv_fx(g, t, i)

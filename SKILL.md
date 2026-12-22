@@ -78,6 +78,13 @@ not human but the manner of speaking stays human (pauses, stress, breath). He re
 lines on his phone; the file goes in `voice/epNNN.(m4a|wav|mp3)`. Do not replace it with a TTS voice
 unless he asks.
 
+**How the voice is made (as in Sirr 1):** split his recording into the lines by its pauses, shorten any
+pause longer than 0.85 s, put line 1 at 1.4 s (right after the snap), then: pitch down about 3 semitones,
+a sub-octave layer quietly under it, a thin airy whisper layer, light compression and grit, and a dark
+room reverb (`sox`, see the episode's `voice` block). The music ducks under the voice so every word is
+clear. Scenes start 0.35 s before their line, word-by-word captions follow the speech by syllables, and a
+line over 7 s gets a second, closer shot of the same picture. Keep the voice files out of the public repo.
+
 ## 5. Making an episode
 
 1. **Write the lines** in Azerbaijani: one hook line for the entity, then 8–10 short sentences, each one a

@@ -77,7 +77,7 @@ class SceneLayers:
             y0, y1 = max(0, ys.min() - pad), min(self.H, ys.max() + pad); x0, x1 = max(0, xs.min() - pad), min(self.W, xs.max() + pad)
             rgba = np.dstack([hd_rgb[y0:y1, x0:x1].astype(np.float32), a[y0:y1, x0:x1] * 255])
             self.layers.append(dict(name=n, rgba=rgba, box=(x0, y0, x1, y1), pivot=(m["pivot"][0] * k, m["pivot"][1] * k),
-                                    parent=m.get("parent")))
+                                    parent=m.get("parent"), fix=m.get("fix", ["top"])))
         self.mask_union = taken
 
     def compose(self, params):
@@ -101,8 +101,14 @@ class SceneLayers:
                 amp, lam, ph, _ = p["wave"]
                 hh, ww = src.shape[:2]
                 yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
-                fall = np.clip(yy / max(1, hh), 0, 1)              # hangs from the top: the bottom moves most
-                mx = xx - amp * fall * np.sin(2 * math.pi * (yy + y0) / lam + ph)
+                env = np.ones_like(yy)
+                al0 = src[..., 3] > 8
+                for edge in L.get("fix", ["top"]):             # edges that stay put (where the cloth meets the frame)
+                    if edge == "top":    env *= np.clip(yy / (0.35 * hh), 0, 1)
+                    if edge == "bottom": env *= np.clip((hh - 1 - yy) / (0.25 * hh), 0, 1)
+                    if edge == "left":   env *= np.clip(xx / (0.3 * ww), 0, 1)
+                    if edge == "right":  env *= np.clip((ww - 1 - xx) / (0.3 * ww), 0, 1)
+                mx = (xx - amp * env * np.sin(2 * math.pi * (yy + y0) / lam + ph)).astype(np.float32)
                 src = cv2.remap(src, mx, yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
             # warp the crop into frame coordinates
             Mc = M @ np.array([[1, 0, x0], [0, 1, y0], [0, 0, 1]], np.float64)
