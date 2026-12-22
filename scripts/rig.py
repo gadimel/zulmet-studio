@@ -61,9 +61,27 @@ def figure_mask(img_bgr, rect, dark=110, extra=None, hands=None):
     return m
 
 
-def clean_plate(img_bgr, mask):
+def clean_plate(img_bgr, mask, mirror_x=None, extra_boxes=None):
+    """Background without the figure. Holes are filled first from the picture mirrored around
+    mirror_x (corridors and rooms are roughly symmetric), then inpainted."""
     big = cv2.dilate(mask, np.ones((25, 25), np.uint8))
-    plate = cv2.inpaint(img_bgr, big * 255, 18, cv2.INPAINT_TELEA)
+    for bx, by, bw, bh, *_ in extra_boxes or []:
+        big[by:by + bh, bx:bx + bw] |= cv2.dilate(mask[by:by + bh, bx:bx + bw], np.ones((41, 41), np.uint8))
+    plate = img_bgr.copy()
+    if mirror_x is not None:
+        H, W = mask.shape
+        mapx = (2 * mirror_x - np.arange(W, dtype=np.float32))[None, :].repeat(H, 0)
+        mapy = np.arange(H, dtype=np.float32)[:, None].repeat(W, 1)
+        mir = cv2.remap(img_bgr, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        mir_hole = cv2.remap(big, mapx, mapy, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=1)
+        ok = (big > 0) & (mir_hole == 0)
+        plate[ok] = mir[ok]
+        big = ((big > 0) & ~ok).astype(np.uint8)
+        # soften the seam between original and mirrored pixels
+        seam = cv2.dilate(ok.astype(np.uint8), np.ones((3, 3), np.uint8)) - cv2.erode(ok.astype(np.uint8), np.ones((3, 3), np.uint8))
+        plate = np.where(seam[..., None] > 0, cv2.GaussianBlur(plate, (5, 5), 0), plate)
+    if big.any():
+        plate = cv2.inpaint(plate, big * 255, 12, cv2.INPAINT_TELEA)
     return plate
 
 
@@ -72,10 +90,14 @@ class Rig:
         self.H, self.W = mask.shape
         soft = cv2.GaussianBlur(mask.astype(np.float32), (5, 5), 0)
         self.parts = []
+        gray = img_rgb.astype(np.float32).mean(axis=2)
+        dark_alpha = np.clip((205 - gray) / 60, 0, 1)            # light specks inside the outline stay behind
         for name, p in sorted(cfg["parts"].items(), key=lambda kv: kv[1].get("z", 0)):
             pm = np.zeros_like(mask, np.uint8)
             cv2.fillPoly(pm, [np.array(p["poly"], np.int32)], 1)
             pm = cv2.GaussianBlur(pm.astype(np.float32), (9, 9), 0) * soft
+            if name != cfg.get("head_part"):
+                pm = pm * dark_alpha
             rgba = np.dstack([img_rgb, (pm * 255).astype(np.uint8)])
             self.parts.append((name, Image.fromarray(rgba, "RGBA"), tuple(p["pivot"])))
 
