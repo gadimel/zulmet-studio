@@ -1,7 +1,7 @@
 {
- "duration": 38.6,
+ "duration": 40.2,
  "cane_at": 1.0,
- "end_at": 37.4,
+ "end_at": 38.6,
  "emphasis": [
   "kim",
   "yoran",
@@ -39,11 +39,13 @@
     "deməyəcək.",
     2.45
    ]
-  ]
+  ],
+  "image_hd": "../scenes_hd/char.png",
+  "plate_hd": "../scenes_hd/plate-7.png"
  },
  "scenes": [
   {
-   "image": "../scenes/face.png",
+   "image": "../scenes_hd/face.png",
    "t0": 4.4,
    "t1": 7.4,
    "caption": [
@@ -98,7 +100,7 @@
       470,
       880
      ],
-     "turn_deg": -2.5,
+     "turn_deg": -4,
      "turn_at": 1.4,
      "feather": 40
     },
@@ -171,6 +173,27 @@
      "kind": "branch_shadows",
      "speed": 0.12,
      "seed": 7
+    },
+    {
+     "kind": "eyelids",
+     "eyes": [
+      [
+       450,
+       543,
+       38,
+       22
+      ],
+      [
+       320,
+       618,
+       36,
+       22
+      ]
+     ],
+     "times": [
+      0.9,
+      2.2
+     ]
     }
    ],
    "sounds": [
@@ -183,7 +206,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes/bed.png",
+   "image": "../scenes_hd/bed.png",
    "t0": 7.4,
    "t1": 11.2,
    "caption": [
@@ -247,7 +270,8 @@
       1010
      ],
      "period": 3.6,
-     "feather": 25
+     "feather": 25,
+     "amp": 1.5
     },
     "head": {
      "kind": "head_turn",
@@ -261,7 +285,7 @@
       360,
       705
      ],
-     "turn_deg": 4,
+     "turn_deg": 7,
      "turn_at": 1.3,
      "feather": 18
     },
@@ -289,7 +313,7 @@
       455,
       712
      ],
-     "amp": 0.7,
+     "amp": 1.6,
      "feather": 14
     },
     "hand": {
@@ -304,7 +328,8 @@
       470,
       812
      ],
-     "feather": 10
+     "feather": 10,
+     "amp": 1.6
     },
     "curtain_l": {
      "kind": "curtain",
@@ -389,7 +414,7 @@
    "caption_y": 0.12
   },
   {
-   "image": "../scenes/argue.png",
+   "image": "../scenes_hd/argue.png",
    "t0": 11.2,
    "t1": 14.2,
    "caption": [
@@ -453,11 +478,13 @@
       490
      ],
      "beats": [
-      0.5,
-      1.3,
-      2.2
+      0.4,
+      1.1,
+      1.8,
+      2.6,
+      3.3
      ],
-     "beat_deg": -5,
+     "beat_deg": -16,
      "feather": 16
     },
     "head_r": {
@@ -472,9 +499,10 @@
       565,
       445
      ],
-     "turn_deg": 3,
+     "turn_deg": 8,
      "turn_at": 0.9,
-     "feather": 16
+     "feather": 16,
+     "amp": 1.6
     },
     "head_l": {
      "kind": "sway",
@@ -488,8 +516,8 @@
       228,
       410
      ],
-     "amp": 1.1,
-     "speed": 1.7,
+     "amp": 3.0,
+     "speed": 2.2,
      "feather": 16
     },
     "hand_l": {
@@ -517,10 +545,12 @@
       530
      ],
      "beats": [
-      0.9,
-      1.8
+      0.8,
+      1.5,
+      2.3,
+      3.0
      ],
-     "beat_deg": 6,
+     "beat_deg": 14,
      "phase": 1.0,
      "feather": 12
     },
@@ -549,7 +579,7 @@
       620
      ],
      "period": 2.4,
-     "amp": 1.2,
+     "amp": 2.2,
      "feather": 22
     }
    },
@@ -570,7 +600,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes/brain.png",
+   "image": "../scenes_hd/brain.png",
    "t0": 14.2,
    "t1": 18.0,
    "caption": [
@@ -667,6 +697,38 @@
    },
    "objects": [
     {
+     "kind": "blood",
+     "box": [
+      180,
+      600,
+      450,
+      1020
+     ],
+     "flow": [
+      0.15,
+      -1.0
+     ],
+     "lam": 60,
+     "speed": 1.4,
+     "bpm": 66
+    },
+    {
+     "kind": "blood",
+     "box": [
+      70,
+      140,
+      580,
+      520
+     ],
+     "flow": [
+      1.0,
+      -0.4
+     ],
+     "lam": 80,
+     "speed": 1.0,
+     "bpm": 66
+    },
+    {
      "kind": "sparks",
      "box": [
       90,
@@ -674,32 +736,26 @@
       520,
       480
      ],
-     "n": 30,
+     "n": 14,
      "seed": 2
-    },
-    {
-     "kind": "sparks",
-     "box": [
-      200,
-      640,
-      420,
-      1000
-     ],
-     "n": 18,
-     "seed": 5
     }
    ],
    "sounds": [
     [
+     "heartbeat",
+     0.2,
+     -7
+    ],
+    [
      "whispers",
      0.2,
-     -16
+     -18
     ]
    ],
    "caption_y": 0.1
   },
   {
-   "image": "../scenes/clock.png",
+   "image": "../scenes_hd/clock.png",
    "t0": 18.0,
    "t1": 22.6,
    "caption": [
@@ -822,13 +878,6 @@
    },
    "objects": [
     {
-     "kind": "clock_hand",
-     "x": 490,
-     "y": 878,
-     "r": 78,
-     "t_offset": 11
-    },
-    {
      "kind": "steam",
      "x": 322,
      "y": 890,
@@ -838,6 +887,17 @@
      "kind": "branch_shadows",
      "speed": 0.07,
      "seed": 9
+    },
+    {
+     "kind": "clock",
+     "x": 490,
+     "y": 878,
+     "r": 82,
+     "t_offset": 0,
+     "start": [
+      3,
+      7
+     ]
     }
    ],
    "sounds": [
@@ -850,7 +910,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes/bathroom.png",
+   "image": "../scenes_hd/bathroom.png",
    "t0": 22.6,
    "t1": 26.0,
    "caption": [
@@ -917,9 +977,10 @@
       470,
       620
      ],
-     "turn_deg": -4,
-     "turn_at": 1.2,
-     "feather": 18
+     "turn_deg": -13,
+     "turn_at": 0.8,
+     "feather": 18,
+     "amp": 1.8
     },
     "body": {
      "kind": "breathe",
@@ -945,8 +1006,9 @@
       510,
       850
      ],
-     "period": 3.4,
-     "feather": 26
+     "period": 2.8,
+     "feather": 26,
+     "amp": 2.6
     },
     "hands": {
      "kind": "fingers",
@@ -960,7 +1022,8 @@
       500,
       700
      ],
-     "feather": 12
+     "feather": 12,
+     "amp": 3.0
     },
     "curtain": {
      "kind": "curtain",
@@ -996,7 +1059,7 @@
      "x": 373,
      "y": 150,
      "r": 120,
-     "power": 110,
+     "power": 170,
      "seed": 3
     }
    ],
@@ -1010,7 +1073,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes/fear.png",
+   "image": "../scenes_hd/fear.png",
    "t0": 26.0,
    "t1": 31.4,
    "caption": [
@@ -1097,7 +1160,7 @@
       552,
       495
      ],
-     "turn_deg": 3,
+     "turn_deg": 6,
      "turn_at": 1.0,
      "feather": 16
     },
@@ -1126,7 +1189,7 @@
       820
      ],
      "period": 2.2,
-     "amp": 1.3,
+     "amp": 1.6,
      "feather": 22
     },
     "curtain_m": {
@@ -1190,7 +1253,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes/face.png",
+   "image": "../scenes_hd/face.png",
    "t0": 31.4,
    "t1": 34.6,
    "caption": [
@@ -1249,7 +1312,7 @@
       470,
       880
      ],
-     "turn_deg": -2.5,
+     "turn_deg": -4,
      "turn_at": 1.4,
      "feather": 40
     },
@@ -1322,6 +1385,27 @@
      "kind": "branch_shadows",
      "speed": 0.12,
      "seed": 7
+    },
+    {
+     "kind": "eyelids",
+     "eyes": [
+      [
+       450,
+       543,
+       38,
+       22
+      ],
+      [
+       320,
+       618,
+       36,
+       22
+      ]
+     ],
+     "times": [
+      0.6,
+      2.0
+     ]
     }
    ],
    "sounds": [
@@ -1334,9 +1418,9 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes/argue.png",
+   "image": "../scenes_hd/argue.png",
    "t0": 34.6,
-   "t1": 37.4,
+   "t1": 38.6,
    "caption": [
     [
      "Qarşındakı",
@@ -1344,23 +1428,23 @@
     ],
     [
      "isə",
-     35.34
+     35.38
     ],
     [
      "bundan",
-     35.57
+     35.62
     ],
     [
      "heç",
-     35.92
+     35.99
     ],
     [
      "xəbər",
-     36.14
+     36.24
     ],
     [
      "tutmadı.",
-     36.45
+     36.56
     ]
    ],
    "camera": {
@@ -1402,11 +1486,13 @@
       490
      ],
      "beats": [
-      0.5,
-      1.3,
-      2.2
+      0.4,
+      1.1,
+      1.8,
+      2.6,
+      3.3
      ],
-     "beat_deg": -5,
+     "beat_deg": -16,
      "feather": 16
     },
     "head_r": {
@@ -1421,9 +1507,10 @@
       565,
       445
      ],
-     "turn_deg": 3,
+     "turn_deg": 8,
      "turn_at": 0.9,
-     "feather": 16
+     "feather": 16,
+     "amp": 1.6
     },
     "head_l": {
      "kind": "sway",
@@ -1437,8 +1524,8 @@
       228,
       410
      ],
-     "amp": 1.1,
-     "speed": 1.7,
+     "amp": 3.0,
+     "speed": 2.2,
      "feather": 16
     },
     "hand_l": {
@@ -1466,10 +1553,12 @@
       530
      ],
      "beats": [
-      0.9,
-      1.8
+      0.8,
+      1.5,
+      2.3,
+      3.0
      ],
-     "beat_deg": 6,
+     "beat_deg": 14,
      "phase": 1.0,
      "feather": 12
     },
@@ -1498,7 +1587,7 @@
       620
      ],
      "period": 2.4,
-     "amp": 1.2,
+     "amp": 2.2,
      "feather": 22
     }
    },
@@ -1525,5 +1614,6 @@
    "source": "LaFreniere & Newman (2020), Exposing worry's deceit, Behavior Therapy 51(3):413-423",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480"
   }
- ]
+ ],
+ "blur_len": 1.5
 }

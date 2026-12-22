@@ -41,13 +41,18 @@ as history; do not use it.
    and the camera **snaps** (0.14 s ease, short shake) to the face and upper body. This happens in every
    video. (The cane strike was dropped: Elcan did not like it.)
 3. **Entity speaks the hook** (one line) while it moves: head twitch, arm raise, breathing.
-4. **The idea is shown over several different moving pictures** (one picture per sentence, usually 3–5),
-   never one picture for the whole idea. Each picture has **real, realistic moving things**: people breathe,
-   turn their head, move an arm or fingers, breath leaves the nose, curtains move, shadows of branches pass,
-   a man jabs his finger. Motions are small and slow, serious, never cartoonish.
+4. **The idea is shown over several different moving pictures** (one picture per sentence, usually 8–10),
+   never one picture for the whole idea. **Every picture must have something in it that clearly moves,
+   so that it is easy to see on a phone** — dust and camera moves alone do not count. Examples:
+   a lying man's eyes squeeze shut and open again (`eyelids`), a clock's hands really move with the ticking
+   (`clock`, the drawn hands are erased first), blood flows through the vessels of an anatomical drawing
+   (`blood`), a man turns his head and breathes, an arm jabs, breath leaves the nose, curtains move, a shadow
+   creeps up a wall. Motions stay realistic and serious, never cartoonish. Before sending, compare two frames
+   from the start and the end of every scene: if the people look the same, the motion is too small.
 5. **Camera in scenes:** choose per shot: slow push-in, slow pull-out, slow pan, or still. Not every shot
    needs a move.
-6. **Ending:** everything fades to black except the two eyes, with a second, shorter rumble.
+6. **Ending:** no sudden cut. The last picture slowly blurs and darkens over about 1.5 s (`blur_len`),
+   then the two red eyes slowly come up on the black screen, with a second, shorter rumble, and the video ends.
 7. **Length:** more than 30 s, usually 35–45 s. The idea is explained fully, and where it fits, with a
    real scientific finding (see 5).
 
@@ -78,15 +83,21 @@ unless he asks.
    "black and white ink illustration with crosshatching on old creased paper, …, realistic, graphic novel,
    serious, eerie"; 768x1344; seeds 5 and 23). Run the `images` workflow by hand on GitHub with that config
    and a new `out_branch`; fetch the branch, pick the best seed (no extra limbs, eyes as wanted), copy into `scenes/`.
+2b. **Sharpen the pictures (every video):** run the `upscale` workflow on GitHub with the new picture paths
+   (Real-ESRGAN, free, 2x → 1536x2688) and put the results in `scenes_hd/`. Scene files point to `scenes_hd/`;
+   coordinates in the episode file stay written for the 768 px picture and the renderer scales them.
+   The entity uses `image_hd` / `plate_hd` the same way.
 3. **Write the episode file** like `episodes/sirr-001.json`: duration, `cane_at` 1.0 (the snap; the name is kept for compatibility), `end_at`, emphasised
    words, the entity's caption with word times, then one block per picture with time span, caption words,
    camera (`z0 z1 cx0 cx1 cy0 cy1`), tint, **movers** (`breathe`, `head_turn`, `gesture`, `sway`, `fingers`,
    `curtain`, each a polygon or ellipse on the picture plus a pivot), objects (`breath` puffs from a nose,
    `branch_shadows`, `clock_hand` ticking second hand, `steam`, `glow` flickering lamp, `sparks` along nerves,
-   `wall_shadow` the entity's own shadow creeping up a wall) and sounds (`breath`, `heartbeat`, `scrape`, `ticks`, `whispers`). Find coordinates by drawing a 50 px grid on the picture.
+   `wall_shadow` the entity's own shadow creeping up a wall, `eyelids` with eye ellipses and blink times,
+   `clock` working hour/minute/second hands, `blood` red pulses travelling along dark vessel lines in a box) and sounds (`breath`, `heartbeat`, `scrape`, `ticks`, `whispers`). Find coordinates by drawing a 50 px grid on the picture.
 4. **Render:** `python3 scripts/ink_render.py episodes/sirr-001.json out/video.mp4` (needs
    `opencv-python-headless numpy pillow soundfile`, ffmpeg). About 40 s of CPU per second of video.
-   The renderer always writes H.264 High, **yuv420p**, AAC, and then runs `scripts/check.py`, which fails
+   The renderer always writes 1080x1920 H.264 High, **yuv420p**, faststart, high bitrate (crf 19, up to
+   9 Mbit/s, which is Reels quality and still opens on Android), AAC, and then runs `scripts/check.py`, which fails
    on any other pixel format (yuv444p / High 4:4:4 will not play on Android phones), wrong size or loudness.
    Any later ffmpeg step (colour fix, trim, re-encode) must also keep `-pix_fmt yuv420p`; run
    `python3 scripts/check.py out/video.mp4` again on the final file before sending.
