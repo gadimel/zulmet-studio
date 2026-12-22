@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu && python3 -m pip install -q spandrel pillow numpy
+      - run: python3 -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && python3 -m pip install -q spandrel pillow numpy
       - run: curl -sSL -o w.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
       - run: |
           mkdir -p up-out
