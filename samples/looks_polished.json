@@ -1,0 +1,15 @@
+{
+ "style": "",
+ "looks": [
+  {"id": "P1-char", "prompt": "polished 2D animated film still, clean bold line art, smooth cel shading, vintage muted palette of teal, rust and cream, subtle film grain, a tall hooded shadow spirit facing the viewer, only two glowing amber eyes visible inside the hood, cozy old candlelit room turned eerie, beautiful finished animation frame, cinematic composition"},
+  {"id": "P1-scene", "prompt": "polished 2D animated film still, clean bold line art, smooth cel shading, vintage muted palette of teal, rust and cream, subtle film grain, a young man lying awake in bed at night staring at the ceiling, translucent glowing silhouettes of people talking float above him, moonlight, beautiful finished animation frame"},
+  {"id": "P2-char", "prompt": "richly painted vintage storybook illustration, polished gouache painting, soft textured brushwork, 1950s dark fairy tale book art, a tall hooded dark spirit with glowing yellow eyes facing the viewer, standing in a misty forest clearing with old lanterns, eerie and beautiful, finished illustration"},
+  {"id": "P2-scene", "prompt": "richly painted vintage storybook illustration, polished gouache painting, soft textured brushwork, 1950s dark fairy tale book art, a man lying awake in bed at night, pale ghostly figures of people talking drift above him like mist, blue moonlight through window, eerie and beautiful, finished illustration"},
+  {"id": "P3-char", "prompt": "polished 2D animation frame, deep pitch black darkness filling the frame, only a pair of huge glowing golden eyes with thin vertical pupils staring at the viewer, faint wisps of dark smoke, subtle vintage film grain, eerie, minimal, clean shapes, finished animation"},
+  {"id": "P3-scene", "prompt": "polished 2D animation frame, a small cozy bedroom at night in shadow, a man lying awake in bed, from the dark corner a pair of huge glowing golden eyes watches him, glowing outlines of people talking float above him, subtle vintage film grain, eerie, clean shapes"},
+  {"id": "P4-char", "prompt": "gothic stop motion animated film still, handcrafted puppet look, detailed miniature set, a tall thin hooded shadow creature with glowing pale eyes facing the viewer, crooked old room with candles and cobwebs, soft moody lighting, vintage color grade, eerie, polished"},
+  {"id": "P4-scene", "prompt": "gothic stop motion animated film still, handcrafted puppet look, detailed miniature set, a puppet man lying awake in bed at night, small ghostly figures of people talking hover above his bed, soft blue moonlight, vintage color grade, eerie, polished"}
+ ],
+ "seeds": [5],
+ "width": 768, "height": 1344, "steps": 8
+}
