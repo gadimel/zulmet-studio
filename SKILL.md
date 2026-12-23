@@ -169,7 +169,10 @@ TTS voice unless he asks.
 2. `scripts/voice_chain.py edited.wav voice.wav [--lowfix auto]` makes voice D: his voice 3.2 semitones down plus a
    second, lower voice (3.9 semitones down) 22 ms behind it, a quiet sub-octave layer, a light rasp in the voice itself
    (irregular 25–70 Hz flutter and a thin gritty top layer that only sounds while he speaks), presence +6 dB at 3 kHz,
-   compression, light overdrive, short dark room reverb. `--lowfix` evens out a boomy close-mic take. Leave it on
+   compression, light overdrive, short dark room reverb, and **the spread** (`--spread 8`, on by default, Elcan
+   Dec 23: "Belə qalsın"): the voice itself spreads into a wide dark space that rises and falls with the words,
+   8 dB under the voice, stereo, with no separate echoes and nothing ringing at a fixed pitch. Tuned strings
+   (sympathetic resonance) were tried and rejected: never add them. `--lowfix` evens out a boomy close-mic take. Leave it on
    `auto`: it measures how much louder 60–150 Hz is than 400–1000 Hz in the speech (L) and sets
    lowfix = −1.8 × (L − 2.7), between −14 and 0 (Dec 22 take: L 2.7 → 0; Dec 23 take: L 8.9 → −11). Elcan asked twice for clearer words: keep the presence boost, never add an airy/hiss layer.
 3. `scripts/align_words.py episode.json edited.wav timing.json words.json` times every caption word from the speech

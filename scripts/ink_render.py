@@ -396,19 +396,23 @@ for s in spec["scenes"]:
 X.put(mix, X.dread_rumble(4.0, 0.5), spec["end_at"] - 0.45, -5)
 if spec.get("voice"):
     # the entity's voice on top; the bed ducks under it so every word stays clear
-    vo, vsr = sf.read(str(root / spec["voice"]["file"]))
-    if vo.ndim > 1: vo = vo.mean(1)
+    vo, vsr = sf.read(str(root / spec["voice"]["file"]), always_2d=True)   # voice D is stereo (its spread is wide)
     if vsr != X.SR:
-        vo = np.interp(np.arange(int(len(vo) * X.SR / vsr)) / X.SR, np.arange(len(vo)) / vsr, vo)
-    vbuf = np.zeros(n); X.put(vbuf, vo, spec["voice"].get("at", 0.0), spec["voice"].get("gain", 0))
+        vo = np.stack([np.interp(np.arange(int(len(vo) * X.SR / vsr)) / X.SR, np.arange(len(vo)) / vsr, vo[:, c]) for c in range(vo.shape[1])], 1)
+    vl = np.zeros(n); vr = np.zeros(n)
+    X.put(vl, vo[:, 0], spec["voice"].get("at", 0.0), spec["voice"].get("gain", 0))
+    X.put(vr, vo[:, -1], spec["voice"].get("at", 0.0), spec["voice"].get("gain", 0))
+    vbuf = (vl + vr) / 2
     env = X.lp(np.abs(vbuf), 6); env = np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
     env2 = np.clip(X.lp(env, 3) * 1.3, 0, 1)
-    mix = mix * (1 - 0.84 * env) + hiss * (1 - 0.96 * env2) + vbuf * 1.6     # the voice sits clearly on top of the atmosphere
+    bed = mix * (1 - 0.84 * env) + hiss * (1 - 0.96 * env2)                   # the voice sits clearly on top of the atmosphere
+    mixL, mixR = bed + vl * 1.6, bed * 0.97 + vr * 1.6
 else:
-    mix = mix + hiss
+    mixL, mixR = mix + hiss, (mix + hiss) * 0.97
 fade = np.ones(n); fade[-int(0.5 * X.SR):] = np.linspace(1, 0, int(0.5 * X.SR)) ** 2
-mix = X.norm(mix * fade, 0.85)
-wav = out.with_suffix(".wav"); sf.write(str(wav), np.stack([mix, mix * 0.97], 1).astype(np.float32), X.SR)
+peak = max(np.abs(mixL).max(), np.abs(mixR).max()) + 1e-9
+mixL, mixR = mixL * fade / peak * 0.85, mixR * fade / peak * 0.85
+wav = out.with_suffix(".wav"); sf.write(str(wav), np.stack([mixL, mixR], 1).astype(np.float32), X.SR)
 
 # ---------------- picture ----------------
 paper = paper_overlay(W, H, 3); tmask = torn_mask(W, H, 4)
