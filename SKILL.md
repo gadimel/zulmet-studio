@@ -70,7 +70,8 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
    (`gh api -X POST repos/gadimel/zulmet-studio/actions/workflows/upscale.yml/dispatches -f ref=<branch>
    -f 'inputs[files]=covers/src/a.png,covers/src/b.png' -f 'inputs[out_branch]=<out>' -f 'inputs[scale]=4'`; scale 4
    for close-ups, 2 for the rest; about 25 min), then `git show origin/<out>:covers_src_a.png > covers/up/a.png`.
-   `covers/` is git-ignored (large files). Sirr 001's sharpened sources are on the branches `cover-up4`
+   Keep the sharpened pictures a chosen cover uses in the repo as JPEG (quality 94, `covers/up/*.jpg`, so a fresh
+   clone can rebuild it); PNGs and `covers/src/` stay git-ignored. All of Sirr 001's sharpened sources are on the branches `cover-up4`
    (char-head, HD crop 330,150-1130,1050) and `cover-up2` (char-body 280,120-1200,2360; face 0,300-1536,2688;
    argue full). Rules: no TV static or scan lines (clean ink on creased paper, ember glow), title and subject inside
    the centre 3:4 crop (y 240–1680; the script warns), composed at 2x and saved 1080x1920. Look at each cover full
@@ -223,6 +224,7 @@ line over 7 s gets a second, closer shot of the same picture. Keep the voice fil
 ## 6. Files
 
 - `scripts/make.py` the whole pipeline (lines, voice, video, status, post) · `scripts/make_cover.py` Reels covers from source art ·
+  `scripts/make_avatar.py` profile pictures (square, safe for the round crop) from the approved head ·
   `scripts/make_post.py` Reels caption.
 - `scripts/edit_voice.py` cut and pace the recording · `scripts/voice_chain.py` voice D ·
   `scripts/align_words.py` caption word times · `scripts/align_words_lib.py` retake finder · `scripts/fit_voice.py`

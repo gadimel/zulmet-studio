@@ -2515,7 +2515,7 @@
     "vignette": 0.6,
     "layers": [
      {
-      "image": "../covers/up/face.png",
+      "image": "../covers/up/face.jpg",
       "crop": [
        0,
        400,
@@ -2534,7 +2534,7 @@
       ]
      },
      {
-      "image": "../covers/up/char-head.png",
+      "image": "../covers/up/char-head.jpg",
       "char_box": [
        165,
        75,

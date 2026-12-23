@@ -4,4 +4,4 @@ __pycache__/
 samples-out/
 voice/
 covers/src/
-covers/up/
+covers/up/*.png
