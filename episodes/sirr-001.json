@@ -2486,5 +2486,19 @@
  "say": {
   "2010-cu": "iki min onuncu",
   "2250": "iki min iki yüz əlli"
+ },
+ "post": {
+  "cover_title": "Səni yoran|iş *deyil*",
+  "hook": "Səni ən çox yoran iş deyil. Gecələr başında qurduğun, heç vaxt baş verməyəcək söhbətlərdir.",
+  "question": "Bu gecə başında kiminlə mübahisə edirsən? Adını yazma, sadəcə \"var\" yaz.",
+  "share": "Bunu gecələr yata bilməyən birinə göndər.",
+  "sources": "Killingsworth və Gilbert, Science, 2010. LaFreniere və Newman, Behavior Therapy, 2020 (29 nəfərlik kiçik araşdırma).",
+  "hashtags": [
+   "#zülmət",
+   "#sirr",
+   "#psixologiya",
+   "#düşüncələr",
+   "#azərbaycan"
+  ]
  }
 }

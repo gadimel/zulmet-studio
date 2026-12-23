@@ -25,6 +25,7 @@ $P scripts/make.py lines episodes/sirr-002.json voice-from-elcan.m4a   # -> voic
 $P scripts/make.py voice episodes/sirr-002.json                         # voice D, captions, scene times
 nohup $P scripts/make.py video episodes/sirr-002.json > out/sirr-002.log 2>&1 &   # 30-40 min, background
 $P scripts/make.py status episodes/sirr-002.json                        # until it prints "finished"
+$P scripts/make.py post episodes/sirr-002.json                          # Reels cover + caption (last step)
 ```
 Result: `out/<ep>/zulmet-<ep>.mp4` (1080x1920) and `zulmet-<ep>-telefon.mp4` (720 p). `voice/` and `out/` are
 git-ignored: **Elcan's voice never goes into the repo, GitHub Actions or any online service.** Render on the
@@ -44,7 +45,14 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
 4. **Full video**, then check it (section 5.5) before sending. Send the 1080 file and the phone copy.
 5. **You cannot hear audio.** Say so plainly: you measured the voice, you did not listen. Name the caption words
    whose timing is least sure (`make.py voice` prints them) and say where you cut takes and changed pauses.
-6. He gives short notes ("1.15x", "sözlər aydın deyil"). Apply exactly those, change nothing else, and keep every
+6. **Last step of every episode: Reels cover and caption** (`make.py post`, from the episode's `"post"` block, see
+   `scripts/make_post.py`). Cover: the clean frame at 1.33 s (eyes lit, before the first caption word; pick
+   another time with `--at` if a caption shows), torso darkened, "SİRR N" small in ember, a 3–5 word title in
+   Caveat Brush with one word in ember, all inside the centre 3:4 crop (y 240–1680) that the profile grid shows.
+   Caption: the hook in one or two sentences, one easy question for the comments, one line asking to send it on,
+   the sources by author, journal and year, about 5 hashtags, no Gadimel. Send both as a proposal: he posts
+   himself (Instagram: choose the cover image under "Edit cover").
+7. He gives short notes ("1.15x", "sözlər aydın deyil"). Apply exactly those, change nothing else, and keep every
    earlier version file (new name for each version).
 
 ## 1. The look (fixed)
@@ -187,7 +195,8 @@ line over 7 s gets a second, closer shot of the same picture. Keep the voice fil
 
 ## 6. Files
 
-- `scripts/make.py` the whole pipeline (lines, voice, video, status).
+- `scripts/make.py` the whole pipeline (lines, voice, video, status, post) · `scripts/make_cover.py` Reels cover ·
+  `scripts/make_post.py` Reels caption.
 - `scripts/edit_voice.py` cut and pace the recording · `scripts/voice_chain.py` voice D ·
   `scripts/align_words.py` caption word times · `scripts/align_words_lib.py` retake finder · `scripts/fit_voice.py`
   scenes and captions to the voice.

@@ -52,6 +52,15 @@ x = x / (np.abs(x).max() + 1e-9) * 0.89
 y = sosfilt(butter(4, [90, 8000], "band", fs=SR, output="sos"), x)
 env = 20 * np.log10(np.sqrt(np.convolve(y ** 2, np.ones(hop) / hop, "same")[::hop]) + 1e-9)
 floor = np.percentile(env, 8)
+def voiced(a, b):
+    """share of 30 ms frames with a clear pitch (autocorrelation over 0.5 at 60-300 Hz) is over 20 %"""
+    N = int(0.03 * SR); hits = n = 0
+    for t in np.arange(a, b - 0.03, 0.01):
+        fr = x[int(t * SR):int(t * SR) + N]; fr = fr - fr.mean(); ac = np.correlate(fr, fr, "full")[N - 1:]
+        if ac[0] <= 0: continue
+        n += 1; hits += ac[int(SR / 300):int(SR / 60)].max() / ac[0] > 0.5
+    return n and hits / n > 0.2
+
 def pieces(a, b):
     i0, i1 = int(a / H), int(b / H); e = env[i0:i1]
     on = e > floor + 16
@@ -68,6 +77,8 @@ def pieces(a, b):
     for s, p in runs:
         if p - s < 6:            # under 60 ms: click or breath
             continue
+        if p - s < 40 and not voiced((i0 + s) * H, (i0 + p + 1) * H):
+            continue             # a short piece with no voice in it: a breath, not a word
         s_lim = max(0, s - 15); p_lim = min(len(e) - 1, p + 35)
         while s > s_lim and e[s - 1] > floor + 11: s -= 1     # soft onsets (s, f, h), at most 0.15 s, no breath before
         while p < p_lim and e[p + 1] > floor + 7: p += 1     # quiet word endings, at most 0.35 s

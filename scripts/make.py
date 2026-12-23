@@ -18,6 +18,10 @@
       a tool call can time out long before the render ends. Run it again after a stop: finished ranges are kept.
       `python3 scripts/make.py status episodes/<ep>.json` shows where it is.
       --range a-b renders only that stretch (seconds) into out/<ep>/test-a-b.mp4, for a quick look.
+
+  python3 scripts/make.py post   episodes/<ep>.json
+      the Reels cover out/<ep>/zulmet-<ep>-qapaq.jpg (make_cover.py, frame at 1.33 s, title from "post".cover_title)
+      and the caption out/<ep>/zulmet-<ep>-aciqlama.txt (make_post.py). Both are proposals for Elcan.
 """
 import json, os, subprocess, sys, time
 from pathlib import Path
@@ -72,12 +76,42 @@ def cmd_lines(ep, rec):
     for n, t in enumerate(texts, 1): print(f"  {n:2d} [{sum(c in V for c in t):3d}] {t}")
     print("\nspeech pieces (gaps over 0.25 s split them):")
     for i, (a, b) in enumerate(runs, 1): print(f"  {i:2d} {a:6.2f}-{b:6.2f} ({b-a:4.2f} s){'  RETAKE?' if i-1 in retake else ''}")
-    # draft: drop retakes, split at the len(texts)-1 longest gaps
-    keep = [r for i, r in enumerate(runs) if i not in retake]
-    gaps = sorted(range(1, len(keep)), key=lambda k: keep[k][0] - keep[k - 1][1], reverse=True)[:len(texts) - 1]
-    cuts = sorted(gaps); groups = []; prev = 0
-    for c in cuts + [len(keep)]: groups.append(keep[prev:c]); prev = c
-    draft = [{"line": n, "src": [round(g[0][0] - 0.2, 2), round(g[-1][1] + 0.25, 2)]} for n, g in enumerate(groups, 1) if g]
+    # draft: best fit of the pieces to the lines by length (about 5.6 vowels a second for Elcan);
+    # first takes, very short or quiet pieces (breaths, clicks, a word said aside) may be left out
+    pk = [e[int(a_ * 100):int(b_ * 100)].max() for a_, b_ in runs]; med = float(np.median(pk))
+    vow = [sum(c in V for c in t) for t in texts]; P, L = len(runs), len(texts); INF = 1e18
+    def skip_cost(i):
+        d = runs[i][1] - runs[i][0]
+        return 0.2 if (i in retake or pk[i] < med - 12 or d < 0.45) else (1.5 if d < 1.2 else 6.0)
+    C = [[INF] * (L + 1) for _ in range(P + 1)]; back = {}; C[0][0] = 0
+    for i in range(P + 1):
+        for k in range(L + 1):
+            if C[i][k] >= INF: continue
+            if i < P and C[i][k] + skip_cost(i) < C[i + 1][k]:
+                C[i + 1][k] = C[i][k] + skip_cost(i); back[(i + 1, k)] = (i, k, None)
+            if k < L:
+                for j in range(i + 1, P + 1):
+                    grp = range(i, j)
+                    if any(g in retake for g in grp): break
+                    sp = sum(runs[g][1] - runs[g][0] for g in grp)
+                    gaps = [runs[g][0] - runs[g - 1][1] for g in range(i + 1, j)]
+                    c = 4 * np.log(sp / (vow[k] / 5.6)) ** 2 + sum(max(0, gp - 0.7) * 6 for gp in gaps)
+                    if C[i][k] + c < C[j][k + 1]:
+                        C[j][k + 1] = C[i][k] + c; back[(j, k + 1)] = (i, k, (i, j))
+    st = (P, L); groups = []; dropped = []
+    while st != (0, 0):
+        i, k, g = back[st]
+        if g: groups.append(runs[g[0]:g[1]])
+        else: dropped.append(i)
+        st = (i, k)
+    groups.reverse()
+    for i in sorted(dropped): print(f"  left out piece {i+1} ({runs[i][0]:.2f}-{runs[i][1]:.2f})")
+    draft = [{"line": n, "src": [round(g[0][0] - 0.2, 2), round(g[-1][1] + 0.25, 2)]} for n, g in enumerate(groups, 1)]
+    for d_, g in zip(draft, groups):
+        sp = sum(b_ - a_ for a_, b_ in g); print(f"  line {d_['line']:2d}: {d_['src'][0]:6.2f}-{d_['src'][1]:6.2f}  speech {sp:4.1f} s for {vow[d_['line']-1]} vowels")
+    for n in range(len(draft) - 1):   # ranges must not overlap the next line's first piece
+        draft[n]["src"][1] = round(min(draft[n]["src"][1], (groups[n][-1][1] + groups[n + 1][0][0]) / 2), 2)
+        draft[n + 1]["src"][0] = round(max(draft[n + 1]["src"][0], (groups[n][-1][1] + groups[n + 1][0][0]) / 2), 2)
     out = v / f"{sid}-lines.json"; json.dump(draft, open(out, "w"), indent=1)
     print(f"\ndraft written: {out}  ({len(draft)} lines for {len(texts)} expected)")
     print("Check it against the durations above: a line's length should fit its syllables (about 5-6 per second),\n"
@@ -137,6 +171,13 @@ def cmd_video(ep):
         "-pix_fmt", "yuv420p", "-crf", "24", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", phone)
     print("DONE", final, phone)
 
+def cmd_post(ep):
+    ep, sid, v = ep_paths(ep); od = ROOT / "out" / sid; e = json.load(open(ep))
+    n = "".join(ch for ch in sid.split("-")[1] if ch.isdigit()).lstrip("0") if "-" in sid else "1"
+    run(PY, S / "make_cover.py", od / f"zulmet-{sid}.mp4", od / f"zulmet-{sid}-qapaq.jpg", "--sirr", arg("--sirr", n),
+        "--title", e["post"]["cover_title"], "--at", arg("--at", "1.33"))
+    run(PY, S / "make_post.py", ep, od / f"zulmet-{sid}-aciqlama.txt")
+
 def status_line(od, n):
     out = []
     for k in range(n):
@@ -156,4 +197,5 @@ if __name__ == "__main__":
     elif c == "voice": cmd_voice(sys.argv[2])
     elif c == "video": cmd_video(sys.argv[2])
     elif c == "status": cmd_status(sys.argv[2])
+    elif c == "post": cmd_post(sys.argv[2])
     else: raise SystemExit(__doc__)
