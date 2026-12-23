@@ -1,10 +1,11 @@
 # Zülmət studio
 
-Short vertical videos (1080x1920) for the Zülmət page: a dark ink-shadow entity with ember eyes tells one
-secret of life per video in Azerbaijani. Everything is made by code here with free tools.
+Short vertical videos for the Azerbaijani page "Zülmət": an ink-shadow entity tells one secret of life per video.
+Everything is free and runs on any Linux machine; nothing depends on Claude Duet.
 
-- Format bible (look, structure, sound, voice) and how to make an episode: `SKILL.md`
-- Render: `python3 scripts/ink_render.py episodes/sirr-001.json out/video.mp4`
-- New pictures: `images` workflow on GitHub (free on this public repo), results on a branch you name.
-
-All rights reserved. The code and characters here are not licensed for reuse.
+- **How to make a video:** read `SKILL.md` (format, work order with Elcan, every command).
+- **Setup:** `./setup.sh`, then `.venv/bin/python scripts/make.py ...` (see SKILL.md section 0).
+- **Reference:** `episodes/sirr-001.json` (Sirr 1, approved Dec 23 2026).
+- Voice recordings (`voice/`) and renders (`out/`) are git-ignored and never leave the machine that renders.
+- GitHub Actions here only make pictures (`images`, `upscale`, `inpaint`), by hand. Nothing renders on push.
+- `legacy/` is the retired v1 look; do not use it.

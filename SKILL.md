@@ -7,10 +7,45 @@ description: Use when making, writing or checking a "Zülmət" short video — t
 
 Zülmət is a page of its own. It has nothing to do with Gadimel or any other brand: no Gadimel name,
 logo, link, repo or account in any video, caption or file. Everything here runs with free tools
-(Python, ffmpeg, sox, GitHub Actions on this public repo). Nothing depends on Claude Duet.
+(Python, ffmpeg, sox, espeak-ng; GitHub Actions on the public repo only for making pictures). Nothing depends
+on Claude Duet: any Claude session with a Linux machine (claude.ai with code, Claude Code) and this repo can
+make a video. Talk to Elcan in **Azerbaijani**.
 
-The v1 look (hooded figure before an eclipse, `scripts/render.py`, `scene.frag`) is retired. Keep it only
-as history; do not use it.
+**Approved reference: Sirr 1, `episodes/sirr-001.json` (v11, Dec 23 2026, 46 s).** When in doubt, do what it does.
+The v1 look (hooded figure, `legacy/`) is retired: do not use anything in `legacy/`.
+
+## 0. Quick start (a fresh session)
+
+```
+git clone https://github.com/gadimel/zulmet-studio && cd zulmet-studio
+./setup.sh                                   # ffmpeg, sox, espeak-ng, .venv with the Python packages
+P=.venv/bin/python
+$P scripts/make.py lines episodes/sirr-002.json voice-from-elcan.m4a   # -> voice/sirr-002-lines.json draft
+#   fix the draft by hand (see 4), then:
+$P scripts/make.py voice episodes/sirr-002.json                         # voice D, captions, scene times
+nohup $P scripts/make.py video episodes/sirr-002.json > out/sirr-002.log 2>&1 &   # 30-40 min, background
+$P scripts/make.py status episodes/sirr-002.json                        # until it prints "finished"
+```
+Result: `out/<ep>/zulmet-<ep>.mp4` (1080x1920) and `zulmet-<ep>-telefon.mp4` (720 p). `voice/` and `out/` are
+git-ignored: **Elcan's voice never goes into the repo, GitHub Actions or any online service.** Render on the
+session's own machine. A tool call times out long before a render ends, so always start `video` with nohup and
+check `status`; if the machine stopped, run `video` again: finished ranges are kept.
+For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --range 36-40`.
+
+## 0b. Work order with Elcan (what worked for Sirr 1)
+
+1. **Lines first.** Write the hook and 8–10 sentences (see 5.1), with real, opened sources for any science.
+   Send him the text in Azerbaijani and wait until he approves it. Change words only with him.
+2. **Ask for the recording:** he reads the approved lines on his phone in a quiet room, leaves 1–2 s between
+   sentences, and if he says a sentence wrong he simply says it again (the first take is cut). He attaches the
+   m4a straight in the chat. A take with a constant hum or hiss in the room needs more denoise and sounds worse.
+3. **New pictures or new kinds of motion:** show him the pictures (or a short motion test, `episodes/_motion-test.json`
+   with `make.py video --range`) before the full video. Pictures he has already approved need no new test.
+4. **Full video**, then check it (section 5.5) before sending. Send the 1080 file and the phone copy.
+5. **You cannot hear audio.** Say so plainly: you measured the voice, you did not listen. Name the caption words
+   whose timing is least sure (`make.py voice` prints them) and say where you cut takes and changed pauses.
+6. He gives short notes ("1.15x", "sözlər aydın deyil"). Apply exactly those, change nothing else, and keep every
+   earlier version file (new name for each version).
 
 ## 1. The look (fixed)
 
@@ -61,7 +96,7 @@ as history; do not use it.
    needs a move.
 6. **Ending:** no sudden cut. The last picture slowly blurs and darkens over about 1.5 s (`blur_len`),
    then the two red eyes slowly come up on the black screen, with a second, shorter rumble, and the video ends.
-7. **Length:** more than 30 s, usually 35–45 s. The idea is explained fully, and where it fits, with a
+7. **Length:** more than 30 s, usually 40–50 s at 1.15x speech (Sirr 1: 46 s). The idea is explained fully, and where it fits, with a
    real scientific finding (see 5).
 
 ## 3. Sound (fixed)
@@ -76,11 +111,17 @@ as history; do not use it.
 
 The entity speaks with **Elcan's own recorded voice**, run through a timbre chain so the tone is
 not human but the manner of speaking stays human (pauses, stress, breath). He records each episode's
-lines on his phone; the file goes in `voice/epNNN.(m4a|wav|mp3)`. Do not replace it with a TTS voice
-unless he asks.
+lines on his phone (m4a in the chat); `make.py lines` puts it in `voice/<ep>-raw.wav`. Do not replace it with a
+TTS voice unless he asks.
 
 **The voice is "D" (chosen by Elcan for Sirr 1, Dec 2026; he tried tones closer to other creators' reels and kept D).**
-How it is made, three scripts, in this order:
+`make.py lines` and `make.py voice` run these scripts; what they do:
+0. **lines.json** (`make.py lines` writes a draft): `[{"line": 1, "src": [a, b]}, ...]`, the rough start/end of each
+   line's good take in the raw recording. Line 1 is the entity's hook, then one line per sentence in order (a scene
+   split into two shots is one line). The draft drops pieces that sound like the start of a later piece (first takes)
+   and splits the rest at the longest gaps, but check it: each line's length must fit its syllables (about 5–6 per
+   second for Elcan), and a word said aside (a short piece that matches no line) must fall outside every range.
+   Use `"gap_before": 1.15` on the closing line for a longer pause before it.
 1. `scripts/edit_voice.py raw.wav lines.json edited.wav timing.json --denoise 0.06` cuts the good take of every line
    out of his recording. `lines.json` gives each line's rough start/end in the raw file; anything outside (a first wrong
    take, a word said aside, breaths) is dropped. Find retakes before writing it: a speech piece whose sound matches the
@@ -89,11 +130,12 @@ How it is made, three scripts, in this order:
    at 0.42 s, puts 0.9 s between lines (more before the closing lines, `gap_before`), line 1 at 1.42 s (after the snap).
    Then it speeds the speech up to **1.15x** (`--speed`, the default speed for this voice, Elcan Dec 23): `sox tempo -s`,
    so pitch and the D tone stay and the pauses shrink with it; line 1 stays at 1.42 s.
-2. `scripts/voice_chain.py edited.wav voice.wav [--lowfix -11]` makes voice D: his voice 3.2 semitones down plus a
+2. `scripts/voice_chain.py edited.wav voice.wav [--lowfix auto]` makes voice D: his voice 3.2 semitones down plus a
    second, lower voice (3.9 semitones down) 22 ms behind it, a quiet sub-octave layer, a light rasp in the voice itself
    (irregular 25–70 Hz flutter and a thin gritty top layer that only sounds while he speaks), presence +6 dB at 3 kHz,
-   compression, light overdrive, short dark room reverb. `--lowfix` evens out a boomy close-mic take (−11 for the
-   Dec 23 take). Elcan asked twice for clearer words: keep the presence boost, never add an airy/hiss layer.
+   compression, light overdrive, short dark room reverb. `--lowfix` evens out a boomy close-mic take. Leave it on
+   `auto`: it measures how much louder 60–150 Hz is than 400–1000 Hz in the speech (L) and sets
+   lowfix = −1.8 × (L − 2.7), between −14 and 0 (Dec 22 take: L 2.7 → 0; Dec 23 take: L 8.9 → −11). Elcan asked twice for clearer words: keep the presence boost, never add an airy/hiss layer.
 3. `scripts/align_words.py episode.json edited.wav timing.json words.json` times every caption word from the speech
    itself (espeak-ng speaks each word, MFCC + DTW matches it to his voice, onsets and vowel peaks check it; numbers are
    spoken as words through the episode's `"say"` map, captions keep the digits). Then
@@ -111,35 +153,47 @@ line over 7 s gets a second, closer shot of the same picture. Keep the voice fil
    **Science:** where it fits, add one or two real findings. Open the study or the university's own page
    first, keep the claim no stronger than the source (who was studied, how many, what exactly was found),
    and list every source in the episode file under `"sources"`. Never invent a study, a number or a name.
-2. **Make the pictures.** Write a config like `samples/scenes_sirr1.json` (prompt starts with
-   "black and white ink illustration with crosshatching on old creased paper, …, realistic, graphic novel,
-   serious, eerie"; 768x1344; seeds 5 and 23). Run the `images` workflow by hand on GitHub with that config
-   and a new `out_branch`; fetch the branch, pick the best seed (no extra limbs, eyes as wanted), copy into `scenes/`.
-2b. **Sharpen the pictures (every video):** run the `upscale` workflow on GitHub with the new picture paths
-   (Real-ESRGAN, free, 2x → 1536x2688) and put the results in `scenes_hd/`. Scene files point to `scenes_hd/`;
-   coordinates in the episode file stay written for the 768 px picture and the renderer scales them.
-   The entity uses `image_hd` / `plate_hd` the same way.
-3. **Write the episode file** like `episodes/sirr-001.json`: duration, `cane_at` 1.0 (the snap; the name is kept for compatibility), `end_at`, emphasised
-   words, the entity's caption with word times, then one block per picture with time span, caption words,
-   camera (`z0 z1 cx0 cx1 cy0 cy1`), tint, **movers** (`breathe`, `head_turn`, `gesture`, `sway`, `fingers`,
-   `curtain`, each a polygon or ellipse on the picture plus a pivot), objects (`breath` puffs from a nose,
-   `branch_shadows`, `clock_hand` ticking second hand, `steam`, `glow` flickering lamp, `sparks` along nerves,
-   `wall_shadow` the entity's own shadow creeping up a wall, `eyelids` with eye ellipses and blink times,
-   `clock` working hour/minute/second hands, `blood` red pulses travelling along dark vessel lines in a box) and sounds (`breath`, `heartbeat`, `scrape`, `ticks`, `whispers`). Find coordinates by drawing a 50 px grid on the picture.
-4. **Render:** `python3 scripts/ink_render.py episodes/sirr-001.json out/video.mp4` (needs
-   `opencv-python-headless numpy pillow soundfile`, ffmpeg). About 40 s of CPU per second of video.
-   The renderer always writes 1080x1920 H.264 High, **yuv420p**, faststart, high bitrate (crf 19, up to
-   9 Mbit/s, which is Reels quality and still opens on Android), AAC, and then runs `scripts/check.py`, which fails
-   on any other pixel format (yuv444p / High 4:4:4 will not play on Android phones), wrong size or loudness.
-   Any later ffmpeg step (colour fix, trim, re-encode) must also keep `-pix_fmt yuv420p`; run
-   `python3 scripts/check.py out/video.mp4` again on the final file before sending.
-5. **Check before sending:** take full-size frames across the whole video and look for white slivers in or
-   around the entity, a light gap between the feet and the floor shadow, frozen finger pieces, smeared patches on the corridor, swirls where a mover bends lines,
-   captions covering faces. Fix and render again.
+   Numbers are written in digits in the captions and spoken as words: add them to the episode's `"say"` map
+   (`"2010-cu": "iki min onuncu"`).
+2. **Make the pictures** (only for new scenes; the Sirr 1 pictures in `scenes_hd/` can be reused). Write a config
+   like `samples/scenes_sirr1.json` (prompt starts with "black and white ink illustration with crosshatching on
+   old creased paper, …, realistic, graphic novel, serious, eerie"; 768x1344; seeds 5 and 23). Run the `images`
+   workflow by hand on GitHub with that config and a new `out_branch`; fetch the branch, pick the best seed
+   (no extra limbs, eyes as wanted), copy into `scenes/`. Pictures hold no voice, so GitHub is fine for them.
+2b. **Sharpen the pictures:** run the `upscale` workflow with the new picture paths (Real-ESRGAN, 2x →
+   1536x2688) and put the results in `scenes_hd/`. Coordinates in the episode file stay written for the 768 px
+   picture; the renderer scales them. The entity uses `image_hd` / `plate_hd` the same way.
+3. **Write the episode file**: copy `episodes/sirr-001.json` to `episodes/sirr-NNN.json` and change the captions
+   (the text: one scene per sentence; `make.py voice` sets all times), `emphasis` words, `say`, `sources`, and per
+   scene the picture, camera (`z0 z1 cx0 cx1 cy0 cy1`), tint, **movers** (`breathe`, `head_turn`, `gesture`, `sway`,
+   `fingers`, `curtain`, each a polygon on the picture plus a pivot), objects (`breath` puffs from a nose,
+   `branch_shadows`, `steam`, `glow` flickering lamp, `sparks` along nerves, `wall_shadow` the entity's own shadow
+   creeping up a wall, `eyelids` with upper and lower lid lines, `clock` working hands, `blood` pulses along vessel
+   lines in a box) and sounds (`breath`, `heartbeat`, `scrape`, `ticks`, `whispers`). `cane_at` 1.0 is the snap.
+   Find coordinates by drawing a 50 px grid on the picture. Long lines get a second, closer shot from
+   `second_shot_camera`.
+4. **Voice and render:** section 0. The renderer writes 1080x1920 H.264 High, **yuv420p**, crf 19 (up to 9 Mbit/s,
+   Reels quality that still opens on Android), AAC, −14 LUFS; `scripts/check.py` fails on anything else
+   (yuv444p will not play on Android phones). Any later ffmpeg step must keep `-pix_fmt yuv420p`; run
+   `check.py` again on whatever file you send.
+5. **Check before sending** (on frames, `ffmpeg -ss <t> -i video.mp4 -frames:v 1 x.jpg`, zoomed where it matters):
+   - every blink: the closed lid is mid-grey with a lash line, never white; nothing outside the eye changes;
+   - every moving hand, head or curtain: the background next to it is identical in two frames;
+   - frames at the start and end of every scene: the motion is big enough to see on a phone;
+   - captions: at the start time of a few words (from `voice/<ep>-words.json`) that word is the newest one shown;
+     the least sure words especially. Captions never cover a face;
+   - the entity: no white slivers, no gap between feet and floor shadow, no smeared corridor;
+   - the end: slow blur, then the two red eyes; the file passes `check.py`.
 
 ## 6. Files
 
-- `scripts/ink_render.py` renderer · `scripts/ink.py` paper, torn edge, captions, framing ·
-  `scripts/rig.py` cut-out rig · `scripts/warp.py` scene movers · `scripts/sfx_dark.py` all sounds.
-- `scripts/gen_images.py` + `.github/workflows/images.yml` free SDXL-Lightning pictures on GitHub.
-- `.github/workflows/inpaint.yml` redraws a background behind a cut-out (used for `rigs/k1/plate-*.png`).
+- `scripts/make.py` the whole pipeline (lines, voice, video, status).
+- `scripts/edit_voice.py` cut and pace the recording · `scripts/voice_chain.py` voice D ·
+  `scripts/align_words.py` caption word times · `scripts/align_words_lib.py` retake finder · `scripts/fit_voice.py`
+  scenes and captions to the voice.
+- `scripts/ink_render.py` renderer · `scripts/ink.py` paper, torn edge, captions · `scripts/rig.py` cut-out rig ·
+  `scripts/layers.py` cut-out movers · `scripts/warp.py` older movers · `scripts/sfx_dark.py` all sounds ·
+  `scripts/check.py` hard checks.
+- `scripts/gen_images.py` + `.github/workflows/images.yml` free SDXL-Lightning pictures on GitHub;
+  `.github/workflows/upscale.yml` sharpening; `.github/workflows/inpaint.yml` redraws a background behind a cut-out.
+- `episodes/sirr-001.json` approved reference; `episodes/old/` earlier versions; `legacy/` retired v1 look.

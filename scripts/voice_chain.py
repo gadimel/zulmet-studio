@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Zülmət's voice "D": Elcan's edited recording -> the entity's voice.
 
-usage: voice_chain.py <edited.wav> <out.wav> [--rasp 0.28] [--grit 0.10] [--drive 3] [--second 0.55] [--lowfix dB]
+usage: voice_chain.py <edited.wav> <out.wav> [--rasp 0.28] [--grit 0.10] [--drive 3] [--second 0.55] [--lowfix auto|dB]
 
 Chain (chosen by Elcan for Sirr 1, Dec 2026):
   rasp in the voice itself: irregular 25-70 Hz flutter on the voice (amount --rasp) and a thin gritty
   1.2-4.5 kHz layer that only sounds while he speaks (--grit), never a hiss bed under the words;
-  --lowfix   : low shelf at 180 Hz on the recording first, to even out a boomy close-mic take;
+  --lowfix   : low shelf at 180 Hz on the recording first, to even out a boomy close-mic take.
+               auto (default) measures it: L = level of 60-150 Hz minus 400-1000 Hz in the louder half of the
+               speech; Elcan's Dec 22 take had L = 2.7 dB and needed nothing, the Dec 23 take had L = 8.8 dB and
+               needed -11. Rule: lowfix = -1.8 * (L - 2.7), kept between -14 and 0;
   main voice  : pitch -320 cents, low cut 70 Hz, +3 dB at 150 Hz, presence +6 dB at 3 kHz (keeps words clear);
   second voice: pitch -390 cents, low-passed at 3.5 kHz, 22 ms behind, at --second of the main level;
   sub layer   : one octave down, low-passed at 380 Hz, quiet (adds weight, not mud);
@@ -16,13 +19,21 @@ import subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 
-a = sys.argv[1:]; opt = {"--lowfix": 0.0, "--rasp": 0.28, "--grit": 0.10, "--drive": 3.0, "--second": 0.55}
+a = sys.argv[1:]; opt = {"--lowfix": "auto", "--rasp": 0.28, "--grit": 0.10, "--drive": 3.0, "--second": 0.55}
 pos = []; i = 0
 while i < len(a):
-    if a[i] in opt: opt[a[i]] = float(a[i + 1]); i += 2
+    if a[i] in opt: opt[a[i]] = a[i + 1] if a[i + 1] == "auto" else float(a[i + 1]); i += 2
     else: pos.append(a[i]); i += 1
 src, out = pos
 x, sr = sf.read(src, dtype="float64", always_2d=True); x = x.mean(1)
+if opt["--lowfix"] == "auto":
+    N = 4096; f = np.fft.rfftfreq(N, 1 / sr); fr = [x[i:i + N] for i in range(0, len(x) - N, N)]
+    lv = np.array([np.sqrt((q ** 2).mean()) for q in fr]); keep = lv > np.percentile(lv, 50)
+    S = np.mean([np.abs(np.fft.rfft(q * np.hanning(N))) ** 2 for q, k_ in zip(fr, keep) if k_], 0)
+    band = lambda lo, hi: 10 * np.log10(S[(f >= lo) & (f < hi)].mean())
+    L = band(60, 150) - band(400, 1000)
+    opt["--lowfix"] = round(float(np.clip(-1.8 * (L - 2.7), -14, 0)), 1)
+    print(f"low-end excess {L:.1f} dB -> --lowfix {opt['--lowfix']}")
 rng = np.random.default_rng(7)
 bp = lambda y, lo, hi: sosfilt(butter(2, [lo, hi], "band", fs=sr, output="sos"), y)
 lp = lambda y, f: sosfilt(butter(2, f, "low", fs=sr, output="sos"), y)

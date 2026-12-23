@@ -15,9 +15,9 @@
   "xəbər"
  ],
  "character": {
-  "rig": "../rigs/k1-ink-shadow.json",
-  "image": "../rigs/k1/char.png",
-  "plate": "../rigs/k1/plate-7.png",
+  "rig": "../../rigs/k1-ink-shadow.json",
+  "image": "../../rigs/k1/char.png",
+  "plate": "../../rigs/k1/plate-7.png",
   "caption": [
    [
     "Bunu",
@@ -40,12 +40,12 @@
     2.42
    ]
   ],
-  "image_hd": "../scenes_hd/char.png",
-  "plate_hd": "../scenes_hd/plate-7.png"
+  "image_hd": "../../scenes_hd/char.png",
+  "plate_hd": "../../scenes_hd/plate-7.png"
  },
  "scenes": [
   {
-   "image": "../scenes_hd/face.png",
+   "image": "../../scenes_hd/face.png",
    "t0": 3.93,
    "t1": 6.8,
    "caption": [
@@ -237,7 +237,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/bed.png",
+   "image": "../../scenes_hd/bed.png",
    "t0": 6.8,
    "t1": 11.14,
    "caption": [
@@ -570,7 +570,7 @@
    "fill": "both"
   },
   {
-   "image": "../scenes_hd/argue.png",
+   "image": "../../scenes_hd/argue.png",
    "t0": 11.14,
    "t1": 14.38,
    "caption": [
@@ -898,7 +898,7 @@
    "fill": "vertical"
   },
   {
-   "image": "../scenes_hd/brain.png",
+   "image": "../../scenes_hd/brain.png",
    "t0": 14.38,
    "t1": 18.11,
    "caption": [
@@ -997,7 +997,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/brain.png",
+   "image": "../../scenes_hd/brain.png",
    "t0": 18.11,
    "t1": 21.76,
    "caption": [
@@ -1089,7 +1089,7 @@
    "second_shot": true
   },
   {
-   "image": "../scenes_hd/clock.png",
+   "image": "../../scenes_hd/clock.png",
    "t0": 21.76,
    "t1": 26.58,
    "caption": [
@@ -1234,7 +1234,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/clock.png",
+   "image": "../../scenes_hd/clock.png",
    "t0": 26.58,
    "t1": 29.83,
    "caption": [
@@ -1372,7 +1372,7 @@
    "second_shot": true
   },
   {
-   "image": "../scenes_hd/bathroom.png",
+   "image": "../../scenes_hd/bathroom.png",
    "t0": 29.83,
    "t1": 34.58,
    "caption": [
@@ -1670,7 +1670,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/fear.png",
+   "image": "../../scenes_hd/fear.png",
    "t0": 34.58,
    "t1": 39.86,
    "caption": [
@@ -1898,7 +1898,7 @@
    "fill": "vertical"
   },
   {
-   "image": "../scenes_hd/fear.png",
+   "image": "../../scenes_hd/fear.png",
    "t0": 39.86,
    "t1": 43.57,
    "caption": [
@@ -2111,7 +2111,7 @@
    "second_shot": true
   },
   {
-   "image": "../scenes_hd/face.png",
+   "image": "../../scenes_hd/face.png",
    "t0": 43.57,
    "t1": 47.28,
    "caption": [
@@ -2307,7 +2307,7 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/argue.png",
+   "image": "../../scenes_hd/argue.png",
    "t0": 47.28,
    "t1": 51.55,
    "caption": [
@@ -2649,11 +2649,11 @@
  ],
  "blur_len": 1.5,
  "voice": {
-  "file": "../voice/voice-D2.wav",
+  "file": "../../voice/sirr-001-voice-v8.wav",
   "at": 0.0,
   "gain": 0,
-  "source": "../voice/sirr-001-raw2.m4a",
-  "note": "Elcan's 'Zülmət 1 əsas' recording, light denoise, voice D (two voices) with light rasp"
+  "source": "../../voice/sirr-001-raw2.m4a",
+  "note": "Elcan's 'Zülmət 1 əsas' recording: background bed removed, intro/outro and pauses cut, line 1 at 1.45 s"
  },
  "second_shot_camera": {
   "brain.png": {

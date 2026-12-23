@@ -9,9 +9,9 @@
   "vaxt"
  ],
  "character": {
-  "rig": "../rigs/k1-ink-shadow.json",
-  "image": "../rigs/k1/char.png",
-  "plate": "../rigs/k1/plate-7.png",
+  "rig": "../../rigs/k1-ink-shadow.json",
+  "image": "../../rigs/k1/char.png",
+  "plate": "../../rigs/k1/plate-7.png",
   "caption": [
    [
     "Bunu",
@@ -37,7 +37,7 @@
  },
  "scenes": [
   {
-   "image": "../scenes/face.png",
+   "image": "../../scenes/face.png",
    "t0": 4.6,
    "t1": 7.6,
    "caption": [
@@ -177,7 +177,7 @@
    "caption_y": 0.12
   },
   {
-   "image": "../scenes/bed.png",
+   "image": "../../scenes/bed.png",
    "t0": 7.6,
    "t1": 11.2,
    "caption": [
@@ -382,7 +382,7 @@
    ]
   },
   {
-   "image": "../scenes/argue.png",
+   "image": "../../scenes/argue.png",
    "t0": 11.2,
    "t1": 14.4,
    "caption": [

@@ -1,7 +1,7 @@
 {
- "duration": 52.68,
+ "duration": 53.15,
  "cane_at": 1.0,
- "end_at": 51.08,
+ "end_at": 51.55,
  "emphasis": [
   "kim",
   "yoran",
@@ -15,63 +15,63 @@
   "xəbər"
  ],
  "character": {
-  "rig": "../rigs/k1-ink-shadow.json",
-  "image": "../rigs/k1/char.png",
-  "plate": "../rigs/k1/plate-7.png",
+  "rig": "../../rigs/k1-ink-shadow.json",
+  "image": "../../rigs/k1/char.png",
+  "plate": "../../rigs/k1/plate-7.png",
   "caption": [
    [
     "Bunu",
-    1.39
+    1.36
    ],
    [
     "sənə",
-    1.72
+    1.71
    ],
    [
     "heç",
-    2.07
+    2.06
    ],
    [
     "kim",
-    2.37
+    2.24
    ],
    [
     "deməyəcək.",
-    2.82
+    2.42
    ]
   ],
-  "image_hd": "../scenes_hd/char.png",
-  "plate_hd": "../scenes_hd/plate-7.png"
+  "image_hd": "../../scenes_hd/char.png",
+  "plate_hd": "../../scenes_hd/plate-7.png"
  },
  "scenes": [
   {
-   "image": "../scenes_hd/face.png",
-   "t0": 4.23,
-   "t1": 7.2,
+   "image": "../../scenes_hd/face.png",
+   "t0": 3.93,
+   "t1": 6.8,
    "caption": [
     [
      "Səni",
-     4.55
+     4.22
     ],
     [
      "ən",
-     4.95
+     4.61
     ],
     [
      "çox",
-     5.18
+     4.81
     ],
     [
      "yoran",
-     5.39
+     5.01
     ],
     [
      "iş",
-     5.91
+     5.4
     ],
     [
      "deyil.",
-     6.24
+     5.6
     ]
    ],
    "camera": {
@@ -237,29 +237,29 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/bed.png",
-   "t0": 7.2,
-   "t1": 11.49,
+   "image": "../../scenes_hd/bed.png",
+   "t0": 6.8,
+   "t1": 11.14,
    "caption": [
     [
      "Gecələr",
-     7.52
+     7.09
     ],
     [
      "başında",
-     8.05
+     7.66
     ],
     [
      "təkrar-təkrar",
-     8.59
+     8.23
     ],
     [
      "qurduğun",
-     9.5
+     9.0
     ],
     [
      "söhbətlərdir.",
-     9.97
+     9.57
     ]
    ],
    "camera": {
@@ -570,29 +570,29 @@
    "fill": "both"
   },
   {
-   "image": "../scenes_hd/argue.png",
-   "t0": 11.49,
-   "t1": 14.69,
+   "image": "../../scenes_hd/argue.png",
+   "t0": 11.14,
+   "t1": 14.38,
    "caption": [
     [
      "Heç",
-     11.81
+     11.43
     ],
     [
      "vaxt",
-     11.96
+     11.64
     ],
     [
      "baş",
-     12.31
+     11.86
     ],
     [
      "verməyəcək",
-     12.46
+     12.07
     ],
     [
      "söhbətlər.",
-     13.23
+     12.93
     ]
    ],
    "camera": {
@@ -898,25 +898,29 @@
    "fill": "vertical"
   },
   {
-   "image": "../scenes_hd/brain.png",
-   "t0": 14.69,
-   "t1": 18.01,
+   "image": "../../scenes_hd/brain.png",
+   "t0": 14.38,
+   "t1": 18.11,
    "caption": [
     [
      "2010-cu",
-     15.01
+     14.67
     ],
     [
      "ildə",
-     15.97
+     15.9
     ],
     [
      "Harvard",
-     16.34
+     16.5
     ],
     [
      "alimləri",
-     16.95
+     16.77
+    ],
+    [
+     "2250",
+     17.32
     ]
    ],
    "camera": {
@@ -993,25 +997,21 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/brain.png",
-   "t0": 18.01,
-   "t1": 21.77,
+   "image": "../../scenes_hd/brain.png",
+   "t0": 18.11,
+   "t1": 21.76,
    "caption": [
     [
-     "2250",
-     18.18
-    ],
-    [
      "könüllünün",
-     19.22
+     19.18
     ],
     [
      "fikirlərini",
-     19.71
+     19.72
     ],
     [
      "izlədilər.",
-     20.42
+     20.4
     ]
    ],
    "camera": {
@@ -1089,57 +1089,37 @@
    "second_shot": true
   },
   {
-   "image": "../scenes_hd/clock.png",
-   "t0": 21.77,
-   "t1": 28.22,
+   "image": "../../scenes_hd/clock.png",
+   "t0": 21.76,
+   "t1": 26.58,
    "caption": [
     [
      "İnsan",
-     22.09
+     22.05
     ],
     [
      "oyaq",
-     22.52
+     22.45
     ],
     [
      "vaxtının",
-     22.91
+     22.84
     ],
     [
      "təxminən",
-     23.42
+     23.43
     ],
     [
      "yarısında",
-     24.02
+     24.03
     ],
     [
      "gördüyü",
-     24.89
+     25.35
     ],
     [
      "işdən",
-     25.51
-    ],
-    [
-     "başqa",
-     26.04
-    ],
-    [
-     "bir",
-     26.28
-    ],
-    [
-     "şey",
-     26.5
-    ],
-    [
-     "haqqında",
-     26.6
-    ],
-    [
-     "düşünür.",
-     27.18
+     25.94
     ]
    ],
    "camera": {
@@ -1254,45 +1234,183 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/bathroom.png",
-   "t0": 28.22,
-   "t1": 32.42,
+   "image": "../../scenes_hd/clock.png",
+   "t0": 26.58,
+   "t1": 29.83,
+   "caption": [
+    [
+     "başqa",
+     27.04
+    ],
+    [
+     "bir",
+     27.44
+    ],
+    [
+     "şey",
+     27.64
+    ],
+    [
+     "haqqında",
+     27.83
+    ],
+    [
+     "düşünür.",
+     28.43
+    ]
+   ],
+   "camera": {
+    "z0": 1.9,
+    "z1": 2.1,
+    "cx0": 0.64,
+    "cx1": 0.64,
+    "cy0": 0.66,
+    "cy1": 0.65
+   },
+   "tint": [
+    0.78,
+    0.82,
+    0.94
+   ],
+   "movers": {
+    "curtain_l": {
+     "kind": "curtain",
+     "cut": "region",
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       205,
+       0
+      ],
+      [
+       200,
+       1000
+      ],
+      [
+       0,
+       1000
+      ]
+     ],
+     "pivot": [
+      100,
+      0
+     ],
+     "fix": [
+      "top",
+      "right",
+      "bottom"
+     ]
+    },
+    "curtain_r": {
+     "kind": "curtain",
+     "cut": "region",
+     "poly": [
+      [
+       612,
+       0
+      ],
+      [
+       768,
+       0
+      ],
+      [
+       768,
+       700
+      ],
+      [
+       612,
+       700
+      ]
+     ],
+     "pivot": [
+      690,
+      0
+     ],
+     "phase": 1.1,
+     "fix": [
+      "top",
+      "left",
+      "bottom"
+     ]
+    }
+   },
+   "objects": [
+    {
+     "kind": "steam",
+     "x": 322,
+     "y": 890,
+     "h": 200
+    },
+    {
+     "kind": "branch_shadows",
+     "speed": 0.07,
+     "seed": 9
+    },
+    {
+     "kind": "clock",
+     "x": 490,
+     "y": 878,
+     "r": 82,
+     "t_offset": 4.819999999999997,
+     "start": [
+      3,
+      7
+     ]
+    }
+   ],
+   "sounds": [
+    [
+     "ticks",
+     0.0,
+     -9
+    ]
+   ],
+   "caption_y": 0.1,
+   "second_shot": true
+  },
+  {
+   "image": "../../scenes_hd/bathroom.png",
+   "t0": 29.83,
+   "t1": 34.58,
    "caption": [
     [
      "Fikri",
-     28.54
+     30.12
     ],
     [
      "dolaşan",
-     28.92
+     30.47
     ],
     [
      "insan",
-     29.36
+     30.99
     ],
     [
      "isə",
-     29.74
+     31.33
     ],
     [
      "adətən",
-     30.01
+     32.04
     ],
     [
      "daha",
-     30.57
+     32.56
     ],
     [
      "az",
-     30.74
+     32.9
     ],
     [
      "xoşbəxt",
-     30.9
+     33.08
     ],
     [
      "olur.",
-     31.48
+     33.42
     ]
    ],
    "camera": {
@@ -1552,45 +1670,45 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/fear.png",
-   "t0": 32.42,
-   "t1": 38.27,
+   "image": "../../scenes_hd/fear.png",
+   "t0": 34.58,
+   "t1": 39.86,
    "caption": [
     [
      "Başqa",
-     32.74
+     34.87
     ],
     [
      "bir",
-     33.15
+     35.18
     ],
     [
      "kiçik",
-     33.46
+     35.33
     ],
     [
      "araşdırmada",
-     33.84
+     35.64
     ],
     [
      "daimi",
-     35.26
+     36.42
     ],
     [
      "narahatlıq",
-     35.65
+     37.59
     ],
     [
      "pozuntusu",
-     36.28
+     38.21
     ],
     [
      "olan",
-     37.08
+     38.83
     ],
     [
      "insanların",
-     37.46
+     39.14
     ]
    ],
    "camera": {
@@ -1780,29 +1898,29 @@
    "fill": "vertical"
   },
   {
-   "image": "../scenes_hd/fear.png",
-   "t0": 38.27,
-   "t1": 41.88,
+   "image": "../../scenes_hd/fear.png",
+   "t0": 39.86,
+   "t1": 43.57,
    "caption": [
     [
      "qorxularının",
-     38.44
+     40.03
     ],
     [
      "onda",
-     39.28
+     40.8
     ],
     [
      "doqquzu",
-     39.71
+     41.68
     ],
     [
      "baş",
-     40.24
+     42.14
     ],
     [
      "vermədi.",
-     40.52
+     42.3
     ]
    ],
    "camera": {
@@ -1993,37 +2111,37 @@
    "second_shot": true
   },
   {
-   "image": "../scenes_hd/face.png",
-   "t0": 41.88,
-   "t1": 46.64,
+   "image": "../../scenes_hd/face.png",
+   "t0": 43.57,
+   "t1": 47.28,
    "caption": [
     [
      "Sən",
-     42.2
+     43.86
     ],
     [
      "o",
-     42.6
+     44.02
     ],
     [
      "mübahisəni",
-     42.97
+     44.19
     ],
     [
      "başında",
-     43.92
+     45.0
     ],
     [
      "yüz",
-     44.64
+     45.49
     ],
     [
      "dəfə",
-     45.03
+     45.65
     ],
     [
      "qazandın.",
-     45.32
+     45.98
     ]
    ],
    "camera": {
@@ -2189,33 +2307,33 @@
    "caption_y": 0.1
   },
   {
-   "image": "../scenes_hd/argue.png",
-   "t0": 46.64,
-   "t1": 51.08,
+   "image": "../../scenes_hd/argue.png",
+   "t0": 47.28,
+   "t1": 51.55,
    "caption": [
     [
      "Qarşındakı",
-     46.96
+     47.57
     ],
     [
      "isə",
-     47.53
+     48.31
     ],
     [
      "bundan",
-     48.02
+     49.1
     ],
     [
      "heç",
-     48.58
+     49.48
     ],
     [
      "xəbər",
-     48.96
+     49.66
     ],
     [
      "tutmadı.",
-     49.55
+     50.03
     ]
    ],
    "camera": {
@@ -2531,11 +2649,11 @@
  ],
  "blur_len": 1.5,
  "voice": {
-  "file": "../voice/voice-D10.wav",
+  "file": "../../voice/voice-D2.wav",
   "at": 0.0,
   "gain": 0,
-  "source": "../voice/raw3.wav",
-  "note": "Elcan's 'Zülmət 1 day əsasdı' recording (Dec 23), first take of line 6 and an aside cut, voice D with light rasp (scripts/edit_voice.py + scripts/voice_chain.py --lowfix -11)"
+  "source": "../../voice/sirr-001-raw2.m4a",
+  "note": "Elcan's 'Zülmət 1 əsas' recording, light denoise, voice D (two voices) with light rasp"
  },
  "second_shot_camera": {
   "brain.png": {
@@ -2562,9 +2680,5 @@
    "cy0": 0.36,
    "cy1": 0.37
   }
- },
- "say": {
-  "2010-cu": "iki min onuncu",
-  "2250": "iki min iki yüz əlli"
  }
 }

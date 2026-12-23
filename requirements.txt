@@ -1,7 +1,6 @@
+# Zülmət ink look (scripts/make.py). System tools from setup.sh: ffmpeg, sox, espeak-ng.
 numpy>=1.26
 scipy>=1.11
 soundfile>=0.12
 pillow>=10
-moderngl>=5.10
-glcontext>=3
-edge-tts>=7.0
+opencv-python-headless>=4.8
