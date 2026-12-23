@@ -52,7 +52,8 @@ as history; do not use it.
    its own layer with a tight outline (`cut: "region"` with a hand-traced polygon, pivot on the joint), the
    background behind it is filled once, and only that layer turns or breathes (`scripts/layers.py`). The
    picture around a hand or head must never bend or wave. Eyes close with drawn lids inside the eye opening
-   only (`eyelids` with the upper and lower lid lines). Check: with camera and TV effect in mind, the
+   only (`eyelids` with the upper and lower lid lines). A closed lid is mid-grey skin in shadow with a dark lash
+   line, never paper-white (a pale lid reads as a white eye with no pupil); check every blink on zoomed stills. Check: with camera and TV effect in mind, the
    background next to a moving part must look exactly the same in every frame; look at enlarged frames of
    the edges. Before sending, compare two frames
    from the start and the end of every scene: if the people look the same, the motion is too small.
@@ -78,11 +79,26 @@ not human but the manner of speaking stays human (pauses, stress, breath). He re
 lines on his phone; the file goes in `voice/epNNN.(m4a|wav|mp3)`. Do not replace it with a TTS voice
 unless he asks.
 
-**How the voice is made (as in Sirr 1):** first clean the hiss (`sox noiseprof` on a pause, `noisered 0.21`). Find retakes (a line said twice, first wrong): a speech piece whose sound matches the start of a later piece is the first take, cut it and keep the later one (a speech recogniser does this better when one can be downloaded). Then split the recording into the lines by its pauses, shorten any
-pause longer than 0.85 s, put line 1 at 1.4 s (right after the snap), then: pitch down about 3 semitones,
-for Sirr 1 Elcan chose voice D: his voice about 3 semitones down plus a second, lower voice (about 4 semitones down) 22 ms behind it, with a light rasp in the voice itself (irregular 25–70 Hz flutter and a thin gritty top layer that only sounds while he speaks); otherwise a quiet sub-octave layer, presence boost at 3 kHz, compression, light
-grit and a short dark room reverb (keep consonants clear) (`sox`, see the episode's `voice` block). Whispers, TV hiss, breath and riser sounds go silent while he speaks (they sound like wind under the words). The atmosphere ducks hard under the voice so every word is
-clear. `scripts/fit_voice.py` fits scenes and captions to the voice timing. Scenes start 0.35 s before their line, word-by-word captions follow the speech by syllables, and a
+**The voice is "D" (chosen by Elcan for Sirr 1, Dec 2026; he tried tones closer to other creators' reels and kept D).**
+How it is made, three scripts, in this order:
+1. `scripts/edit_voice.py raw.wav lines.json edited.wav timing.json --denoise 0.06` cuts the good take of every line
+   out of his recording. `lines.json` gives each line's rough start/end in the raw file; anything outside (a first wrong
+   take, a word said aside, breaths) is dropped. Find retakes before writing it: a speech piece whose sound matches the
+   start of a later piece is the first take (MFCC + DTW, as in Sirr 1 v10), keep the later, corrected one.
+   It denoises lightly (more, about 0.2, only for a noisy room), keeps every quiet word ending, caps pauses inside a line
+   at 0.42 s, puts 0.9 s between lines (more before the closing lines, `gap_before`), line 1 at 1.42 s (after the snap).
+2. `scripts/voice_chain.py edited.wav voice.wav [--lowfix -11]` makes voice D: his voice 3.2 semitones down plus a
+   second, lower voice (3.9 semitones down) 22 ms behind it, a quiet sub-octave layer, a light rasp in the voice itself
+   (irregular 25–70 Hz flutter and a thin gritty top layer that only sounds while he speaks), presence +6 dB at 3 kHz,
+   compression, light overdrive, short dark room reverb. `--lowfix` evens out a boomy close-mic take (−11 for the
+   Dec 23 take). Elcan asked twice for clearer words: keep the presence boost, never add an airy/hiss layer.
+3. `scripts/align_words.py episode.json edited.wav timing.json words.json` times every caption word from the speech
+   itself (espeak-ng speaks each word, MFCC + DTW matches it to his voice, onsets and vowel peaks check it; numbers are
+   spoken as words through the episode's `"say"` map, captions keep the digits). Then
+   `scripts/fit_voice.py episode.json timing.json words.json` fits scenes and captions: each word appears when it is
+   spoken (Elcan: captions must match the speech exactly). Report the words marked least sure.
+Whispers, TV hiss, breath and riser sounds go silent while he speaks (they sound like wind under the words); the rest
+of the atmosphere ducks by 84 % under the voice so every word is clear. Scenes start 0.35 s before their line, and a
 line over 7 s gets a second, closer shot of the same picture. Keep the voice files out of the public repo.
 
 ## 5. Making an episode

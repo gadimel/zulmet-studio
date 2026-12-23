@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Fit an episode's scenes and word-by-word captions to the edited voice.
-usage: fit_voice.py <episode.json> <timing.json>
+usage: fit_voice.py <episode.json> <timing.json> [words.json]
 timing.json: [{line, dst:[t0,t1]}...] speech pieces in video time (line 1 = the entity, lines 2.. = scenes in order).
-Line texts are taken from the episode's current captions. A scene longer than 7 s gets a second, closer shot."""
+Line texts are taken from the episode's current captions. With words.json (scripts/align_words.py)
+each caption word appears when that word is spoken; without it, words are spread by syllables. A scene longer than 7 s gets a second, closer shot."""
 import json, sys, copy
 ep_path, tm_path = sys.argv[1:3]
+WORDS = {o["line"]: o["words"] for o in json.load(open(sys.argv[3]))} if len(sys.argv) > 3 else None
 e = json.load(open(ep_path)); tm = json.load(open(tm_path))
 V = set("aeıioöuüəAEIİOÖUÜƏ")
 def syl(w):
@@ -19,6 +21,8 @@ for s in e["scenes"]:
         s = copy.deepcopy(s); s.pop("second_shot", None); base.append(s)
 texts = [" ".join(w for w, _ in e["character"]["caption"])] + [" ".join(w for w, _ in s["caption"]) for s in base]
 def times(ln):
+    if WORDS:
+        return [[w, round(st - 0.03, 2)] for w, st, _, _ in WORDS[ln]]
     segs = [t["dst"] for t in tm if t["line"] == ln]; ws = texts[ln - 1].split(); S = [syl(w) for w in ws]; tot = sum(S)
     speech = sum(b - a for a, b in segs); out = []; acc = 0
     for w, s_ in zip(ws, S):

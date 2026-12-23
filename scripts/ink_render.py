@@ -254,7 +254,9 @@ def lid_prep(im, eyes):
         x0, y0 = pts.min(0); x1, y1 = pts.max(0); w, h = x1 - x0, y1 - y0
         X0, X1, Y0, Y1 = int(x0 - w), int(x1 + w), int(y0 - h), int(y1 + h)
         patch = im[Y0:Y1, X0:X1].reshape(-1, 3).astype(np.float32); pg = g[Y0:Y1, X0:X1].reshape(-1)
-        tones.append(patch[pg >= np.percentile(pg, 75)].mean(0) * 0.74)   # a lid is in shadow: darker than the lit skin
+        lit = patch[pg >= np.percentile(pg, 75)].mean(0) * 0.74          # a lid is in shadow: darker than the lit skin
+        avg = patch.mean(0) * 0.85                                        # the average shading around the eye, ink lines included
+        tones.append(np.clip(np.minimum(lit, avg), 85, 165))              # a mid-grey lid: never paper-white (reads as an eye with no pupil), never a black hole
     return tones
 
 def lids(im, tones, eyes, c):
@@ -276,7 +278,7 @@ def lids(im, tones, eyes, c):
         yy = np.arange(y0, y1, dtype=np.float32)[:, None]
         cover = np.clip((edge[None] - yy) / (1.2 * K) + 0.5, 0, 1) * np.clip((yy - (yu[None] - 1.5 * K)) / (1.2 * K), 0, 1)
         depth = np.clip((yy - yu[None]) / np.maximum(edge[None] - yu[None], 1), 0, 1)
-        lid = tone[None, None, :] * (1 - 0.28 * depth[..., None])
+        lid = tone[None, None, :] * (1 - 0.38 * depth[..., None])
         reg = out[y0:y1, x0:x1].astype(np.float32)
         reg = reg * (1 - cover[..., None]) + lid * cover[..., None]
         for dpos, alpha_ in ((0.33, 0.22), (0.62, 0.3)):      # two thin ink strokes give the lid the drawing's hatching
@@ -401,7 +403,7 @@ if spec.get("voice"):
     vbuf = np.zeros(n); X.put(vbuf, vo, spec["voice"].get("at", 0.0), spec["voice"].get("gain", 0))
     env = X.lp(np.abs(vbuf), 6); env = np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
     env2 = np.clip(X.lp(env, 3) * 1.3, 0, 1)
-    mix = mix * (1 - 0.78 * env) + hiss * (1 - 0.96 * env2) + vbuf * 1.6     # the voice sits clearly on top of the atmosphere
+    mix = mix * (1 - 0.84 * env) + hiss * (1 - 0.96 * env2) + vbuf * 1.6     # the voice sits clearly on top of the atmosphere
 else:
     mix = mix + hiss
 fade = np.ones(n); fade[-int(0.5 * X.SR):] = np.linspace(1, 0, int(0.5 * X.SR)) ** 2
