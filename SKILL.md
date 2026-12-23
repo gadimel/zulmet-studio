@@ -224,7 +224,7 @@ line over 7 s gets a second, closer shot of the same picture. Keep the voice fil
 ## 6. Files
 
 - `scripts/make.py` the whole pipeline (lines, voice, video, status, post) · `scripts/make_cover.py` Reels covers from source art ·
-  `scripts/make_avatar.py` profile pictures (square, safe for the round crop) from the approved head ·
+  `scripts/make_avatar.py` profile picture (`make_avatar.py out.png 0.9`, square, centred for the round crop) from the approved head ·
   `scripts/make_post.py` Reels caption.
 - `scripts/edit_voice.py` cut and pace the recording · `scripts/voice_chain.py` voice D ·
   `scripts/align_words.py` caption word times · `scripts/align_words_lib.py` retake finder · `scripts/fit_voice.py`
