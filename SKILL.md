@@ -47,22 +47,35 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
    whose timing is least sure (`make.py voice` prints them) and say where you cut takes and changed pauses.
 6. **Last step of every episode: Reels covers and caption** (`make.py post`). Elcan does not want a cover taken
    from the video. Draw covers on their own from the source art with `scripts/make_cover.py` (the `"post"."covers"`
-   list in the episode, see the script's help and `episodes/sirr-001.json`): make about 4 that differ clearly in
-   picture and layout, each with its own title, and let him pick. What worked for Sirr 1: (1) the entity close up,
-   face filling the upper half; (2) a person from the episode with the entity looming over them from the dark;
-   (3) almost black, only the ember eyes and the lit claws, title at the top; (4) the episode's people with the
-   entity's shadow on the wall behind them, eyes glowing in the shadow. The entity is always cut from the approved
-   `rigs/k1/char.png` art (`char_box`), never redrawn by the image model. Sharpen the sources first: crop the part
+   list in the episode, see the script's help). **Approved reference: Sirr 001's cover "gece"**
+   (`episodes/sirr-001.json`): the episode's own scene (the man awake in bed) with the entity looming over it from
+   the dark, eyes glowing. **Every cover shows the entity together with the episode's scene, each time from a
+   different angle or place** (Elcan, Dec 23). Covers without the entity are out, and so is the entity alone with no
+   scene. Make 3–4 such covers per episode, each with its own title, and let him pick.
+   **Other angles of the entity.** The approved art (`rigs/k1/char.png`) shows one front view. Keep it recognisable
+   (round spiky ink head, two big round ember eyes, long thin clawed fingers) and vary it with what the script can
+   do with that art: tilt it (`rotate`) so it leans in from a side or from above; crop it so only the head and eyes
+   come round the edge of the frame or over a person's shoulder; let it peek from behind something in the scene
+   (put the scene layer on top with `fade_x` / a crop so the object hides part of it); mirror it (`mirror`) to
+   come from the other side; show it as a shadow on a wall or door with glowing eyes (`silhouette`, `multiply`);
+   show only the eyes and the lit claws in the dark (`lights`) next to the scene's person; a small figure far
+   down a corridor or in a doorway; a reflection in a window or mirror of the scene (lower `opacity`, `blur`).
+   Never let the image model redraw it as part of a cover. A truly new view (side profile, from behind, crouching)
+   needs new art: make it with the `images` workflow as its own picture, cut it like `rigs/k1`, and show it to
+   Elcan for approval before using it on any cover or video.
+   **Number:** "SİRR 001", always three digits (SİRR 002, SİRR 010); the episode file name matches (`sirr-002.json`).
+   The video itself shows no episode number. Title 3–5 words in Caveat Brush with one ember word.
+   Sharpen the sources first: crop the part
    of `scenes_hd/` you need into `covers/src/` on a work branch, push it, run the `upscale` workflow on that branch
    (`gh api -X POST repos/gadimel/zulmet-studio/actions/workflows/upscale.yml/dispatches -f ref=<branch>
    -f 'inputs[files]=covers/src/a.png,covers/src/b.png' -f 'inputs[out_branch]=<out>' -f 'inputs[scale]=4'`; scale 4
    for close-ups, 2 for the rest; about 25 min), then `git show origin/<out>:covers_src_a.png > covers/up/a.png`.
-   `covers/` is git-ignored (large files). Sirr 1's sharpened sources are on the branches `cover-up4`
+   `covers/` is git-ignored (large files). Sirr 001's sharpened sources are on the branches `cover-up4`
    (char-head, HD crop 330,150-1130,1050) and `cover-up2` (char-body 280,120-1200,2360; face 0,300-1536,2688;
-   argue full). Rules: no TV static or scan lines (clean ink on creased paper, ember glow), title
-   3–5 words in Caveat Brush with one ember word and a small "SİRR N", title and subject inside the centre 3:4 crop
-   (y 240–1680; the script warns), composed at 2x and saved 1080x1920. Look at each cover full size and as a small
-   thumbnail; check hands, eyes, edges and the Azerbaijani letters. Send the sheet `qapaq-hamisi.jpg` too.
+   argue full). Rules: no TV static or scan lines (clean ink on creased paper, ember glow), title and subject inside
+   the centre 3:4 crop (y 240–1680; the script warns), composed at 2x and saved 1080x1920. Look at each cover full
+   size and as a small thumbnail; check hands, eyes, edges and the Azerbaijani letters. Send the sheet
+   `qapaq-hamisi.jpg` too.
    Caption (`make_post.py`, the episode's `"post"` block): the hook in one or two sentences, one easy question for
    the comments, one line asking to send it on, the sources by author, journal and year, about 5 hashtags, no
    Gadimel. Both are proposals: he posts himself (Instagram: choose the cover image under "Edit cover").

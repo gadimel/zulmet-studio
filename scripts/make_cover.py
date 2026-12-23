@@ -12,7 +12,7 @@ A cover:
   "name": "yaxin",
   "sirr": 1,
   "title": "Səni yoran|iş *deyil*",     # "|" breaks the line, *word* is ember orange (one word), 3-5 words
-  "title_y": 1010,                     # top of "SİRR N" in 1080x1920 pixels; title and subject stay in y 240-1680
+  "title_y": 1010,                     # top of "SİRR 001" (always 3 digits) in 1080x1920 pixels; title and subject stay in y 240-1680
   "tint": [0.80, 0.84, 0.95],          # cold blue-grey, as in the video
   "vignette": 0.55,                    # 0..1
   "dark_bands": [[900, 1700, 0.55]],   # darken y0..y1 (1080 scale) by this much, behind the text
@@ -158,7 +158,7 @@ def text(im, cov):
             x += f.getlength(t)
         return f.getbbox("Ağ")[3]
     top = cov.get("title_y", 1000) * S
-    top += draw([(f"SİRR {cov.get('sirr', 1)}", EMBER)], ImageFont.truetype(FONT, int(cov.get("sirr_size", 84) * S)), top) + 10 * S
+    top += draw([(f"SİRR {int(cov.get('sirr', 1)):03d}", EMBER)], ImageFont.truetype(FONT, int(cov.get("sirr_size", 84) * S)), top) + 10 * S
     lines = cov["title"].split("|"); sizes = cov.get("title_size", [190] + [230] * (len(lines) - 1))
     for l, sz in zip(lines, sizes):
         top += draw(parts_of(l), fit(parts_of(l), sz), top) * 0.92
