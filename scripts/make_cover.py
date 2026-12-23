@@ -10,9 +10,9 @@ Every cover is composed at 2x (2160x3840) and scaled down, so lines stay sharp.
 A cover:
 {
   "name": "yaxin",
-  "sirr": 1,
+  "number": 1, "number_style": "line",  # only the number, at the top right: "line", "stamp" or "plain"; never a word
   "title": "Səni yoran|iş *deyil*",     # "|" breaks the line, *word* is ember orange (one word), 3-5 words
-  "title_y": 1010,                     # top of "SİRR 001" (always 3 digits) in 1080x1920 pixels; title and subject stay in y 240-1680
+  "title_y": 1010,                     # top of the title block in 1080x1920 pixels; title and subject stay in y 240-1680
   "tint": [0.80, 0.84, 0.95],          # cold blue-grey, as in the video
   "vignette": 0.55,                    # 0..1
   "dark_bands": [[900, 1700, 0.55]],   # darken y0..y1 (1080 scale) by this much, behind the text
@@ -137,6 +137,27 @@ def layer(canvas, alpha_acc, L, base, tint, eyes_out):
         for ex, ey, r in eyes:
             eyes_out.append((X0 + ex * k, Y0 + ey * k, r * k, L.get("glow", 1.0), bool(L.get("silhouette") or L.get("eye_fill"))))
 
+def number(im, cov):
+    """The episode number only, never a word (Elcan Dec 23 2026: no "sirr" anywhere). It sits at the top right
+    inside the 3:4 profile-grid crop (y 240-1680) and away from the Reels/TikTok buttons (right side, lower half).
+    style: "line" ember 001 over a short ember line; "stamp" 001 in an ink circle; "plain" small cream № 001."""
+    n = f"{int(cov.get('number', cov.get('sirr', 1))):03d}"; st = cov.get("number_style", "line")
+    d = ImageDraw.Draw(im); cx, cy = cov.get("number_at", [960, 300]); cx, cy = cx * S, cy * S
+    def shadowed(xy, t, f, fill, anchor="mm"):
+        sh = Image.new("L", (W, H), 0); ImageDraw.Draw(sh).text((xy[0] + 3 * S, xy[1] + 4 * S), t, font=f, fill=255, anchor=anchor, stroke_width=int(6 * S))
+        im.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(8 * S)))
+        ImageDraw.Draw(im).text(xy, t, font=f, fill=fill, anchor=anchor, stroke_width=int(1.5 * S), stroke_fill=(10, 8, 6))
+    if st == "stamp":
+        r = 62 * S
+        for w_, c_ in ((int(7 * S), (0, 0, 0)), (int(4 * S), EMBER)):
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=c_, width=w_)
+        shadowed((cx, cy + 2 * S), n, ImageFont.truetype(FONT, int(58 * S)), EMBER)
+    elif st == "plain":
+        shadowed((cx, cy), "№ " + n, ImageFont.truetype(FONT, int(60 * S)), WHITE)
+    else:
+        shadowed((cx, cy), n, ImageFont.truetype(FONT, int(78 * S)), EMBER)
+        d.line((cx - 52 * S, cy + 44 * S, cx + 52 * S, cy + 44 * S), fill=EMBER, width=int(4 * S))
+
 def text(im, cov):
     d = ImageDraw.Draw(im)
     def parts_of(line):
@@ -158,7 +179,8 @@ def text(im, cov):
             x += f.getlength(t)
         return f.getbbox("Ağ")[3]
     top = cov.get("title_y", 1000) * S
-    top += draw([(f"SİRR {int(cov.get('sirr', 1)):03d}", EMBER)], ImageFont.truetype(FONT, int(cov.get("sirr_size", 84) * S)), top) + 10 * S
+    top += ImageFont.truetype(FONT, int(84 * S)).getbbox("Ağ")[3] + 10 * S    # room the old label took: title stays put
+    number(im, cov)
     lines = cov["title"].split("|"); sizes = cov.get("title_size", [190] + [230] * (len(lines) - 1))
     for l, sz in zip(lines, sizes):
         top += draw(parts_of(l), fit(parts_of(l), sz), top) * 0.92

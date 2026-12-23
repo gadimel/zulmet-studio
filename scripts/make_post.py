@@ -9,7 +9,7 @@ usage: make_post.py <episode.json> <out.txt>
   "question": "...",                                 # one easy question people can answer in a word
   "share": "...",                                    # one line asking to send it to someone
   "sources": "Killingsworth və Gilbert, Science, 2010. ...",   # author, journal, year (match "sources" above)
-  "hashtags": ["#qaramürəkkəb", "#sirr", ...]        # about 5, the page's tag first (page: Qara Mürəkkəb, @qaramurekkeb.az)
+  "hashtags": ["#qaramürəkkəb", "#qaranlıq", ...]    # about 5, the page's tag first; never #sirr (page: Qaranlıqdan gələn səs, @qaramurekkeb.az)
 }
 No Gadimel or other brand anywhere. The caption is a proposal: Elcan posts it himself.
 """
@@ -21,5 +21,6 @@ if p.get("sources"): parts.append("Mənbələr: " + p["sources"])
 parts.append(" ".join(p["hashtags"]))
 text = "\n\n".join(parts)
 if "gadimel" in text.lower(): raise SystemExit("caption mentions Gadimel: remove it")
+if "#sirr" in text.lower(): raise SystemExit("no #sirr: Elcan dropped the word 'sirr' for viewers (Dec 23 2026)")
 if "#zülmət" in text.lower() or "#zulmet" in text.lower(): raise SystemExit("use #qaramürəkkəb: the page is Qara Mürəkkəb, Zülmət is only the working name")
 open(out, "w").write(text + "\n"); print(text)

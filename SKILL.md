@@ -5,8 +5,10 @@ description: Use when making, writing or checking a "Zülmət" short video — t
 
 # Zülmət — format bible v2 ("Mürəkkəb kölgə" / ink shadow)
 
-**The page is called Qara Mürəkkəb** (Instagram/TikTok handle `qaramurekkeb.az`, Elcan Dec 23 2026). "Zülmət" is only
-the working name of this repo, skill and files; viewers never see it. Captions use `#qaramürəkkəb`, never `#zülmət`.
+**The page:** profile name "Qaranlıqdan gələn səs", handle `qaramurekkeb.az` (Qara Mürəkkəb), Elcan Dec 23 2026.
+"Zülmət" is only the working name of this repo, skill and files; viewers never see it. Captions use `#qaramürəkkəb`,
+never `#zülmət`. **No "sirr" for viewers** (Elcan: "sirr sözünü yığışdıraq"): not on covers, not in captions or
+hashtags (`#sirr` is out); episodes are known only by their number, 001, 002. Files and ids stay `sirr-NNN` inside.
 
 Zülmət is a page of its own. It has nothing to do with Gadimel or any other brand: no Gadimel name,
 logo, link, repo or account in any video, caption or file. Everything here runs with free tools
@@ -66,8 +68,11 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
    Never let the image model redraw it as part of a cover. A truly new view (side profile, from behind, crouching)
    needs new art: make it with the `images` workflow as its own picture, cut it like `rigs/k1`, and show it to
    Elcan for approval before using it on any cover or video.
-   **Number:** "SİRR 001", always three digits (SİRR 002, SİRR 010); the episode file name matches (`sirr-002.json`).
-   The video itself shows no episode number. Title 3–5 words in Caveat Brush with one ember word.
+   **Number:** only the number, three digits (001, 002, 010), never a word before it, small at the top right
+   (`number_at`, default x 960, y 300: inside the 3:4 grid crop, above the Reels/TikTok buttons, away from the
+   entity's face; move it if the face is there). Form `number_style`: "line" (ember 001 over a short line), "stamp"
+   (001 in an ink circle) or "plain" (cream № 001); use the one Elcan picked for Sirr 001 on every cover. The
+   episode file name matches (`sirr-002.json`). The video itself shows no episode number. Title 3–5 words in Caveat Brush with one ember word.
    Sharpen the sources first: crop the part
    of `scenes_hd/` you need into `covers/src/` on a work branch, push it, run the `upscale` workflow on that branch
    (`gh api -X POST repos/gadimel/zulmet-studio/actions/workflows/upscale.yml/dispatches -f ref=<branch>
@@ -82,7 +87,7 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
    `qapaq-hamisi.jpg` too.
    Caption (`make_post.py`, the episode's `"post"` block): the hook in one or two sentences, one easy question for
    the comments, one line asking to send it on, the sources by author, journal and year, about 5 hashtags with `#qaramürəkkəb` first, no
-   Gadimel and no `#zülmət`. Both are proposals: he posts himself (Instagram: choose the cover image under "Edit cover").
+   Gadimel, no `#zülmət` and no "sirr" or `#sirr`. Both are proposals: he posts himself (Instagram: choose the cover image under "Edit cover").
 7. He gives short notes ("1.15x", "sözlər aydın deyil"). Apply exactly those, change nothing else, and keep every
    earlier version file (new name for each version).
 
