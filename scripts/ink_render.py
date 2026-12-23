@@ -378,18 +378,19 @@ T = spec["duration"]
 cane_t = spec["cane_at"]
 n = int(T * X.SR)
 mix = X.drone(n) * X.db(-11)
-X.put(mix, X.whispers(T), 0.0, -19)
+hiss = np.zeros(n)                 # whispers and TV hiss: they step aside completely while the entity speaks
+X.put(hiss, X.whispers(T), 0.0, -19)
 X.put(mix, X.dread_rumble(5.5, 0.9), cane_t - 0.9, 0)
-X.put(mix, X.tv_static(T), 0.0, -27)
+X.put(hiss, X.tv_static(T), 0.0, -27)
 for tc in [cane_t] + [s_["t0"] for s_ in spec["scenes"]]:
     X.put(mix, X.tv_static(0.35), tc - 0.05, -13)
 for s in spec["scenes"]:
-    X.put(mix, X.riser(0.6), s["t0"] - 0.6, -15)
+    X.put(hiss, X.riser(0.6), s["t0"] - 0.6, -15)
     X.put(mix, X.sub_hit(2.5, 55, 26), s["t0"], -10)
     for kind, at, g in s.get("sounds", []):
         snd = {"breath": lambda: X.breath(2.6), "heartbeat": lambda: X.heartbeat(4, 56), "scrape": lambda: X.scrape(1.2),
                "ticks": lambda: X.clock_ticks(s["t1"] - s["t0"] - at, 0.0), "whispers": lambda: X.whispers(s["t1"] - s["t0"] - at)}[kind]()
-        X.put(mix, snd, s["t0"] + at, g)
+        X.put(hiss if kind in ("breath", "whispers", "scrape") else mix, snd, s["t0"] + at, g)   # airy sounds duck under the voice
 X.put(mix, X.dread_rumble(4.0, 0.5), spec["end_at"] - 0.45, -5)
 if spec.get("voice"):
     # the entity's voice on top; the bed ducks under it so every word stays clear
@@ -399,7 +400,10 @@ if spec.get("voice"):
         vo = np.interp(np.arange(int(len(vo) * X.SR / vsr)) / X.SR, np.arange(len(vo)) / vsr, vo)
     vbuf = np.zeros(n); X.put(vbuf, vo, spec["voice"].get("at", 0.0), spec["voice"].get("gain", 0))
     env = X.lp(np.abs(vbuf), 6); env = np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
-    mix = mix * (1 - 0.78 * env) + vbuf * 1.6     # the voice sits clearly on top of the atmosphere
+    env2 = np.clip(X.lp(env, 3) * 1.3, 0, 1)
+    mix = mix * (1 - 0.78 * env) + hiss * (1 - 0.96 * env2) + vbuf * 1.6     # the voice sits clearly on top of the atmosphere
+else:
+    mix = mix + hiss
 fade = np.ones(n); fade[-int(0.5 * X.SR):] = np.linspace(1, 0, int(0.5 * X.SR)) ** 2
 mix = X.norm(mix * fade, 0.85)
 wav = out.with_suffix(".wav"); sf.write(str(wav), np.stack([mix, mix * 0.97], 1).astype(np.float32), X.SR)
