@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Upscale drawings 2x with Real-ESRGAN x4plus (run at 4x, then Lanczos down to 2x for clean lines).
-usage: upscale.py <in.png> <out.png> <weights.pth>"""
+usage: upscale.py <in.png> <out.png> <weights.pth> [final scale: 2 (default) or 4]"""
 import sys, torch, numpy as np
 from PIL import Image
 from spandrel import ModelLoader
-src, dst, w = sys.argv[1:4]
+src, dst, w = sys.argv[1:4]; FS = int(sys.argv[4]) if len(sys.argv) > 4 else 2
 torch.set_num_threads(4)
 model = ModelLoader().load_from_file(w).model.eval()
 img = np.asarray(Image.open(src).convert("RGB")).astype(np.float32) / 255
@@ -20,5 +20,6 @@ with torch.no_grad():
             hh, ww = (min(H, y0 + T) - y0) * S, (min(W, x0 + T) - x0) * S
             out[y0 * S:y0 * S + hh, x0 * S:x0 * S + ww] = o[oy:oy + hh, ox:ox + ww]
     print(src, flush=True)
-im = Image.fromarray((out * 255 + 0.5).astype(np.uint8)).resize((W * 2, H * 2), Image.LANCZOS)
+im = Image.fromarray((out * 255 + 0.5).astype(np.uint8))
+if FS != 4: im = im.resize((W * FS, H * FS), Image.LANCZOS)
 im.save(dst)

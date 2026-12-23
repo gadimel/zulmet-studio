@@ -4,7 +4,7 @@
 usage: make_post.py <episode.json> <out.txt>
 
 "post": {
-  "cover_title": "Səni yoran|iş *deyil*",          # for make_cover.py: 3-5 words, | breaks the line, *word* in ember
+  "covers": [...],                                  # for make_cover.py (see its help)
   "hook": "...",                                     # the video's hook in one or two sentences
   "question": "...",                                 # one easy question people can answer in a word
   "share": "...",                                    # one line asking to send it to someone

@@ -2488,7 +2488,6 @@
   "2250": "iki min iki yüz əlli"
  },
  "post": {
-  "cover_title": "Səni yoran|iş *deyil*",
   "hook": "Səni ən çox yoran iş deyil. Gecələr başında qurduğun, heç vaxt baş verməyəcək söhbətlərdir.",
   "question": "Bu gecə başında kiminlə mübahisə edirsən? Adını yazma, sadəcə \"var\" yaz.",
   "share": "Bunu gecələr yata bilməyən birinə göndər.",
@@ -2499,6 +2498,236 @@
    "#psixologiya",
    "#düşüncələr",
    "#azərbaycan"
+  ],
+  "covers": [
+   {
+    "name": "yaxin",
+    "sirr": 1,
+    "title": "Səni yoran|iş *deyil*",
+    "title_y": 1090,
+    "dark_bands": [
+     [
+      1020,
+      1720,
+      0.6
+     ]
+    ],
+    "vignette": 0.45,
+    "layers": [
+     {
+      "image": "../scenes_hd/plate-7.png",
+      "crop": [
+       330,
+       0,
+       1130,
+       1050
+      ],
+      "center": [
+       0.5,
+       0.329
+      ],
+      "width": 1.0,
+      "brightness": 0.35,
+      "fade": [
+       0,
+       0.3
+      ],
+      "blur_bg": true
+     },
+     {
+      "image": "../covers/up/char-head.png",
+      "char_box": [
+       165,
+       75,
+       565,
+       525
+      ],
+      "cut": true,
+      "center": [
+       0.5,
+       0.384
+      ],
+      "width": 1.0,
+      "fade": [
+       0,
+       0.35
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gece",
+    "sirr": 1,
+    "title": "Gecələr kiminlə|*danışırsan*?",
+    "title_y": 1150,
+    "dark_bands": [
+     [
+      1080,
+      1720,
+      0.55
+     ]
+    ],
+    "vignette": 0.6,
+    "layers": [
+     {
+      "image": "../covers/up/face.png",
+      "crop": [
+       0,
+       400,
+       3072,
+       4776
+      ],
+      "center": [
+       0.58,
+       0.66
+      ],
+      "width": 1.2,
+      "brightness": 0.8,
+      "fade": [
+       0.22,
+       0
+      ]
+     },
+     {
+      "image": "../covers/up/char-head.png",
+      "char_box": [
+       165,
+       75,
+       565,
+       525
+      ],
+      "cut": true,
+      "crop": [
+       0,
+       0,
+       3200,
+       2600
+      ],
+      "center": [
+       0.36,
+       0.2
+      ],
+      "width": 0.95,
+      "rotate": -14,
+      "brightness": 0.7,
+      "fade": [
+       0,
+       0.5
+      ]
+     }
+    ],
+    "title_size": [
+     165,
+     200
+    ]
+   },
+   {
+    "name": "qaranliq",
+    "sirr": 1,
+    "title": "Bunu sənə heç kim|*deməyəcək*",
+    "title_y": 225,
+    "title_size": [
+     160,
+     210
+    ],
+    "dark_bands": [
+     [
+      160,
+      720,
+      0.35
+     ]
+    ],
+    "vignette": 0.65,
+    "lights": [
+     [
+      395,
+      1560,
+      115,
+      2.4
+     ],
+     [
+      668,
+      1510,
+      115,
+      2.4
+     ]
+    ],
+    "layers": [
+     {
+      "image": "../covers/up/char-body.png",
+      "char_box": [
+       140,
+       60,
+       600,
+       1180
+      ],
+      "cut": true,
+      "center": [
+       0.5,
+       0.655
+      ],
+      "width": 0.52,
+      "brightness": 0.22,
+      "glow": 1.4,
+      "eye_fill": true
+     }
+    ]
+   },
+   {
+    "name": "mubahise",
+    "sirr": 1,
+    "title": "O söhbət heç vaxt|*olmayacaq*",
+    "title_y": 1160,
+    "title_size": [
+     165,
+     205
+    ],
+    "dark_bands": [
+     [
+      1090,
+      1720,
+      0.55
+     ]
+    ],
+    "vignette": 0.5,
+    "layers": [
+     {
+      "image": "../covers/up/argue.png",
+      "crop": [
+       0,
+       400,
+       3072,
+       5376
+      ],
+      "center": [
+       0.5,
+       0.55
+      ],
+      "width": 1.25,
+      "brightness": 0.9
+     },
+     {
+      "image": "../covers/up/char-body.png",
+      "char_box": [
+       140,
+       60,
+       600,
+       1180
+      ],
+      "cut": true,
+      "center": [
+       0.5,
+       0.613
+      ],
+      "width": 0.95,
+      "silhouette": 1.0,
+      "blur": 3,
+      "opacity": 0.85,
+      "multiply": true,
+      "glow": 0.8
+     }
+    ]
+   }
   ]
  }
 }

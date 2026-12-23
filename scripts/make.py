@@ -20,8 +20,9 @@
       --range a-b renders only that stretch (seconds) into out/<ep>/test-a-b.mp4, for a quick look.
 
   python3 scripts/make.py post   episodes/<ep>.json
-      the Reels cover out/<ep>/zulmet-<ep>-qapaq.jpg (make_cover.py, frame at 1.33 s, title from "post".cover_title)
-      and the caption out/<ep>/zulmet-<ep>-aciqlama.txt (make_post.py). Both are proposals for Elcan.
+      Reels covers out/<ep>/qapaq-<name>.jpg drawn on their own from the source art, not from the video
+      (make_cover.py, "post"."covers" in the episode), a sheet with all of them, and the caption
+      out/<ep>/zulmet-<ep>-aciqlama.txt (make_post.py). Proposals for Elcan: he picks one cover.
 """
 import json, os, subprocess, sys, time
 from pathlib import Path
@@ -172,10 +173,8 @@ def cmd_video(ep):
     print("DONE", final, phone)
 
 def cmd_post(ep):
-    ep, sid, v = ep_paths(ep); od = ROOT / "out" / sid; e = json.load(open(ep))
-    n = "".join(ch for ch in sid.split("-")[1] if ch.isdigit()).lstrip("0") if "-" in sid else "1"
-    run(PY, S / "make_cover.py", od / f"zulmet-{sid}.mp4", od / f"zulmet-{sid}-qapaq.jpg", "--sirr", arg("--sirr", n),
-        "--title", e["post"]["cover_title"], "--at", arg("--at", "1.33"))
+    ep, sid, v = ep_paths(ep); od = ROOT / "out" / sid
+    run(PY, S / "make_cover.py", ep, od)          # every cover in "post"."covers" + qapaq-hamisi.jpg sheet
     run(PY, S / "make_post.py", ep, od / f"zulmet-{sid}-aciqlama.txt")
 
 def status_line(od, n):

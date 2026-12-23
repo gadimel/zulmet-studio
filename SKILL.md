@@ -25,7 +25,7 @@ $P scripts/make.py lines episodes/sirr-002.json voice-from-elcan.m4a   # -> voic
 $P scripts/make.py voice episodes/sirr-002.json                         # voice D, captions, scene times
 nohup $P scripts/make.py video episodes/sirr-002.json > out/sirr-002.log 2>&1 &   # 30-40 min, background
 $P scripts/make.py status episodes/sirr-002.json                        # until it prints "finished"
-$P scripts/make.py post episodes/sirr-002.json                          # Reels cover + caption (last step)
+$P scripts/make.py post episodes/sirr-002.json                          # Reels covers + caption (last step)
 ```
 Result: `out/<ep>/zulmet-<ep>.mp4` (1080x1920) and `zulmet-<ep>-telefon.mp4` (720 p). `voice/` and `out/` are
 git-ignored: **Elcan's voice never goes into the repo, GitHub Actions or any online service.** Render on the
@@ -45,13 +45,27 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
 4. **Full video**, then check it (section 5.5) before sending. Send the 1080 file and the phone copy.
 5. **You cannot hear audio.** Say so plainly: you measured the voice, you did not listen. Name the caption words
    whose timing is least sure (`make.py voice` prints them) and say where you cut takes and changed pauses.
-6. **Last step of every episode: Reels cover and caption** (`make.py post`, from the episode's `"post"` block, see
-   `scripts/make_post.py`). Cover: the clean frame at 1.33 s (eyes lit, before the first caption word; pick
-   another time with `--at` if a caption shows), torso darkened, "SİRR N" small in ember, a 3–5 word title in
-   Caveat Brush with one word in ember, all inside the centre 3:4 crop (y 240–1680) that the profile grid shows.
-   Caption: the hook in one or two sentences, one easy question for the comments, one line asking to send it on,
-   the sources by author, journal and year, about 5 hashtags, no Gadimel. Send both as a proposal: he posts
-   himself (Instagram: choose the cover image under "Edit cover").
+6. **Last step of every episode: Reels covers and caption** (`make.py post`). Elcan does not want a cover taken
+   from the video. Draw covers on their own from the source art with `scripts/make_cover.py` (the `"post"."covers"`
+   list in the episode, see the script's help and `episodes/sirr-001.json`): make about 4 that differ clearly in
+   picture and layout, each with its own title, and let him pick. What worked for Sirr 1: (1) the entity close up,
+   face filling the upper half; (2) a person from the episode with the entity looming over them from the dark;
+   (3) almost black, only the ember eyes and the lit claws, title at the top; (4) the episode's people with the
+   entity's shadow on the wall behind them, eyes glowing in the shadow. The entity is always cut from the approved
+   `rigs/k1/char.png` art (`char_box`), never redrawn by the image model. Sharpen the sources first: crop the part
+   of `scenes_hd/` you need into `covers/src/` on a work branch, push it, run the `upscale` workflow on that branch
+   (`gh api -X POST repos/gadimel/zulmet-studio/actions/workflows/upscale.yml/dispatches -f ref=<branch>
+   -f 'inputs[files]=covers/src/a.png,covers/src/b.png' -f 'inputs[out_branch]=<out>' -f 'inputs[scale]=4'`; scale 4
+   for close-ups, 2 for the rest; about 25 min), then `git show origin/<out>:covers_src_a.png > covers/up/a.png`.
+   `covers/` is git-ignored (large files). Sirr 1's sharpened sources are on the branches `cover-up4`
+   (char-head, HD crop 330,150-1130,1050) and `cover-up2` (char-body 280,120-1200,2360; face 0,300-1536,2688;
+   argue full). Rules: no TV static or scan lines (clean ink on creased paper, ember glow), title
+   3–5 words in Caveat Brush with one ember word and a small "SİRR N", title and subject inside the centre 3:4 crop
+   (y 240–1680; the script warns), composed at 2x and saved 1080x1920. Look at each cover full size and as a small
+   thumbnail; check hands, eyes, edges and the Azerbaijani letters. Send the sheet `qapaq-hamisi.jpg` too.
+   Caption (`make_post.py`, the episode's `"post"` block): the hook in one or two sentences, one easy question for
+   the comments, one line asking to send it on, the sources by author, journal and year, about 5 hashtags, no
+   Gadimel. Both are proposals: he posts himself (Instagram: choose the cover image under "Edit cover").
 7. He gives short notes ("1.15x", "sözlər aydın deyil"). Apply exactly those, change nothing else, and keep every
    earlier version file (new name for each version).
 
@@ -195,7 +209,7 @@ line over 7 s gets a second, closer shot of the same picture. Keep the voice fil
 
 ## 6. Files
 
-- `scripts/make.py` the whole pipeline (lines, voice, video, status, post) · `scripts/make_cover.py` Reels cover ·
+- `scripts/make.py` the whole pipeline (lines, voice, video, status, post) · `scripts/make_cover.py` Reels covers from source art ·
   `scripts/make_post.py` Reels caption.
 - `scripts/edit_voice.py` cut and pace the recording · `scripts/voice_chain.py` voice D ·
   `scripts/align_words.py` caption word times · `scripts/align_words_lib.py` retake finder · `scripts/fit_voice.py`
