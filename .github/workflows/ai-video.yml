@@ -1,0 +1,67 @@
+# Picture-to-video clips for Zülmət scenes on Kaggle's free GPU (Wan 2.2 5B). See ai_video/README.md.
+# Needs the repository secrets KAGGLE_USERNAME and KAGGLE_API_TOKEN (or the legacy KAGGLE_KEY).
+# Results (silent MP4s + manifest.json + Kaggle log) go to ai-video-out/ on the branch you name.
+name: ai-video
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: { description: "jobs file", default: "ai_video/jobs/sirr1-test.json" }
+      out_branch: { description: "branch for results (not main)", default: "ai-video-output" }
+permissions:
+  contents: write
+concurrency:
+  group: ai-video
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check inputs and Kaggle secrets
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          JOBS: ${{ github.event.inputs.jobs }}
+          OUT_BRANCH: ${{ github.event.inputs.out_branch }}
+        run: |
+          if [ -z "$KAGGLE_USERNAME" ] || { [ -z "$KAGGLE_API_TOKEN" ] && [ -z "$KAGGLE_KEY" ]; }; then
+            echo "::error::Add the repository secrets KAGGLE_USERNAME and KAGGLE_API_TOKEN (see ai_video/README.md)."
+            exit 1
+          fi
+          case "$JOBS" in *..*|/*) echo "::error::bad jobs path"; exit 1;; esac
+          [ -f "$JOBS" ] || { echo "::error::$JOBS not found"; exit 1; }
+          case "$OUT_BRANCH" in main|master|"") echo "::error::choose another results branch"; exit 1;; esac
+          echo "$OUT_BRANCH" | grep -Eq '^[A-Za-z0-9._/-]+$' || { echo "::error::bad branch name"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q "kaggle>=1.7"
+      - name: Render on Kaggle
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          JOBS: ${{ github.event.inputs.jobs }}
+        run: |
+          [ -n "$KAGGLE_API_TOKEN" ] || unset KAGGLE_API_TOKEN
+          [ -n "$KAGGLE_KEY" ] || unset KAGGLE_KEY
+          python ai_video/build_notebook.py "$JOBS" /tmp/build "$KAGGLE_USERNAME" \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}"
+          python ai_video/kaggle_run.py /tmp/build /tmp/kout 330
+      - name: Save results to the results branch
+        if: always()
+        env:
+          JOBS: ${{ github.event.inputs.jobs }}
+          OUT_BRANCH: ${{ github.event.inputs.out_branch }}
+        run: |
+          [ -d /tmp/kout ] || exit 0
+          batch=$(basename "$JOBS" .json)
+          mkdir -p "/tmp/save/ai-video-out/$batch"
+          find /tmp/kout -type f \( -name '*.mp4' -o -name 'manifest.json' -o -name 'kaggle-log.txt' \) \
+            -exec cp {} "/tmp/save/ai-video-out/$batch/" \;
+          git config user.name "zulmet-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan "$OUT_BRANCH"
+          git rm -rq --cached . ; find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/save/ai-video-out .
+          git add ai-video-out && git commit -qm "ai video $batch $(date -u +%F-%H%M)" && git push -f origin "$OUT_BRANCH"
