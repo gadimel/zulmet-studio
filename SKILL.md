@@ -80,8 +80,8 @@ unless he asks.
 
 **How the voice is made (as in Sirr 1):** first clean the hiss (`sox noiseprof` on a pause, `noisered 0.21`). Find retakes (a line said twice, first wrong): a speech piece whose sound matches the start of a later piece is the first take, cut it and keep the later one (a speech recogniser does this better when one can be downloaded). Then split the recording into the lines by its pauses, shorten any
 pause longer than 0.85 s, put line 1 at 1.4 s (right after the snap), then: pitch down about 3 semitones,
-a quiet sub-octave layer under it, a very thin airy layer, presence boost at 3 kHz, compression, light
-grit and a short dark room reverb (keep consonants clear) (`sox`, see the episode's `voice` block). The atmosphere ducks hard under the voice so every word is
+for Sirr 1 Elcan chose voice D: his voice about 3 semitones down plus a second, lower voice (about 4 semitones down) 22 ms behind it, with a light rasp in the voice itself (irregular 25–70 Hz flutter and a thin gritty top layer that only sounds while he speaks); otherwise a quiet sub-octave layer, presence boost at 3 kHz, compression, light
+grit and a short dark room reverb (keep consonants clear) (`sox`, see the episode's `voice` block). Whispers, TV hiss, breath and riser sounds go silent while he speaks (they sound like wind under the words). The atmosphere ducks hard under the voice so every word is
 clear. `scripts/fit_voice.py` fits scenes and captions to the voice timing. Scenes start 0.35 s before their line, word-by-word captions follow the speech by syllables, and a
 line over 7 s gets a second, closer shot of the same picture. Keep the voice files out of the public repo.
 
