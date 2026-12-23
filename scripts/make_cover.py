@@ -10,7 +10,7 @@ Every cover is composed at 2x (2160x3840) and scaled down, so lines stay sharp.
 A cover:
 {
   "name": "yaxin",
-  "number": 1, "number_style": "line",  # only the number, at the top right: "line", "stamp" or "plain"; never a word
+  # no word and no number on covers (Elcan Dec 23 2026): only the picture and the title
   "title": "Səni yoran|iş *deyil*",     # "|" breaks the line, *word* is ember orange (one word), 3-5 words
   "title_y": 1010,                     # top of the title block in 1080x1920 pixels; title and subject stay in y 240-1680
   "tint": [0.80, 0.84, 0.95],          # cold blue-grey, as in the video
@@ -180,7 +180,7 @@ def text(im, cov):
         return f.getbbox("Ağ")[3]
     top = cov.get("title_y", 1000) * S
     top += ImageFont.truetype(FONT, int(84 * S)).getbbox("Ağ")[3] + 10 * S    # room the old label took: title stays put
-    number(im, cov)
+    if cov.get("number_style"): number(im, cov)   # off by default: Elcan dropped the number too (Dec 23 2026)
     lines = cov["title"].split("|"); sizes = cov.get("title_size", [190] + [230] * (len(lines) - 1))
     for l, sz in zip(lines, sizes):
         top += draw(parts_of(l), fit(parts_of(l), sz), top) * 0.92
