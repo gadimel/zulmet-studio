@@ -4,6 +4,7 @@ on:
     inputs:
       files: { description: "comma separated image paths in the repo", required: true }
       out_branch: { description: "branch for results", default: "upscaled" }
+      scale: { description: "final scale, 2 or 4 (4 for cover close-ups)", default: "2" }
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -23,7 +24,7 @@ jobs:
       - run: |
           mkdir -p up-out
           f="${{ matrix.file }}"; n=$(echo "$f" | tr '/' '_')
-          python3 scripts/upscale.py "$f" "up-out/$n" w.pth
+          python3 scripts/upscale.py "$f" "up-out/$n" w.pth "${{ github.event.inputs.scale || 2 }}"
       - uses: actions/upload-artifact@v4
         with: { name: "up-${{ strategy.job-index }}", path: up-out }
   save:
