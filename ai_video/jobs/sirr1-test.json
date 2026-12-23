@@ -1,0 +1,23 @@
+{
+ "about": "First picture-to-video test with Sirr 1 pictures. Rule from Elcan: only the moving part moves, everything around it stays still. Locked camera, unchanged black-and-white engraving style. 512x896 keeps the pictures' 9:16 shape; 81 frames is about 3.4 s, the length of a Sirr 1 scene.",
+ "jobs": [
+  {
+   "name": "bed-eyes",
+   "image": "scenes/bed.png",
+   "prompt": "Black and white ink engraving illustration, fine cross-hatching. Locked-off static camera, the frame does not move. A tired man lies in bed under the blanket; only his face moves: he slowly squeezes his eyes shut, holds, then opens them again, and his chest rises and falls with one slow breath. The bed, blanket folds, window, curtains and room stay completely still. Same drawing style and lines in every frame, eerie and serious mood.",
+   "seed": 5
+  },
+  {
+   "name": "clock-pendulum",
+   "image": "scenes/clock.png",
+   "prompt": "Black and white ink engraving illustration, fine cross-hatching. Locked-off static camera, the frame does not move. On a night table an old alarm clock ticks: only the clock's second hand moves steadily around the dial, and the curtain beside the window sways very slightly. The clock body, teacup, lamp, table, window and the city outside stay completely still. Same drawing style and lines in every frame, eerie and serious mood.",
+   "seed": 23
+  },
+  {
+   "name": "argue-jab",
+   "image": "scenes/argue.png",
+   "prompt": "Black and white ink engraving illustration, fine cross-hatching. Locked-off static camera, the frame does not move. Two men stand facing each other by a tall window; only the right man's arm moves: he jabs his pointing finger forward twice in anger while his head tilts slightly. The left man stands still with his hands in his pockets. The window, walls, floor and shadows stay completely still. Same drawing style and lines in every frame, tense and serious mood.",
+   "seed": 11
+  }
+ ]
+}
