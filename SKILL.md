@@ -5,6 +5,9 @@ description: Use when making, writing or checking a "Zülmət" short video — t
 
 # Zülmət — format bible v2 ("Mürəkkəb kölgə" / ink shadow)
 
+**The page is called Qara Mürəkkəb** (Instagram/TikTok handle `qaramurekkeb.az`, Elcan Dec 23 2026). "Zülmət" is only
+the working name of this repo, skill and files; viewers never see it. Captions use `#qaramürəkkəb`, never `#zülmət`.
+
 Zülmət is a page of its own. It has nothing to do with Gadimel or any other brand: no Gadimel name,
 logo, link, repo or account in any video, caption or file. Everything here runs with free tools
 (Python, ffmpeg, sox, espeak-ng; GitHub Actions on the public repo only for making pictures). Nothing depends
@@ -78,8 +81,8 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
    size and as a small thumbnail; check hands, eyes, edges and the Azerbaijani letters. Send the sheet
    `qapaq-hamisi.jpg` too.
    Caption (`make_post.py`, the episode's `"post"` block): the hook in one or two sentences, one easy question for
-   the comments, one line asking to send it on, the sources by author, journal and year, about 5 hashtags, no
-   Gadimel. Both are proposals: he posts himself (Instagram: choose the cover image under "Edit cover").
+   the comments, one line asking to send it on, the sources by author, journal and year, about 5 hashtags with `#qaramürəkkəb` first, no
+   Gadimel and no `#zülmət`. Both are proposals: he posts himself (Instagram: choose the cover image under "Edit cover").
 7. He gives short notes ("1.15x", "sözlər aydın deyil"). Apply exactly those, change nothing else, and keep every
    earlier version file (new name for each version).
 

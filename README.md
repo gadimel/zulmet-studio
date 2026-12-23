@@ -1,6 +1,6 @@
 # Zülmət studio
 
-Short vertical videos for the Azerbaijani page "Zülmət": an ink-shadow entity tells one secret of life per video.
+Short vertical videos for the Azerbaijani page **Qara Mürəkkəb** (@qaramurekkeb.az; "Zülmət" is the working name here): an ink-shadow entity tells one secret of life per video.
 Everything is free and runs on any Linux machine; nothing depends on Claude Duet.
 
 - **How to make a video:** read `SKILL.md` (format, work order with Elcan, every command).
