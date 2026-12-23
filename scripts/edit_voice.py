@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut a voice recording into clean lines and lay them out on the video's time line.
 
-usage: edit_voice.py <raw.wav> <lines.json> <out.wav> <timing.json> [--denoise 0.08] [--gap 0.9] [--max-pause 0.42] [--first 1.42]
+usage: edit_voice.py <raw.wav> <lines.json> <out.wav> <timing.json> [--speed 1.15] [--denoise 0.08] [--gap 0.9] [--max-pause 0.42] [--first 1.42]
 
 lines.json: [{"line": 1, "src": [a, b]}, ...]  rough start/end (s) of each line's good take in the raw file,
             in line order. Anything outside these ranges (first wrong takes, asides, breaths) is dropped.
@@ -13,14 +13,16 @@ What it does:
      every quiet word ending (a piece ends only when the level is back within 4 dB of the floor, plus a tail);
   3. lays the pieces out: line 1 at --first, pauses inside a line kept but capped at --max-pause,
      --gap between the end of one line and the start of the next;
-  4. writes the edited wav (48 kHz mono) and timing.json [{line, src:[a,b], dst:[a,b]}] (speech, not tails).
+  4. speeds the speech up to --speed (1.15x is Zülmət's default, Elcan Dec 23) with sox tempo -s: pitch and tone
+     stay, pauses shrink with it, line 1 stays at --first;
+  5. writes the edited wav (48 kHz mono) and timing.json [{line, src:[a,b], dst:[a,b]}] (speech, not tails).
 """
 import json, subprocess, sys, tempfile, os
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 
 args = sys.argv[1:]
-opt = {"--denoise": 0.08, "--gap": 0.9, "--max-pause": 0.42, "--first": 1.42}
+opt = {"--speed": 1.15, "--denoise": 0.08, "--gap": 0.9, "--max-pause": 0.42, "--first": 1.42}
 pos = []
 i = 0
 while i < len(args):
@@ -98,8 +100,18 @@ for n, l in enumerate(lines):
         place(a, b, t)
         timing.append({"line": l["line"], "src": [a, b], "dst": [round(t, 3), round(t + b - a, 3)]})
         t += b - a
-end = int((t + TAIL + 0.5) * SR)
-sf.write(out_p, buf[:end], SR, subtype="FLOAT")
+end = int((t + TAIL + 0.5) * SR); buf = buf[:end]
+F = opt["--speed"]; T0 = opt["--first"]
+if abs(F - 1) > 1e-3:
+    with tempfile.TemporaryDirectory() as td:
+        s0 = int((T0 - PRE) * SR); sf.write(f"{td}/t.wav", buf[s0:], SR, subtype="FLOAT")
+        subprocess.run(["sox", f"{td}/t.wav", f"{td}/s.wav", "tempo", "-s", str(F)], check=True)
+        y, _ = sf.read(f"{td}/s.wav", dtype="float64")
+    buf = np.r_[np.zeros(int((T0 - PRE / F) * SR)), y]
+    for tm in timing:
+        tm["dst"] = [round(T0 + (v - T0) / F, 3) for v in tm["dst"]]
+    t = T0 + (t - T0) / F
+sf.write(out_p, buf, SR, subtype="FLOAT")
 json.dump(timing, open(tm_p, "w"), indent=1)
 print(f"floor {floor:.1f} dB, {len(timing)} pieces, voice ends {t:.2f} s")
 for tm in timing:

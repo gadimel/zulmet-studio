@@ -87,6 +87,8 @@ How it is made, three scripts, in this order:
    start of a later piece is the first take (MFCC + DTW, as in Sirr 1 v10), keep the later, corrected one.
    It denoises lightly (more, about 0.2, only for a noisy room), keeps every quiet word ending, caps pauses inside a line
    at 0.42 s, puts 0.9 s between lines (more before the closing lines, `gap_before`), line 1 at 1.42 s (after the snap).
+   Then it speeds the speech up to **1.15x** (`--speed`, the default speed for this voice, Elcan Dec 23): `sox tempo -s`,
+   so pitch and the D tone stay and the pauses shrink with it; line 1 stays at 1.42 s.
 2. `scripts/voice_chain.py edited.wav voice.wav [--lowfix -11]` makes voice D: his voice 3.2 semitones down plus a
    second, lower voice (3.9 semitones down) 22 ms behind it, a quiet sub-octave layer, a light rasp in the voice itself
    (irregular 25–70 Hz flutter and a thin gritty top layer that only sounds while he speaks), presence +6 dB at 3 kHz,

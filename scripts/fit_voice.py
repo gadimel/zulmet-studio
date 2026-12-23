@@ -49,7 +49,7 @@ for i, s in enumerate(base):
     name = s["image"].split("/")[-1]
     if d > 7 and name in alt:
         mid = (s["t0"] + s["t1"]) / 2
-        cands = [t["dst"][0] - 0.2 for t in tm if t["line"] == ln and s["t0"] + 3 < t["dst"][0] < s["t1"] - 3]
+        cands = [t["dst"][0] - 0.2 for t in tm if t["line"] == ln and s["t0"] + 2.5 < t["dst"][0] < s["t1"] - 2.5]
         cut = round(min(cands, key=lambda c: abs(c - mid)), 2) if cands else round(mid, 2)
         a, b = copy.deepcopy(s), copy.deepcopy(s)
         a["t1"] = cut; b["t0"] = cut; b["second_shot"] = True; b["camera"] = alt[name]
