@@ -2450,11 +2450,11 @@
  ],
  "blur_len": 1.5,
  "voice": {
-  "file": "../voice/voice-D11.wav",
+  "file": "../voice/voice-D12.wav",
   "at": 0.0,
   "gain": 0,
   "source": "../voice/raw3.wav",
-  "note": "Elcan's 'Zülmət 1 day əsasdı' take, edited as v10, speech stretched to 1.15x (sox tempo -s, pitch kept) before the D chain",
+  "note": "Approved Sirr 001 = v12 (Elcan Dec 23: 'Yayılmalı'): Elcan's Dec 23 take, edited, 1.15x, voice D with the spread (voice_chain --spread 8)",
   "speed": 1.15
  },
  "second_shot_camera": {
