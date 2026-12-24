@@ -189,6 +189,32 @@ def ember_eyes(img, t, eyes, at=0.6):
         d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 176, 92, int(255 * k)))
         img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(max(1.0, r * 0.12))))
 
+def scene_entity(img, t, foot, scale, eyes_at=0.6, tint=(0.80, 0.84, 0.92)):
+    """The approved entity stands in a scene picture that was drawn without it (an empty hall, a doorway): the same rig
+    as in the opening shot, so its head, arms and chest move on their own. foot: where it stands (scaled by the scene),
+    scale: its size against rigs/k1/char.png. The eyes light up at `eyes_at` seconds."""
+    twitch = 6 * math.exp(-((t - eyes_at - 0.25) / 0.07) ** 2)
+    ang = {"head": 5 * math.sin(t * 1.5) + twitch, "torso": 1.0 * math.sin(t * 1.1), "arm_l": 3.5 * math.sin(t * 1.9 + 0.4),
+           "arm_r": -3.5 * math.sin(t * 2.2 + 1.3) + 6 * math.exp(-((t - eyes_at - 0.7) / 0.4) ** 2), "leg_l": 0.0, "leg_r": 0.0}
+    fig = rig.pose(ang, scales={"torso": (1 + 0.008 * math.sin(t * 2.2), 1 + 0.016 * math.sin(t * 2.2))})
+    s = scale * K / KC; fx, fy = 372 * KC, 1145 * KC       # the middle of its feet on char.png
+    fig = fig.resize((int(fig.width * s), int(fig.height * s)), Image.LANCZOS)
+    px, py = int(foot[0] - fx * s), int(foot[1] - fy * s)
+    a = fig.getchannel("A"); cut = a.crop((0, 0, fig.width, min(fig.height, int(fy * s) + 2)))
+    sh = cut.transpose(Image.FLIP_TOP_BOTTOM).resize((cut.width, max(1, int(cut.height * 0.35)))).point(lambda v: int(v * 0.75))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); lay.paste((0, 0, 0, 255), (px, int(foot[1] - 4 * K)), sh)
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3 * K)))
+    f_ = np.asarray(fig).astype(np.float32) * np.array([*tint, 1.0]); fig = Image.fromarray(f_.astype(np.uint8), "RGBA")
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); lay.paste(fig, (px, py)); img.alpha_composite(lay)
+    al = -math.radians(ang["head"]); spots = []
+    for ex, ey, r in rigcfg["eyes"]:
+        dx, dy = ex - head_piv[0], ey - head_piv[1]
+        spots.append((px + s * (head_piv[0] + dx * math.cos(al) - dy * math.sin(al)), py + s * (head_piv[1] + dx * math.sin(al) + dy * math.cos(al)), r * s))
+    if t < eyes_at:                                        # dark eyes until they ignite
+        d = ImageDraw.Draw(img)
+        for x, y, r in spots: d.ellipse([x - r * 1.15, y - r * 1.15, x + r * 1.15, y + r * 1.15], fill=(12, 13, 16, 255))
+    ember_eyes(img, t, spots, eyes_at)
+
 def lamp_off(img, t, x, y, r, at, power=120, dark=0.86):
     """A lamp glows until `at`, flickers once and goes out; the room stays almost black."""
     if t < at - 0.12 or at - 0.06 < t < at:
@@ -323,7 +349,7 @@ def lids(im, tones, eyes, c):
     return out
 
 # ---------------- scenes with puppet-warp movers ----------------
-GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather", "spots"}
+GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather", "spots", "foot"}
 def scaled(d, k):
     """Coordinates in a scene file are written for a 768 px wide picture; scale them to the real picture."""
     if isinstance(d, dict):
@@ -571,6 +597,8 @@ for i in range(int(T * FPS)):
                 glow(pil, tt, obj["x"], obj["y"], obj.get("r", 110), obj.get("power", 90), obj.get("seed", 0))
             elif obj["kind"] == "ember_eyes":
                 ember_eyes(pil, tt, obj["spots"], obj.get("at", 0.6))
+            elif obj["kind"] == "entity":
+                scene_entity(pil, tt, obj["foot"], obj["scale"], obj.get("at", 0.6))
             elif obj["kind"] == "lamp_off":
                 lamp_off(pil, tt, obj["x"], obj["y"], obj["r"], obj.get("at", 1.2), obj.get("power", 120), obj.get("dark", 0.86))
             elif obj["kind"] == "sparks":
