@@ -1,0 +1,34 @@
+{
+ "style": "",
+ "looks": [
+  {
+   "id": "VA-toggle",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, extreme close-up of one human index finger pressing down an old metal toggle light switch on a wall plate, fingertip touching the switch lever, anatomically correct hand, dramatic side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "VB-chain",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a human fist tightly gripping a pull chain hanging from a lit light bulb and pulling it down, anatomically correct hand, glowing bulb above the hand, dark room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "VC-key",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a human hand turning the small key switch under the bulb of an old brass table lamp, thumb and index finger pinching the key, lamp shade glowing, dark room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "VD-blow",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, side view close-up of a man's face with pursed lips blowing out a single candle, the flame bends away from his breath, closed eyes, dark room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "VE-snuff",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a human hand with thumb and index finger pinching the flame of a candle, single candle in a candlestick, dark room, dramatic light, realistic proportions, graphic novel, serious, eerie"
+  }
+ ],
+ "seeds": [
+  5,
+  23,
+  41,
+  77
+ ],
+ "width": 768,
+ "height": 1344,
+ "steps": 8
+}
