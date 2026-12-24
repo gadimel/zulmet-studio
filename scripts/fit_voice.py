@@ -44,6 +44,8 @@ for i, s in enumerate(base):
     for o in s.get("objects", []):
         if o["kind"] == "eyelids": o["times"] = [0.9, 2.6, round(d - 1.6, 2)] if d > 5 else [0.9, 2.4]
         if o["kind"] == "wall_shadow": o["grow_at"] = 0.5
+        if o.get("at_word"):   # an object that acts on a word (lamp_off, ember_eyes): the word's index in the caption
+            o["at"] = round(s["caption"][min(o["at_word"], len(s["caption"]) - 1)][1] - s["t0"], 2)
     for m in s.get("movers", {}).values():
         if m["kind"] == "gesture": m["beats"] = [round(0.5 + 0.8 * k, 2) for k in range(int((d - 0.5) / 0.8))]
     name = s["image"].split("/")[-1]

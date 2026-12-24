@@ -176,6 +176,27 @@ def glow(img, t, x, y, r=110, power=90, seed=0):
     d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 225, 170, int(power * fl)))
     img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(r * 0.45)))
 
+def ember_eyes(img, t, eyes, at=0.6):
+    """The entity's eyes in a scene: dark until `at`, then they light up ember orange and breathe slowly."""
+    k = ease((t - at) / 0.5) * (0.88 + 0.12 * math.sin(t * 5))
+    if k <= 0:
+        return
+    for x, y, r in eyes:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.ellipse([x - 3.2 * r, y - 3.2 * r, x + 3.2 * r, y + 3.2 * r], fill=(255, 96, 24, int(150 * k)))
+        img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(r * 1.6)))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 176, 92, int(255 * k)))
+        img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(max(1.0, r * 0.12))))
+
+def lamp_off(img, t, x, y, r, at, power=120, dark=0.86):
+    """A lamp glows until `at`, flickers once and goes out; the room stays almost black."""
+    if t < at - 0.12 or at - 0.06 < t < at:
+        glow(img, t, x, y, r, power)
+        return
+    k = dark if t >= at else 0.5
+    img.alpha_composite(Image.new("RGBA", img.size, (4, 6, 12, int(255 * k))))
+
 def sparks(img, t, box, n=26, seed=0):
     """Small sparks running along nerves: bright dots that travel and fade."""
     d = ImageDraw.Draw(img); r2 = np.random.default_rng(seed); x0, y0, x1, y1 = box
@@ -302,7 +323,7 @@ def lids(im, tones, eyes, c):
     return out
 
 # ---------------- scenes with puppet-warp movers ----------------
-GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather"}
+GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather", "spots"}
 def scaled(d, k):
     """Coordinates in a scene file are written for a 768 px wide picture; scale them to the real picture."""
     if isinstance(d, dict):
@@ -548,6 +569,10 @@ for i in range(int(T * FPS)):
                 steam(pil, tt, obj["x"], obj["y"], obj.get("h", 170))
             elif obj["kind"] == "glow":
                 glow(pil, tt, obj["x"], obj["y"], obj.get("r", 110), obj.get("power", 90), obj.get("seed", 0))
+            elif obj["kind"] == "ember_eyes":
+                ember_eyes(pil, tt, obj["spots"], obj.get("at", 0.6))
+            elif obj["kind"] == "lamp_off":
+                lamp_off(pil, tt, obj["x"], obj["y"], obj["r"], obj.get("at", 1.2), obj.get("power", 120), obj.get("dark", 0.86))
             elif obj["kind"] == "sparks":
                 sparks(pil, tt, obj["box"], obj.get("n", 26), obj.get("seed", 0))
             elif obj["kind"] == "wall_shadow":
