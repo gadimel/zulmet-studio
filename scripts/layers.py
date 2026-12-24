@@ -4,7 +4,7 @@ import math
 import cv2
 import numpy as np
 
-LAYER_KINDS = {"breathe", "head_turn", "gesture", "sway", "fingers", "curtain"}
+LAYER_KINDS = {"breathe", "head_turn", "gesture", "sway", "fingers", "curtain", "tremble"}
 
 
 def region_mask(shape, m):

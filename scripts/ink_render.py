@@ -413,6 +413,8 @@ def scene_moves(sc, movers, tt, k=1.0):
             out.append((name, mv, {"rot": amp * (2.5 * math.sin(tt * 1.3 + ph) + m.get("beat_deg", 4) * jab)}))
         elif kind == "sway":
             out.append((name, mv, {"rot": amp * 2.5 * math.sin(tt * m.get("speed", 1.1) + ph)}))
+        elif kind == "tremble":                # a nervous shake: a trembling chin, a buzzing microphone
+            out.append((name, mv, {"rot": amp * (0.55 * math.sin(tt * 34 + ph) * (0.5 + 0.5 * math.sin(tt * 2.6 + ph)) + 0.9 * math.sin(tt * 1.4 + ph))}))
         elif kind == "curtain":
             out.append((name, mv, {"wave": (amp * 7 * k * math.sin(tt * 0.9 + ph), 260 * k, tt * 1.7 + ph, "x")}))
         elif kind == "fingers":
