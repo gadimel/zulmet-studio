@@ -48,6 +48,8 @@ for i, s in enumerate(base):
             o["at"] = round(s["caption"][min(o["at_word"], len(s["caption"]) - 1)][1] - s["t0"], 2)
     for m in s.get("movers", {}).values():
         if m["kind"] == "gesture": m["beats"] = [round(0.5 + 0.8 * k, 2) for k in range(int((d - 0.5) / 0.8))]
+        if m.get("beat_word"):     # one single movement on a word (a hand pulls the lamp cord), not a repeated jab
+            m["beats"] = [round(s["caption"][min(m["beat_word"], len(s["caption"]) - 1)][1] - s["t0"] - 0.1, 2)]
     name = s["image"].split("/")[-1]
     if d > 7 and name in alt:
         mid = (s["t0"] + s["t1"]) / 2
