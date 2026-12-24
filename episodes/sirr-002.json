@@ -2767,61 +2767,6 @@
   ],
   "covers": [
    {
-    "name": "zal",
-    "title": "Sənə heç kim|*baxmır*",
-    "title_y": 1155,
-    "title_size": [
-     165,
-     215
-    ],
-    "dark_bands": [
-     [
-      1020,
-      1750,
-      0.55
-     ]
-    ],
-    "vignette": 0.55,
-    "tint": [
-     0.78,
-     0.83,
-     0.95
-    ],
-    "layers": [
-     {
-      "image": "../scenes_hd/emptyhall.png",
-      "center": [
-       0.48,
-       0.47
-      ],
-      "width": 1.12,
-      "brightness": 0.95
-     },
-     {
-      "image": "../scenes_hd/char.png",
-      "char_box": [
-       0,
-       0,
-       768,
-       1344
-      ],
-      "cut": true,
-      "crop": [
-       300,
-       220,
-       1130,
-       2340
-      ],
-      "center": [
-       0.5,
-       0.5
-      ],
-      "width": 0.62,
-      "brightness": 1.0
-     }
-    ]
-   },
-   {
     "name": "kuce",
     "title": "Hamı sənə|*baxır*?",
     "title_y": 1150,
@@ -2874,131 +2819,9 @@
       ]
      }
     ]
-   },
-   {
-    "name": "mikrofon",
-    "title": "Səsin niyə|*titrəyir*?",
-    "title_y": 1165,
-    "title_size": [
-     165,
-     205
-    ],
-    "dark_bands": [
-     [
-      1000,
-      1920,
-      0.5
-     ]
-    ],
-    "vignette": 0.6,
-    "layers": [
-     {
-      "image": "../scenes_hd/mic.png",
-      "center": [
-       0.395,
-       0.5
-      ],
-      "width": 1.24,
-      "brightness": 0.8,
-      "fade": [
-       0.06,
-       0
-      ]
-     },
-     {
-      "image": "../scenes_hd/char.png",
-      "char_box": [
-       0,
-       0,
-       768,
-       1344
-      ],
-      "cut": true,
-      "crop": [
-       330,
-       220,
-       1100,
-       1250
-      ],
-      "center": [
-       0.83,
-       0.33
-      ],
-      "width": 0.62,
-      "rotate": -6,
-      "brightness": 0.7,
-      "fade": [
-       0,
-       0.4
-      ],
-      "fade_x": [
-       0.12,
-       0
-      ]
-     }
-    ]
-   },
-   {
-    "name": "pencere",
-    "title": "O günü kim|*xatırlayır*?",
-    "title_y": 1185,
-    "title_size": [
-     160,
-     195
-    ],
-    "dark_bands": [
-     [
-      1080,
-      1800,
-      0.6
-     ]
-    ],
-    "vignette": 0.55,
-    "tint": [
-     0.74,
-     0.8,
-     0.96
-    ],
-    "layers": [
-     {
-      "image": "../scenes_hd/shame.png",
-      "center": [
-       0.44,
-       0.44
-      ],
-      "width": 1.16,
-      "brightness": 0.85
-     },
-     {
-      "image": "../scenes_hd/char.png",
-      "char_box": [
-       0,
-       0,
-       768,
-       1344
-      ],
-      "cut": true,
-      "crop": [
-       300,
-       220,
-       1130,
-       2150
-      ],
-      "center": [
-       0.21,
-       0.375
-      ],
-      "width": 0.5,
-      "rotate": -3,
-      "brightness": 0.9,
-      "fade": [
-       0,
-       0.12
-      ]
-     }
-    ]
    }
-  ]
+  ],
+  "cover_note": "Chosen by Elcan Dec 24 2026: 'kuce' (\"Hamı sənə baxır?\"), the entity looming over the street. The three others he saw (empty hall, microphone, window) were not chosen."
  },
  "voice": {
   "file": "../voice/sirr-002-voice.wav",
@@ -3006,5 +2829,9 @@
   "gain": 0,
   "speed": 1.15,
   "note": "Elcan's recording, voice D (scripts/make.py voice)"
+ },
+ "recording": {
+  "note": "Cut list for his Dec 24 recording (64.3 s): episodes/sirr-002-lines.json. The recording itself is never in the repo; Elcan keeps it.",
+  "dropped": "first take of line 4 (12.6-22 s), a phone's vibration before line 8 (44.8-45.6 s)"
  }
 }

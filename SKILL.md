@@ -16,7 +16,7 @@ logo, link, repo or account in any video, caption or file. Everything here runs 
 on Claude Duet: any Claude session with a Linux machine (claude.ai with code, Claude Code) and this repo can
 make a video. Talk to Elcan in **Azerbaijani**.
 
-**Second episode: `episodes/sirr-002.json`** (Dec 24 2026, "Sənə heç kim baxmır"; sent to Elcan, not yet approved): new pictures, the entity standing inside a scene, a light that goes out.
+**Second episode: `episodes/sirr-002.json`** (Dec 24 2026, "Sənə heç kim baxmır"; sent to Elcan Dec 24; he picked its cover and asked for no change to the video): new pictures, the entity standing inside a scene, a light that goes out.
 **Approved reference: Sirr 001, `episodes/sirr-001.json` (v12, Dec 23 2026, 46 s, voice D with the spread).** When in doubt, do what it does.
 The v1 look (hooded figure, `legacy/`) is retired: do not use anything in `legacy/`.
 
@@ -39,6 +39,10 @@ session's own machine. A tool call times out long before a render ends, so alway
 check `status`; if the machine stopped, run `video` again: finished ranges are kept.
 For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --range 36-40`.
 
+**Rebuilding an episode that is done:** the pictures, episode file and (from Sirr 002 on) the cut list `episodes/<ep>-lines.json` are in the repo;
+only Elcan's recording is not, so ask him for it. Run `lines` with the recording, copy `episodes/<ep>-lines.json` over
+`voice/<ep>-lines.json`, then `voice`, `video`, `post`. After a new episode, copy its final `voice/<ep>-lines.json` to `episodes/` (times only, no sound).
+
 ## 0b. Work order with Elcan (what worked for Sirr 1)
 
 1. **Lines first.** Write the hook and 8–10 sentences (see 5.1), with real, opened sources for any science.
@@ -55,7 +59,8 @@ For a quick look at one stretch: `$P scripts/make.py video episodes/<ep>.json --
    from the video. Draw covers on their own from the source art with `scripts/make_cover.py` (the `"post"."covers"`
    list in the episode, see the script's help). **Approved reference: Sirr 001's cover "gece"**
    (`episodes/sirr-001.json`): the episode's own scene (the man awake in bed) with the entity looming over it from
-   the dark, eyes glowing. **Every cover shows the entity together with the episode's scene, each time from a
+   the dark, eyes glowing. Second chosen cover: Sirr 002's "kuce" (`episodes/sirr-002.json`): the entity huge above the
+   street, looking down on the people, with a question that contradicts the video's first line. **Every cover shows the entity together with the episode's scene, each time from a
    different angle or place** (Elcan, Dec 23). Covers without the entity are out, and so is the entity alone with no
    scene. Make 3–4 such covers per episode, each with its own title, and let him pick.
    **Other angles of the entity.** The approved art (`rigs/k1/char.png`) shows one front view. Keep it recognisable
