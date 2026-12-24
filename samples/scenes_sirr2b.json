@@ -1,0 +1,53 @@
+{
+ "style": "",
+ "looks": [
+  {
+   "id": "T3A-voice",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a nervous young man speaking, mouth slightly open, wide worried eyes, one hand touching his throat, sweat on his forehead, dark background, dramatic side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T3B-mic",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up profile of a nervous young man speaking into an old microphone on a stand, lips trembling, dark hall behind him, dramatic side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T4A-speaker",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a nervous man in a suit standing behind a wooden lectern with an old microphone on a stage, giving a speech, gripping the edges of the lectern, one spotlight from above, dark hall, facing the viewer, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T4B-podium",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a nervous man giving a speech at a lectern seen from behind the audience, silhouettes of listeners' heads in the foreground, one spotlight on the speaker, dark old hall, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T5A-listeners",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, rows of calm people sitting on wooden chairs in a dark old hall listening attentively, relaxed calm faces, hands on their knees, soft light from the front, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T5B-listeners",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of three calm people sitting side by side in the audience of a dark theatre, listening with relaxed kind faces, soft light on their faces, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T6A-broken",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man standing in a dining room looking down in shame at a broken plate on the floor, covering his face with one hand, people sitting at the table behind him, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T6B-spill",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man at a dinner table has knocked over a glass, he raises his hand in panic, two people beside him look at him calmly, single hanging lamp above the table, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T7A-own",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, three people sitting far apart on a long bench in a dark waiting room, each one looking down at the floor lost in their own thoughts, holding their heads, nobody looks at the others, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "T7B-own",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a crowded old tram at night, every passenger looks down lost in their own worries, nobody looks at anyone else, lamps on the ceiling, realistic proportions, graphic novel, serious, eerie"
+  }
+ ],
+ "seeds": [
+  5,
+  23,
+  41
+ ],
+ "width": 768,
+ "height": 1344,
+ "steps": 8
+}
