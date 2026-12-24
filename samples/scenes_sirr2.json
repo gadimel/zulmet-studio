@@ -1,0 +1,73 @@
+{
+ "style": "",
+ "looks": [
+  {
+   "id": "S2A-street",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a lonely man walking toward the viewer in the middle of a narrow old city street at dusk, people standing on both sides of the street turn their heads and stare at him, long shadows, street lamp, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S2B-stares",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, view through the eyes of a pedestrian, a row of strangers on an old city street all staring straight at the viewer with cold faces, coats and hats, street lamp behind them, fog, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S3A-stain",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of an anxious young man looking down at a big dark coffee stain on the chest of his white shirt, one hand touching the stain, worried face, dramatic side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S4A-room",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a nervous young student in a white t-shirt with a big ridiculous cartoon clown face printed on it stands in the doorway of a classroom, four students sitting at a long table, dramatic light from the door, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S4B-tshirt",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a nervous embarrassed young student standing alone in an open doorway facing the viewer, wearing a white t-shirt with a big silly clown face printed on the chest, arms hanging down, bright light behind him, dark room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S5A-heads",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of an embarrassed young man covering the front of his t-shirt with crossed arms, several people behind him whispering and looking at him, dramatic side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S6A-ignored",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, four students sitting at a long wooden table reading books and writing, heads down, nobody looks up, a young man stands alone in the doorway behind them, single hanging lamp, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S7A-mirror",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man standing in front of a tall old mirror carefully straightening the collar of his own shirt, looking at his own reflection, dark room, side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S7B-crowd",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, four people standing side by side in a dark hall, each person looking down at the chest of their own shirt and touching it, nobody looks at the others, light from above, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S8A-memory",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man in pajamas sitting on the edge of his bed at night covering his face with his hand in shame, moonlight from the window, long curtains, dark bedroom, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S8B-photo",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, an old framed class photograph on a dusty table, rows of school children whose faces are faded and blurred away, only one boy in the middle is still clear, a burning candle beside the frame, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S9A-stage",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a lonely man standing on a theatre stage seen from behind, facing rows of completely empty seats in a dark old theatre, one bright spotlight from above on him, heavy curtains on both sides, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "S9B-hall",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, view from the stage into a dark old theatre hall with rows of completely empty seats, one beam of light, balconies, heavy curtains on both sides, nobody there, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "SXA-lamp",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a man's hand reaching for the pull chain of an old table lamp with a glowing shade in a dark bedroom, warm light on the fingers, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "SXB-sleep",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man sleeping peacefully in his bed at night, calm face, eyes closed, a table lamp beside the bed, window with moonlight, long curtains, realistic proportions, graphic novel, serious, eerie"
+  }
+ ],
+ "seeds": [
+  5,
+  23,
+  41
+ ],
+ "width": 768,
+ "height": 1344,
+ "steps": 8
+}
