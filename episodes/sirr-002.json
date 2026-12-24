@@ -740,13 +740,13 @@
     0.94
    ],
    "movers": {
-    "head": {
-     "kind": "head_turn",
+    "man": {
+     "kind": "sway",
      "cut": "region",
      "poly": [
       [
-       368.0,
-       590.0
+       366.0,
+       592.0
       ],
       [
        370.0,
@@ -754,40 +754,87 @@
       ],
       [
        385.0,
-       563.0
+       562.0
       ],
       [
-       400.0,
-       570.0
+       402.0,
+       569.0
       ],
       [
-       405.0,
-       590.0
+       409.0,
+       592.0
       ],
       [
-       408.0,
-       602.0
-      ],
-      [
-       400.0,
+       404.0,
        612.0
       ],
       [
-       376.0,
-       612.0
+       443.0,
+       633.0
       ],
       [
-       366.0,
-       602.0
+       447.0,
+       690.0
+      ],
+      [
+       453.0,
+       705.0
+      ],
+      [
+       446.0,
+       717.0
+      ],
+      [
+       430.0,
+       712.0
+      ],
+      [
+       433.0,
+       745.0
+      ],
+      [
+       437.0,
+       778.0
+      ],
+      [
+       332.0,
+       778.0
+      ],
+      [
+       343.0,
+       735.0
+      ],
+      [
+       339.0,
+       734.0
+      ],
+      [
+       322.0,
+       722.0
+      ],
+      [
+       315.0,
+       712.0
+      ],
+      [
+       331.0,
+       690.0
+      ],
+      [
+       336.0,
+       637.0
+      ],
+      [
+       368.0,
+       614.0
       ]
      ],
      "pivot": [
       387,
-      615
+      782
      ],
-     "turn_deg": 5,
-     "turn_at": 1.6,
-     "amp": 1.2
+     "amp": 0.8,
+     "speed": 1.6
     },
     "row_a": {
      "kind": "head_turn",
@@ -834,9 +881,9 @@
       210,
       856
      ],
-     "turn_deg": 8,
+     "turn_deg": 10,
      "turn_at": 0.8,
-     "amp": 0.8,
+     "amp": 1.1,
      "phase": 0.6
     },
     "row_b": {
@@ -880,9 +927,9 @@
       605,
       862
      ],
-     "turn_deg": -8,
+     "turn_deg": -10,
      "turn_at": 1.2,
-     "amp": 0.8,
+     "amp": 1.1,
      "phase": 1.7
     },
     "row_c": {
@@ -926,9 +973,9 @@
       720,
       897
      ],
-     "turn_deg": -7,
+     "turn_deg": -9,
      "turn_at": 2.0,
-     "amp": 0.8,
+     "amp": 1.1,
      "phase": 2.6
     }
    },
@@ -2658,8 +2705,8 @@
       1190
      ],
      "scale": 0.62,
-     "at": 0.94,
-     "at_word": 2
+     "at": 0.64,
+     "at_word": 1
     }
    ],
    "sounds": [
@@ -2706,7 +2753,241 @@
    "#düşüncələr",
    "#azərbaycan"
   ],
-  "covers": []
+  "covers": [
+   {
+    "name": "zal",
+    "title": "Sənə heç kim|*baxmır*",
+    "title_y": 1155,
+    "title_size": [
+     165,
+     215
+    ],
+    "dark_bands": [
+     [
+      1020,
+      1750,
+      0.55
+     ]
+    ],
+    "vignette": 0.55,
+    "tint": [
+     0.78,
+     0.83,
+     0.95
+    ],
+    "layers": [
+     {
+      "image": "../scenes_hd/emptyhall.png",
+      "center": [
+       0.48,
+       0.47
+      ],
+      "width": 1.12,
+      "brightness": 0.95
+     },
+     {
+      "image": "../scenes_hd/char.png",
+      "char_box": [
+       0,
+       0,
+       768,
+       1344
+      ],
+      "cut": true,
+      "crop": [
+       300,
+       220,
+       1130,
+       2340
+      ],
+      "center": [
+       0.5,
+       0.5
+      ],
+      "width": 0.62,
+      "brightness": 1.0
+     }
+    ]
+   },
+   {
+    "name": "kuce",
+    "title": "Hamı sənə|*baxır*?",
+    "title_y": 1150,
+    "title_size": [
+     170,
+     215
+    ],
+    "dark_bands": [
+     [
+      1040,
+      1750,
+      0.6
+     ]
+    ],
+    "vignette": 0.55,
+    "layers": [
+     {
+      "image": "../scenes_hd/street.png",
+      "center": [
+       0.5,
+       0.52
+      ],
+      "width": 1.12,
+      "brightness": 0.9
+     },
+     {
+      "image": "../scenes_hd/char.png",
+      "char_box": [
+       0,
+       0,
+       768,
+       1344
+      ],
+      "cut": true,
+      "crop": [
+       330,
+       220,
+       1100,
+       1250
+      ],
+      "center": [
+       0.52,
+       0.255
+      ],
+      "width": 0.6,
+      "brightness": 0.9,
+      "fade": [
+       0,
+       0.45
+      ]
+     }
+    ]
+   },
+   {
+    "name": "mikrofon",
+    "title": "Səsin niyə|*titrəyir*?",
+    "title_y": 1165,
+    "title_size": [
+     165,
+     205
+    ],
+    "dark_bands": [
+     [
+      1000,
+      1920,
+      0.5
+     ]
+    ],
+    "vignette": 0.6,
+    "layers": [
+     {
+      "image": "../scenes_hd/mic.png",
+      "center": [
+       0.395,
+       0.5
+      ],
+      "width": 1.24,
+      "brightness": 0.8,
+      "fade": [
+       0.06,
+       0
+      ]
+     },
+     {
+      "image": "../scenes_hd/char.png",
+      "char_box": [
+       0,
+       0,
+       768,
+       1344
+      ],
+      "cut": true,
+      "crop": [
+       330,
+       220,
+       1100,
+       1250
+      ],
+      "center": [
+       0.83,
+       0.33
+      ],
+      "width": 0.62,
+      "rotate": -6,
+      "brightness": 0.7,
+      "fade": [
+       0,
+       0.4
+      ],
+      "fade_x": [
+       0.12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "pencere",
+    "title": "O günü kim|*xatırlayır*?",
+    "title_y": 1185,
+    "title_size": [
+     160,
+     195
+    ],
+    "dark_bands": [
+     [
+      1080,
+      1800,
+      0.6
+     ]
+    ],
+    "vignette": 0.55,
+    "tint": [
+     0.74,
+     0.8,
+     0.96
+    ],
+    "layers": [
+     {
+      "image": "../scenes_hd/shame.png",
+      "center": [
+       0.44,
+       0.44
+      ],
+      "width": 1.16,
+      "brightness": 0.85
+     },
+     {
+      "image": "../scenes_hd/char.png",
+      "char_box": [
+       0,
+       0,
+       768,
+       1344
+      ],
+      "cut": true,
+      "crop": [
+       300,
+       220,
+       1130,
+       2150
+      ],
+      "center": [
+       0.21,
+       0.375
+      ],
+      "width": 0.5,
+      "rotate": -3,
+      "brightness": 0.9,
+      "fade": [
+       0,
+       0.12
+      ]
+     }
+    ]
+   }
+  ],
+  "cover_note": "Proposals; every cover shows the entity with one of the episode's scenes. Only picture and title."
  },
  "voice": {
   "file": "../voice/sirr-002-voice.wav",

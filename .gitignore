@@ -5,3 +5,4 @@ samples-out/
 voice/
 covers/src/
 covers/up/*.png
+episodes/_render.json

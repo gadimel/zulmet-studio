@@ -16,6 +16,7 @@ logo, link, repo or account in any video, caption or file. Everything here runs 
 on Claude Duet: any Claude session with a Linux machine (claude.ai with code, Claude Code) and this repo can
 make a video. Talk to Elcan in **Azerbaijani**.
 
+**Second episode: `episodes/sirr-002.json`** (Dec 24 2026, "Sənə heç kim baxmır"): new pictures, the entity standing inside a scene, a light that goes out.
 **Approved reference: Sirr 001, `episodes/sirr-001.json` (v12, Dec 23 2026, 46 s, voice D with the spread).** When in doubt, do what it does.
 The v1 look (hooded figure, `legacy/`) is retired: do not use anything in `legacy/`.
 
@@ -190,6 +191,11 @@ Whispers, TV hiss, breath and riser sounds go silent while he speaks (they sound
 of the atmosphere ducks by 84 % under the voice so every word is clear. Scenes start 0.35 s before their line, and a
 line over 7 s gets a second, closer shot of the same picture. Keep the voice files out of the public repo.
 
+**A recording is checked by eye, not by ear.** `scripts/spectrogram.py voice/<ep>-raw.wav out/x.png 44-48 48-51` draws it. Compare the
+pieces with the text: a line may be read twice (the first take goes), a phone may buzz (perfectly level lines for 0.3 s or more: cut it), a pause may fall inside a sentence.
+When the automatic match puts a caption word wrong, read its start off the picture and put it into the line's `"marks"` in
+`voice/<ep>-lines.json` (`{"line": 8, "src": [45.72, 50.55], "marks": {"bəlkə": 48.13}}`, raw seconds).
+
 ## 5. Making an episode
 
 1. **Write the lines** in Azerbaijani: one hook line for the entity, then 8–10 short sentences, each one a
@@ -215,12 +221,20 @@ line over 7 s gets a second, closer shot of the same picture. Keep the voice fil
    `branch_shadows`, `steam`, `glow` flickering lamp, `sparks` along nerves, `wall_shadow` the entity's own shadow
    creeping up a wall, `eyelids` with upper and lower lid lines, `clock` working hands, `blood` pulses along vessel
    lines in a box) and sounds (`breath`, `heartbeat`, `scrape`, `ticks`, `whispers`). `cane_at` 1.0 is the snap.
+   Newer pieces (sirr-002): mover `tremble` (a nervous shake: a chin, a microphone); objects `entity` (the approved entity stands
+   in a picture drawn without it: `foot` [x, y], `scale`, eyes light up `at`), `ember_eyes` (`spots` [[x, y, r]]) and `lamp_off` (a lamp
+   goes out and the room stays almost black). `"at_word": n` (object) and `"beat_word": n` (gesture) tie the moment to the n-th word
+   (counted from 0) of that line, so it happens as the word is spoken. `"tail"` in the episode: seconds the last picture stays after the last word
+   (2.0 when the last picture needs time, default 0.9).
    Find coordinates by drawing a 50 px grid on the picture. Long lines get a second, closer shot from
    `second_shot_camera`.
 4. **Voice and render:** section 0. The renderer writes 1080x1920 H.264 High, **yuv420p**, crf 19 (up to 9 Mbit/s,
    Reels quality that still opens on Android), AAC, −14 LUFS; `scripts/check.py` fails on anything else
    (yuv444p will not play on Android phones). Any later ffmpeg step must keep `-pix_fmt yuv420p`; run
    `check.py` again on whatever file you send.
+4b. **Look before the long render.** `scripts/preview_scenes.py episodes/<ep>.json out/preview` makes the picture sheet Elcan approves
+   (still pictures with their lines). `STILLS="5.3,8.3,20.5" .venv/bin/python scripts/ink_render.py episodes/<ep>.json out/st/s.mp4`
+   writes single finished frames in about a minute: check edges, blinks and captions there first.
 5. **Check before sending** (on frames, `ffmpeg -ss <t> -i video.mp4 -frames:v 1 x.jpg`, zoomed where it matters):
    - every blink: the closed lid is mid-grey with a lash line, never white; nothing outside the eye changes;
    - every moving hand, head or curtain: the background next to it is identical in two frames;
@@ -241,6 +255,7 @@ line over 7 s gets a second, closer shot of the same picture. Keep the voice fil
 - `scripts/ink_render.py` renderer · `scripts/ink.py` paper, torn edge, captions · `scripts/rig.py` cut-out rig ·
   `scripts/layers.py` cut-out movers · `scripts/warp.py` older movers · `scripts/sfx_dark.py` all sounds ·
   `scripts/check.py` hard checks.
+- `scripts/preview_scenes.py` picture sheet for approval · `scripts/place_entity.py` puts the approved entity in a still · `scripts/spectrogram.py` the recording as a picture.
 - `scripts/gen_images.py` + `.github/workflows/images.yml` free SDXL-Lightning pictures on GitHub;
   `.github/workflows/upscale.yml` sharpening; `.github/workflows/inpaint.yml` redraws a background behind a cut-out.
 - `episodes/sirr-001.json` approved reference; `episodes/old/` earlier versions; `legacy/` retired v1 look.
