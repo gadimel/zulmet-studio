@@ -134,7 +134,7 @@ for ln in range(1, len(texts) + 1):
             for rest in splits(cut, left - 1):
                 yield [(start, cut)] + rest
     for sp in splits(0, k):
-        tot = rl.sum(); cost = sum((np.log(pd[i] / pd.sum()) - np.log(rl[a:b].sum() / tot)) ** 2 for i, (a, b) in enumerate(sp))
+        tot = rl.sum(); cost = 0.02 * sum(words[a - 1][-1] not in ".,!?;:" for a, _ in sp[1:]) + sum((np.log(pd[i] / pd.sum()) - np.log(rl[a:b].sum() / tot)) ** 2 for i, (a, b) in enumerate(sp))
         if best is None or cost < best[0]:
             best = (cost, sp)
     res = []
@@ -156,6 +156,12 @@ for ln in range(1, len(texts) + 1):
             sure = 1.0 - min(1, abs(st - lin) / 0.5) * 0.5 - (0 if near or wi == a else 0.3)
             res.append([words[wi], round(t0 + snapped, 2), round(t0 + en, 2), round(max(0, sure), 2)])
     res = refine(res, segs, best[1], spoken)
+    marks = next((t["marks"] for t in tm if t["line"] == ln and t.get("marks")), {})
+    for r_ in res:                                             # starts set by hand (lines.json "marks", raw seconds)
+        mk = marks.get(r_[0].strip(".,!?;:"))
+        if mk is not None:
+            t_ = min((t for t in tm if t["line"] == ln), key=lambda t: max(t["src"][0] - mk, mk - t["src"][1], 0))
+            q = (mk - t_["src"][0]) / (t_["src"][1] - t_["src"][0]); r_[1] = round(t_["dst"][0] + min(1, max(0, q)) * (t_["dst"][1] - t_["dst"][0]), 2); r_[3] = 1.0
     for i in range(1, len(res)):                               # keep order, at least 80 ms per vowel of the word before
         vb = max(1, sum(c in V for c in spoken[i - 1]))
         res[i][1] = round(max(res[i][1], res[i - 1][1] + 0.08 * vb), 2)

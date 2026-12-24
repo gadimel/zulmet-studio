@@ -6,6 +6,8 @@ usage: edit_voice.py <raw.wav> <lines.json> <out.wav> <timing.json> [--speed 1.1
 lines.json: [{"line": 1, "src": [a, b]}, ...]  rough start/end (s) of each line's good take in the raw file,
             in line order. Anything outside these ranges (first wrong takes, asides, breaths) is dropped.
             Optional "gap_before": s, to give one line a longer (or shorter) pause before it.
+            Optional "marks": {"word": s, ...}: the raw time where a caption word starts, read off a spectrogram
+            (scripts/spectrogram.py), for words the automatic match gets wrong; align_words.py uses them as they are.
 
 What it does:
   1. light denoise (sox noiseprof on the quietest 1.5 s, noisered <amount>), peak-safe gain;
@@ -110,6 +112,7 @@ for n, l in enumerate(lines):
             t += min(a - ps[j - 1][1], opt["--max-pause"])
         place(a, b, t)
         timing.append({"line": l["line"], "src": [a, b], "dst": [round(t, 3), round(t + b - a, 3)]})
+        if j == 0 and l.get("marks"): timing[-1]["marks"] = l["marks"]
         t += b - a
 end = int((t + TAIL + 0.5) * SR); buf = buf[:end]
 F = opt["--speed"]; T0 = opt["--first"]

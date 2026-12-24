@@ -39,7 +39,7 @@ alt = e.get("second_shot_camera", {})
 scenes = []
 for i, s in enumerate(base):
     ln = i + 2
-    s["t0"] = round(start[ln] - 0.35, 2); s["t1"] = round(start[ln + 1] - 0.35, 2) if ln < nl else round(end_last + 0.9, 2)
+    s["t0"] = round(start[ln] - 0.35, 2); s["t1"] = round(start[ln + 1] - 0.35, 2) if ln < nl else round(end_last + e.get("tail", 0.9), 2)   # "tail": seconds the last picture stays after the last word (the 1.5 s blur is part of it)
     s["caption"] = times(ln); d = s["t1"] - s["t0"]
     for o in s.get("objects", []):
         if o["kind"] == "eyelids": o["times"] = [0.9, 2.6, round(d - 1.6, 2)] if d > 5 else [0.9, 2.4]
