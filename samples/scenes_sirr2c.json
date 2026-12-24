@@ -1,0 +1,25 @@
+{
+ "style": "",
+ "looks": [
+  {
+   "id": "UXA-switch",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a man's finger pressing an old round light switch on a bare wall, light from a lamp on the hand, dark room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "UXB-lamp",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man in pajamas sitting up in bed at night reaching his arm to switch off the lamp on the bedside table, warm lamp light on his calm face, dark bedroom, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "UXC-candle",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a calm man leaning over a table to blow out a single burning candle in a dark room, candle light on his face, side view, realistic proportions, graphic novel, serious, eerie"
+  }
+ ],
+ "seeds": [
+  5,
+  23,
+  41
+ ],
+ "width": 768,
+ "height": 1344,
+ "steps": 8
+}
