@@ -522,7 +522,9 @@ first_scene_t = spec["scenes"][0]["t0"]
 import os
 RANGES = [tuple(float(x) for x in r.split("-")) for r in os.environ.get("RANGES", "").split(",") if r]
 parts = {}
-if RANGES:
+# optional: only single frames as pictures (env STILLS="4.2,7.9"), to check edges and motion without a render: <out>-<t>.jpg
+STILLS = {int(round(float(x) * FPS)): x for x in os.environ.get("STILLS", "").split(",") if x}
+if RANGES or STILLS:
     ff.stdin.close(); ff.wait()
 for i in range(int(T * FPS)):
     if RANGES:
@@ -530,8 +532,10 @@ for i in range(int(T * FPS)):
         ri = next((k for k, (a_, b_) in enumerate(RANGES) if a_ <= tr < b_), None)
         if ri is None:
             continue
+    if STILLS and i not in STILLS:
+        continue
     t = i / FPS
-    if i % 3 == 0:
+    if i % 3 == 0 or STILLS:
         jit = (rng.normal(0, 1.2), rng.normal(0, 1.2), rng.normal(0, 0.12))
     words = []
     if t < first_scene_t:
@@ -632,6 +636,8 @@ for i in range(int(T * FPS)):
     img = Image.fromarray((np.clip(g, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
     if words and t < BL0 + 0.5:
         caps.draw(img, [(w, a) for w, a in words], t, emph={e.lower().strip(".,!?") for e in spec.get("emphasis", [])})
+    if STILLS:
+        img.convert("RGB").save(f"{out.with_suffix('')}-{STILLS[i]}.jpg", quality=92); continue
     if RANGES:
         if ri not in parts:
             parts[ri] = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -642,6 +648,8 @@ for i in range(int(T * FPS)):
         ff.stdin.write(img.convert("RGB").tobytes())
     if i % 60 == 0:
         print("frame", i, flush=True)
+if STILLS:
+    print("stills done", out); sys.exit(0)
 if RANGES:
     for pp in parts.values():
         pp.stdin.close(); pp.wait()
