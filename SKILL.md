@@ -16,7 +16,7 @@ logo, link, repo or account in any video, caption or file. Everything here runs 
 on Claude Duet: any Claude session with a Linux machine (claude.ai with code, Claude Code) and this repo can
 make a video. Talk to Elcan in **Azerbaijani**.
 
-**Second episode: `episodes/sirr-002.json`** (Dec 24 2026, "Sənə heç kim baxmır"): new pictures, the entity standing inside a scene, a light that goes out.
+**Second episode: `episodes/sirr-002.json`** (Dec 24 2026, "Sənə heç kim baxmır"; sent to Elcan, not yet approved): new pictures, the entity standing inside a scene, a light that goes out.
 **Approved reference: Sirr 001, `episodes/sirr-001.json` (v12, Dec 23 2026, 46 s, voice D with the spread).** When in doubt, do what it does.
 The v1 look (hooded figure, `legacy/`) is retired: do not use anything in `legacy/`.
 
