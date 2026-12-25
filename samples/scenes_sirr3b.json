@@ -1,0 +1,42 @@
+{
+ "style": "",
+ "looks": [
+  {
+   "id": "M8A-mirror",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, an old oval mirror with a carved wooden frame hanging on a dark wall, inside the mirror the face and shoulders of one man looking straight at the viewer, eyes open, nobody else in the room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "M8B-mirror",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, front view of an old bathroom mirror above a sink, in the mirror the reflection of one tired young man's face looking straight at the viewer with open eyes, single bulb above the mirror, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "M8C-mirror",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up portrait of one man's face looking straight at the viewer, framed inside an antique square mirror frame, slightly cracked mirror glass, dark wall around, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "N10A-hug",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a young man hugging his elderly mother tightly in the doorway of an old house, her face with headscarf visible over his shoulder, eyes closed, warm light from the door, night, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "N10B-hug",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of an old woman with a headscarf and her adult son embracing each other, her hand on his back, emotional, dark background, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "N10C-knock",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, side view of a man in a long coat standing outside in front of an old wooden house door at night and knocking on it with his raised fist, lamp above the door, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "N10D-run",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man in a long coat running fast toward the viewer through an empty old street at night, coat flying behind him, street lamps, wet cobblestones, realistic proportions, graphic novel, serious, eerie"
+  }
+ ],
+ "seeds": [
+  5,
+  23,
+  41,
+  77
+ ],
+ "width": 768,
+ "height": 1344,
+ "steps": 8
+}

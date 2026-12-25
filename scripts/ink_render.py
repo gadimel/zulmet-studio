@@ -223,6 +223,64 @@ def lamp_off(img, t, x, y, r, at, power=120, dark=0.86):
     k = dark if t >= at else 0.5
     img.alpha_composite(Image.new("RGBA", img.size, (4, 6, 12, int(255 * k))))
 
+def spin_region(im, tt, o):
+    """A round thing turns on its own axis, also when it is drawn at an angle (a galaxy, a film reel, a wheel): the ellipse is
+    straightened to a circle, turned and laid back; its soft edge keeps the picture around it still.
+    x, y centre; rx, ry half axes; tilt: angle of the long axis (degrees); speed: degrees a second; soft: edge share."""
+    a = math.radians(o.get("tilt", 0.0)); th = math.radians(o.get("speed", 6.0) * tt)
+    R = lambda q: np.array([[math.cos(q), -math.sin(q)], [math.sin(q), math.cos(q)]])
+    A = R(a) @ np.diag([o["rx"], o["ry"]])                                   # unit circle -> ellipse in the picture
+    M = A @ R(-th) @ np.linalg.inv(A); Ai = np.linalg.inv(A)
+    rr = max(o["rx"], o["ry"]); H_, W_ = im.shape[:2]
+    x0, x1, y0, y1 = int(max(0, o["x"] - rr)), int(min(W_, o["x"] + rr)), int(max(0, o["y"] - rr)), int(min(H_, o["y"] + rr))
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); dx, dy = xx - o["x"], yy - o["y"]
+    mx = (M[0, 0] * dx + M[0, 1] * dy + o["x"]).astype(np.float32); my = (M[1, 0] * dx + M[1, 1] * dy + o["y"]).astype(np.float32)
+    d = np.sqrt((Ai[0, 0] * dx + Ai[0, 1] * dy) ** 2 + (Ai[1, 0] * dx + Ai[1, 1] * dy) ** 2)
+    k = np.clip((1 - d) / o.get("soft", 0.12), 0, 1)[..., None]
+    t_ = cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    out = im.copy(); out[y0:y1, x0:x1] = (im[y0:y1, x0:x1] * (1 - k) + t_ * k).astype(np.uint8)
+    return out
+
+CLOUD = {}
+def clouds(f, tt, o):
+    """Dark ragged clouds drift over a bright moon or sky. box: where they are seen; speed: px a second; alpha: darkness."""
+    x0, y0, x1, y1 = [int(v) for v in o["box"]]; y0, x0 = max(0, y0), max(0, x0); y1, x1 = min(f.shape[0], y1), min(f.shape[1], x1)
+    h_, w_ = y1 - y0, x1 - x0; key = (id(o), h_, w_)
+    if key not in CLOUD:
+        r2 = np.random.default_rng(o.get("seed", 4)); n_ = np.zeros((h_, w_ * 3), np.float32)
+        for c_, a_ in ((150, 1.0), (70, 0.5), (32, 0.25)):
+            g_ = r2.random((max(2, int(h_ / (c_ * K * 0.45))), max(2, int(w_ * 3 / (c_ * K))))).astype(np.float32)
+            n_ += a_ * cv2.resize(g_, (w_ * 3, h_), interpolation=cv2.INTER_CUBIC)
+        n_ = (n_ - n_.min()) / (n_.max() - n_.min())
+        ey = np.clip(np.minimum(np.arange(h_), h_ - 1 - np.arange(h_)) / (0.18 * h_), 0, 1)[:, None]
+        CLOUD[key] = np.clip((n_ - 0.52) * 5, 0, 1) * ey
+    off = int((o.get("start", 0) * w_ + tt * o.get("speed", 40) * K) % (w_ * 2))
+    a = (CLOUD[key][:, off:off + w_] * o.get("alpha", 0.8))[..., None]
+    f = f.copy(); f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - a) + np.array([0.10, 0.11, 0.14]) * a
+    return f
+
+def sun_off(f, tt, o):
+    """The sun goes out at `at` while the ground below `horizon` stays lit: its light is still on the way."""
+    k = ease((tt - o.get("at", 1.2)) / 0.35)
+    if k <= 0: return f
+    yy, xx = np.mgrid[0:f.shape[0], 0:f.shape[1]].astype(np.float32)
+    d = np.sqrt((xx - o["x"]) ** 2 + (yy - o["y"]) ** 2) / o["r"]
+    sky = np.clip((o["horizon"] - yy) / (90 * K), 0, 1)
+    disc = np.clip((1.04 - d) / 0.05, 0, 1); ring = np.exp(-((d - 1.05) / 0.05) ** 2) * 0.5
+    m = np.clip(disc * 0.95 + (1 - disc) * 0.72, 0, 1) * sky * k
+    return f * (1 - m[..., None]) + ring[..., None] * np.array([0.85, 0.80, 0.70]) * (sky * k * (0.8 + 0.2 * math.sin(tt * 9)))[..., None]
+
+def twinkle(img, tt, o):
+    """Stars flicker: small bright points inside the box, each with its own rhythm."""
+    r2 = np.random.default_rng(o.get("seed", 1)); x0, y0, x1, y1 = o["box"]; lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for _ in range(o.get("n", 40)):
+        x, y, r, w_, p_ = r2.uniform(x0, x1), r2.uniform(y0, y1), r2.uniform(1.0, 2.4) * K, r2.uniform(2, 6), r2.random() * 6
+        b = max(0.0, math.sin(tt * w_ + p_)) ** 2
+        if b < 0.05: continue
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 250, 235, int(255 * b)))
+        if r > 1.8 * K: d.line([x - 5 * r * b, y, x + 5 * r * b, y], fill=(255, 250, 235, int(120 * b))); d.line([x, y - 5 * r * b, x, y + 5 * r * b], fill=(255, 250, 235, int(120 * b)))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.5 * K)))
+
 def sparks(img, t, box, n=26, seed=0):
     """Small sparks running along nerves: bright dots that travel and fade."""
     d = ImageDraw.Draw(img); r2 = np.random.default_rng(seed); x0, y0, x1, y1 = box
@@ -349,7 +407,7 @@ def lids(im, tones, eyes, c):
     return out
 
 # ---------------- scenes with puppet-warp movers ----------------
-GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather", "spots", "foot"}
+GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather", "spots", "foot", "rx", "ry", "horizon"}
 def scaled(d, k):
     """Coordinates in a scene file are written for a 768 px wide picture; scale them to the real picture."""
     if isinstance(d, dict):
@@ -397,11 +455,12 @@ def blink_curve(tt, times, close=0.10, hold=0.38, opn=0.22):
         elif close + hold <= u < close + hold + opn: c = max(c, 1 - ease((u - close - hold) / opn))
     return c
 
-def scene_moves(sc, movers, tt, k=1.0):
+def scene_moves(sc, movers, tt0, k=1.0):
     """Clearly visible but realistic motions per mover kind, driven by time."""
     out = []
     for name, m in sc.get("movers", {}).items():
         kind = m["kind"]; mv = movers.get(name); ph = m.get("phase", 0.0); amp = m.get("amp", 1.0)
+        tt = tt0 - m.get("delay", 0.0)         # a mirror image that follows the man a moment later
         if kind == "breathe":                  # chest/blanket rises and falls
             b = math.sin(2 * math.pi * tt / m.get("period", 3.4) + ph)
             out.append((name, mv, {"sx": 1 + 0.010 * amp * b, "sy": 1 + 0.032 * amp * b}))
@@ -585,7 +644,12 @@ for i in range(int(T * FPS)):
                     img = lids(img, o["_skin"], o["eyes"], blink_curve(tt, o.get("times", [0.9])))
         else:
             img = S["warper"].warp(base, [(mv, p_) for _n, mv, p_ in scene_moves(sc, S["movers"], tt, K)])
+        for o in sc["objects"]:
+            if o["kind"] == "spin": img = spin_region(img, tt, o)
         f = pale(img.astype(np.float32) / 255, tuple(sc.get("tint", (0.8, 0.84, 0.94))))
+        for o in sc["objects"]:
+            if o["kind"] == "clouds": f = clouds(f, tt, o)
+            if o["kind"] == "sun_off": f = sun_off(f, tt, o)
         for j, vm in S["vms"].items():
             o = sc["objects"][j]
             f = blood(f, tt, vm, tuple(o.get("flow", (0.0, -1.0))), o.get("lam", 70), o.get("speed", 1.6), o.get("bpm", 66))
@@ -607,6 +671,8 @@ for i in range(int(T * FPS)):
                 scene_entity(pil, tt, obj["foot"], obj["scale"], obj.get("at", 0.6))
             elif obj["kind"] == "lamp_off":
                 lamp_off(pil, tt, obj["x"], obj["y"], obj["r"], obj.get("at", 1.2), obj.get("power", 120), obj.get("dark", 0.86))
+            elif obj["kind"] == "twinkle":
+                twinkle(pil, tt, obj)
             elif obj["kind"] == "sparks":
                 sparks(pil, tt, obj["box"], obj.get("n", 26), obj.get("seed", 0))
             elif obj["kind"] == "wall_shadow":
