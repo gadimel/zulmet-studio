@@ -42,10 +42,12 @@ for i, s in enumerate(base):
     s["t0"] = round(start[ln] - 0.35, 2); s["t1"] = round(start[ln + 1] - 0.35, 2) if ln < nl else round(end_last + e.get("tail", 0.9), 2)   # "tail": seconds the last picture stays after the last word (the 1.5 s blur is part of it)
     s["caption"] = times(ln); d = s["t1"] - s["t0"]
     for o in s.get("objects", []):
-        if o["kind"] == "eyelids": o["times"] = [0.9, 2.6, round(d - 1.6, 2)] if d > 5 else [0.9, 2.4]
+        if o["kind"] in ("eyelids", "lid_warp"): o["times"] = [0.9, 2.6, round(d - 1.6, 2)] if d > 5 else [0.9, 2.4]
         if o["kind"] == "wall_shadow": o["grow_at"] = 0.5
         if o.get("at_word"):   # an object that acts on a word (lamp_off, ember_eyes): the word's index in the caption
             o["at"] = round(s["caption"][min(o["at_word"], len(s["caption"]) - 1)][1] - s["t0"], 2)
+        for key in ("show", "hide"):   # an entity that appears or disappears on a word
+            if o.get(key + "_word"): o[key] = round(s["caption"][min(o[key + "_word"], len(s["caption"]) - 1)][1] - s["t0"], 2)
     for m in s.get("movers", {}).values():
         if m["kind"] == "gesture": m["beats"] = [round(0.5 + 0.8 * k, 2) for k in range(int((d - 0.5) / 0.8))]
         if m.get("beat_word"):     # one single movement on a word (a hand pulls the lamp cord), not a repeated jab

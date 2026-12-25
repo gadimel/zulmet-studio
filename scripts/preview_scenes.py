@@ -32,6 +32,14 @@ def caption(im, text, y):
             jobs.append((x, yy, w)); sd.text((x + 2, yy + 3), w, font=f, fill=(0, 0, 0, 255), stroke_width=5); x += d.textlength(w + " ", font=f)
     im.paste(Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(5))).convert("RGB")); d = ImageDraw.Draw(im)
     for x, yy, w in jobs: d.text((x, yy), w, font=f, fill=EMBER if w.lower().strip(".,!?") in emph else WHITE)
+def sun_out(img, o):
+    """The moment the video ends on: the sun is out, the ground still lit (ink_render.sun_off)."""
+    k = img.width / 768; m = Image.new("L", img.size, 0); ImageDraw.Draw(m).polygon([(x * k, y * k) for x, y in o["sky"]], fill=255)
+    m = np.asarray(m.filter(ImageFilter.GaussianBlur(1.5 * k))).astype(np.float32) / 255
+    yy, xx = np.mgrid[0:img.height, 0:img.width]; d = np.hypot(xx - o["x"] * k, yy - o["y"] * k) / (o["r"] * k); disc = np.clip((1.05 - d) / .05, 0, 1)
+    f = np.asarray(img.convert("L")).astype(np.float32) / 255 * (1 - (disc * .96 + (1 - disc) * .8) * m)
+    f += np.exp(-((d - 1.07) / .045) ** 2) * .75 + np.clip(1 - (d - 1.05) / .9, 0, 1) ** 3 * (d > 1.05) * .22 * m
+    return Image.fromarray((np.clip(f, 0, 1) * 255).astype(np.uint8))
 def shot(img, cam, tint, spots, text, y):
     K = img.width / 768; z = (cam["z0"] + cam["z1"]) / 2; cx, cy = (cam["cx0"] + cam["cx1"]) / 2, (cam["cy0"] + cam["cy1"]) / 2
     s = max(W / img.width, H / img.height) * z; w, h = W / s, H / s
@@ -52,7 +60,9 @@ for sc in e["scenes"]:
     p, spots = path(sc["image"]), []
     for o in sc.get("objects", []):
         if o["kind"] == "ember_eyes": spots = o["spots"]
-        if o["kind"] == "entity":
+        if o["kind"] == "sun_off":
+            t = Path(tempfile.mkdtemp()) / "s.png"; sun_out(Image.open(p), o).convert("RGB").save(t); p = t
+        if o["kind"] == "entity" and not o.get("hide_word"):
             t = Path(tempfile.mkdtemp()) / "e.png"
             spots = json.loads(subprocess.run([sys.executable, str(ROOT / "scripts/place_entity.py"), str(ep.parent / C.get("image_hd", C["image"])), str(p), str(t),
                                                *map(str, o["foot"]), str(o["scale"])], check=True, capture_output=True, text=True).stdout); p = t

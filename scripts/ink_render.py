@@ -259,16 +259,77 @@ def clouds(f, tt, o):
     f = f.copy(); f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - a) + np.array([0.10, 0.11, 0.14]) * a
     return f
 
+def poly_mask(shape, poly, soft=1.5):
+    m = np.zeros(shape[:2], np.uint8); cv2.fillPoly(m, [np.array(poly, np.int32)], 255)
+    return cv2.GaussianBlur(m, (0, 0), max(0.6, soft * K)).astype(np.float32) / 255
+
 def sun_off(f, tt, o):
-    """The sun goes out at `at` while the ground below `horizon` stays lit: its light is still on the way."""
+    """The sun goes out at `at` and the sky turns black, while the ground stays lit: its light is still on the way.
+    x, y, r: the sun's disc; sky: polygon of the sky (everything outside it keeps its light)."""
     k = ease((tt - o.get("at", 1.2)) / 0.35)
     if k <= 0: return f
+    if "_m" not in o: o["_m"] = poly_mask(f.shape, o["sky"])
     yy, xx = np.mgrid[0:f.shape[0], 0:f.shape[1]].astype(np.float32)
-    d = np.sqrt((xx - o["x"]) ** 2 + (yy - o["y"]) ** 2) / o["r"]
-    sky = np.clip((o["horizon"] - yy) / (90 * K), 0, 1)
-    disc = np.clip((1.04 - d) / 0.05, 0, 1); ring = np.exp(-((d - 1.05) / 0.05) ** 2) * 0.5
-    m = np.clip(disc * 0.95 + (1 - disc) * 0.72, 0, 1) * sky * k
-    return f * (1 - m[..., None]) + ring[..., None] * np.array([0.85, 0.80, 0.70]) * (sky * k * (0.8 + 0.2 * math.sin(tt * 9)))[..., None]
+    d = np.sqrt((xx - o["x"]) ** 2 + (yy - o["y"]) ** 2) / o["r"]; disc = np.clip((1.05 - d) / 0.05, 0, 1)
+    m = (disc * 0.96 + (1 - disc) * 0.80) * o["_m"] * k
+    ring = np.exp(-((d - 1.07) / 0.045) ** 2) * 0.75 + np.clip(1.0 - (d - 1.05) / 0.9, 0, 1) ** 3 * (d > 1.05) * 0.22
+    return f * (1 - m[..., None]) + (ring * k * (0.85 + 0.15 * math.sin(tt * 9)))[..., None] * np.array([0.88, 0.82, 0.70])
+
+def ripple(im, tt, o):
+    """Water: only the surface inside `box` shimmers sideways, stronger towards the viewer; what stands in it (`keep` polygon) stays."""
+    x0, y0, x1, y1 = [int(v) for v in o["box"]]; H_, W_ = im.shape[:2]; y1, x1 = min(H_, y1), min(W_, x1)
+    if "_m" not in o:
+        m = np.ones((H_, W_), np.float32)
+        if o.get("area"): m = poly_mask(im.shape, o["area"], 4)
+        if o.get("keep"): m = m * (1 - cv2.dilate(poly_mask(im.shape, o["keep"], 3), np.ones((int(9 * K) | 1,) * 2, np.uint8)))
+        o["_m"] = m[y0:y1, x0:x1]
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); u = np.clip((yy - y0) / (y1 - y0), 0, 1)
+    dx = (np.sin(yy / (7 * K) + tt * 3.1) + 0.6 * np.sin(yy / (3.1 * K) - tt * 4.3 + xx / (90 * K))) * o.get("amp", 3.0) * K * (0.3 + 0.7 * u) * np.clip(u / 0.05, 0, 1) * o["_m"]
+    out = im.copy(); out[y0:y1, x0:x1] = cv2.remap(im, xx + dx.astype(np.float32), yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return out
+
+def lid_warp(im, o, c):
+    """One big eye close up: the real upper lid, skin and lashes, slides down over the eyeball (a drawn grey lid would look false
+    this near). crease: the fold above the lid, upper / lower: the two lid lines; the skin between crease and upper line stretches."""
+    if c <= 0.005: return im
+    L = lambda n: np.array(sorted(o[n]), np.float32)
+    cr, up, lo = L("crease"), L("upper"), L("lower"); x0, x1 = int(max(0, up[0, 0])), int(min(im.shape[1], up[-1, 0]))
+    xs = np.arange(x0, x1, dtype=np.float32); yc = np.interp(xs, cr[:, 0], cr[:, 1]); yu = np.interp(xs, up[:, 0], up[:, 1]); yl = np.interp(xs, lo[:, 0], lo[:, 1])
+    ye = yu + np.maximum(0, yl - yu) * c; Y0, Y1 = int(yc.min()) - 2, int(max(yl.max(), yu.max())) + 4
+    yy = np.arange(Y0, Y1, dtype=np.float32)[:, None] * np.ones((1, len(xs)), np.float32); xx = np.ones_like(yy) * xs[None]
+    sy = np.where((yy > yc) & (yy < ye), yc + (yy - yc) * (yu - yc) / np.maximum(ye - yc, 1), yy).astype(np.float32)
+    w = cv2.remap(im, xx, sy, cv2.INTER_LINEAR).astype(np.float32)
+    sh = np.clip(1 - (yy - ye) / (16 * K), 0, 1) * (yy >= ye) * (yy < yl) * min(1.0, c * 4) * 0.55      # the lid's shadow on the eyeball
+    on = np.clip((yy - yc) / np.maximum(ye - yc, 1), 0, 1) * (yy < ye) * c * 0.16                         # a lowered lid is a little darker
+    out = im.copy(); out[Y0:Y1, x0:x1] = np.clip(w * (1 - np.maximum(sh, on))[..., None], 0, 255).astype(np.uint8)
+    return out
+
+def flame(img, tt, o):
+    """A living candle flame drawn over the still one: x, y = the wick, h = height."""
+    x, y, h = o["x"], o["y"], o["h"] * (1 + 0.07 * math.sin(tt * 11) * math.sin(tt * 4.7))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)      # hide the drawn flame first
+    d.ellipse([x - 0.42 * h, y - 0.95 * h, x + 0.42 * h, y - 0.02 * h], fill=(34, 36, 42, 255)); img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.10 * h)))
+    sw_ = 0.16 * math.sin(tt * 2.3) + 0.07 * math.sin(tt * 7.1)
+    for f_, col, bl in ((1.0, (255, 214, 150, 225), 0.035), (0.68, (255, 247, 226, 255), 0.02)):
+        L_, R_ = [], []
+        for j in range(25):
+            k = j / 24; w_ = 0.21 * h * f_ * math.sin(math.pi * min(1, k ** 0.62)) ** 1.1 * (1 - 0.25 * k); cx = x + sw_ * h * f_ * k * k
+            L_.append((cx - w_, y - h * f_ * k)); R_.append((cx + w_, y - h * f_ * k))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).polygon(L_ + R_[::-1], fill=col); img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(bl * h)))
+    ImageDraw.Draw(img).line([x, y, x + 0.03 * h, y - 0.16 * h], fill=(20, 18, 18, 255), width=max(1, int(1.6 * K)))
+
+def photons(img, tt, o):
+    """Light on its way: bright specks fly in a narrow beam from `from` to `to` (a pupil) and vanish there."""
+    r2 = np.random.default_rng(o.get("seed", 3)); (x0, y0), (x1, y1) = o["from"], o["to"]; dx, dy = x1 - x0, y1 - y0; n_ = math.hypot(dx, dy)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); w_ = o.get("width", 46) * K
+    d.polygon([(x0 - dy / n_ * w_, y0 + dx / n_ * w_), (x0 + dy / n_ * w_, y0 - dx / n_ * w_), (x1, y1)], fill=(255, 244, 214, 58))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(10 * K)))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for _ in range(o.get("n", 34)):
+        k = (tt * o.get("speed", 0.42) * r2.uniform(0.8, 1.25) + r2.random()) % 1; off = r2.uniform(-0.8, 0.8) * w_ * (1 - k)
+        x, y = x0 + dx * k - dy / n_ * off, y0 + dy * k + dx / n_ * off; r = r2.uniform(1.6, 3.6) * K; a = int(255 * min(1, k * 6) * min(1, (1 - k) * 7)); t_ = 0.035
+        d.line([x, y, x - dx * t_, y - dy * t_], fill=(255, 238, 200, a // 2), width=max(1, int(r))); d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 250, 232, a))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.8 * K)))
 
 def twinkle(img, tt, o):
     """Stars flicker: small bright points inside the box, each with its own rhythm."""
@@ -407,7 +468,7 @@ def lids(im, tones, eyes, c):
     return out
 
 # ---------------- scenes with puppet-warp movers ----------------
-GEOM = {"upper", "lower", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather", "spots", "foot", "rx", "ry", "horizon"}
+GEOM = {"upper", "lower", "crease", "poly", "ellipse", "pivot", "x", "y", "r", "h", "top", "height", "box", "feather", "spots", "foot", "rx", "ry", "sky", "keep", "area", "from", "to"}
 def scaled(d, k):
     """Coordinates in a scene file are written for a 768 px wide picture; scale them to the real picture."""
     if isinstance(d, dict):
@@ -535,6 +596,7 @@ ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "
                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "19", "-maxrate", "9000k", "-bufsize", "18000k", "-preset", "slow", "-c:a", "aac", "-b:a", "192k",
                        "-af", "loudnorm=I=-14:TP=-1.5", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
 CUTS = [cane_t] + [s_["t0"] for s_ in spec["scenes"]]
+CUTS += [s_["t0"] + o_["show"] for s_ in spec["scenes"] for o_ in s_.get("objects", []) if o_.get("show")]   # the entity jumps nearer: a TV glitch hides it
 SCAN = (1 - 0.10 * ((np.arange(H) % 3) == 0)).astype(np.float32)[:, None, None]
 YS = np.arange(H, dtype=np.float32)[:, None, None]
 glitch_until = -1.0
@@ -646,6 +708,8 @@ for i in range(int(T * FPS)):
             img = S["warper"].warp(base, [(mv, p_) for _n, mv, p_ in scene_moves(sc, S["movers"], tt, K)])
         for o in sc["objects"]:
             if o["kind"] == "spin": img = spin_region(img, tt, o)
+            if o["kind"] == "ripple": img = ripple(img, tt, o)
+            if o["kind"] == "lid_warp": img = lid_warp(img, o, blink_curve(tt, o.get("times", [1.0]), 0.14, 0.16, 0.30))
         f = pale(img.astype(np.float32) / 255, tuple(sc.get("tint", (0.8, 0.84, 0.94))))
         for o in sc["objects"]:
             if o["kind"] == "clouds": f = clouds(f, tt, o)
@@ -668,9 +732,14 @@ for i in range(int(T * FPS)):
             elif obj["kind"] == "ember_eyes":
                 ember_eyes(pil, tt, obj["spots"], obj.get("at", 0.6))
             elif obj["kind"] == "entity":
-                scene_entity(pil, tt, obj["foot"], obj["scale"], obj.get("at", 0.6))
+                if obj.get("show", -9) <= tt < obj.get("hide", 1e9):   # two of them, one after the other: it was far, now it stands near
+                    scene_entity(pil, tt, obj["foot"], obj["scale"], obj.get("at", 0.6))
             elif obj["kind"] == "lamp_off":
                 lamp_off(pil, tt, obj["x"], obj["y"], obj["r"], obj.get("at", 1.2), obj.get("power", 120), obj.get("dark", 0.86))
+            elif obj["kind"] == "flame":
+                flame(pil, tt, obj)
+            elif obj["kind"] == "photons":
+                photons(pil, tt, obj)
             elif obj["kind"] == "twinkle":
                 twinkle(pil, tt, obj)
             elif obj["kind"] == "sparks":
