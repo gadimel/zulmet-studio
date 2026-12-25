@@ -304,6 +304,18 @@ def lid_warp(im, o, c):
     out = im.copy(); out[Y0:Y1, x0:x1] = np.clip(w * (1 - np.maximum(sh, on))[..., None], 0, 255).astype(np.uint8)
     return out
 
+def glint(img, tt, o):
+    """A band of light slides across a mirror's glass (an ellipse x, y, rx, ry) once every `period` seconds."""
+    u = ((tt - o.get("start", 0)) % o.get("period", 3.2)) / 1.5
+    if not 0 <= u <= 1: return
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).ellipse([o["x"] - o["rx"], o["y"] - o["ry"], o["x"] + o["rx"], o["y"] + o["ry"]], fill=255)
+    b = Image.new("L", img.size, 0); d = ImageDraw.Draw(b); c = o["x"] - 2.2 * o["rx"] + 4.4 * o["rx"] * u; s_ = 0.9 * o["rx"]
+    for off, w_, a in ((0, 0.34, 105), (0.55, 0.10, 80)):
+        q = c - off * o["rx"]; ww = w_ * o["rx"]
+        d.polygon([(q - ww + s_, o["y"] - o["ry"]), (q + ww + s_, o["y"] - o["ry"]), (q + ww - s_, o["y"] + o["ry"]), (q - ww - s_, o["y"] + o["ry"])], fill=a)
+    b = np.asarray(b.filter(ImageFilter.GaussianBlur(7 * K))).astype(np.float32) * np.asarray(m.filter(ImageFilter.GaussianBlur(2 * K))).astype(np.float32) / 255
+    lay = Image.new("RGBA", img.size, (240, 244, 255, 0)); lay.putalpha(Image.fromarray(b.astype(np.uint8))); img.alpha_composite(lay)
+
 def flame(img, tt, o):
     """A living candle flame drawn over the still one: x, y = the wick, h = height."""
     x, y, h = o["x"], o["y"], o["h"] * (1 + 0.07 * math.sin(tt * 11) * math.sin(tt * 4.7))
@@ -736,6 +748,8 @@ for i in range(int(T * FPS)):
                     scene_entity(pil, tt, obj["foot"], obj["scale"], obj.get("at", 0.6))
             elif obj["kind"] == "lamp_off":
                 lamp_off(pil, tt, obj["x"], obj["y"], obj["r"], obj.get("at", 1.2), obj.get("power", 120), obj.get("dark", 0.86))
+            elif obj["kind"] == "glint":
+                glint(pil, tt, obj)
             elif obj["kind"] == "flame":
                 flame(pil, tt, obj)
             elif obj["kind"] == "photons":
