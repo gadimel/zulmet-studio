@@ -1,0 +1,93 @@
+{
+ "style": "",
+ "looks": [
+  {
+   "id": "A2A-projector",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man sitting alone in a dark room seen from behind, watching an old film projector with two big round film reels in side view, a beam of light with dust goes from the projector to a small white screen, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "A2B-window",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man standing in a dark room seen from behind, looking out of a tall window at an old city street in daylight, long curtains on both sides, a big old pendulum clock on the wall beside him, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "B3A-eye",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, extreme close-up of one single human eye wide open, detailed iris and round pupil, a thin ray of light coming from the left into the pupil, eyelashes, skin texture, dark shadows around, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "B3B-profile",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up side profile of a man's face with open eye, a narrow beam of light with dust particles coming from the left straight into his eye, black background, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "C4A-moon",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a lonely man standing on a rooftop at night seen from behind, looking up at a gigantic detailed full moon with craters that fills the upper half of the picture, chimneys, dark sky, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "C4B-moon",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a gigantic detailed full moon with craters in a black sky above a calm lake at night, a small man in a rowing boat looks up at it, reflection of moonlight on the water, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "D5A-sun",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a big round blazing sun with rays in the upper part of the sky above an old town square, people walking calmly in bright daylight, long shadows on the ground, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "D5B-sun",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a huge round sun with flames in the black sky at the top, below it a lonely farmer working in a wide wheat field lit by bright sunlight, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "E6A-galaxy",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a huge spiral galaxy seen at an angle in a black starry sky in the upper half, a small man standing beside a telescope on a dark hill below looks up at it, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "E6B-galaxy",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a big face-on spiral galaxy with a bright core and many stars in a black night sky filling the upper two thirds, below it a dark empty hill with one bare tree, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "F7A-wild",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, prehistoric savanna at night under a sky full of stars, a sabre-toothed cat stands on a rock in the foreground looking at the viewer, ancient elephants far behind, tall grass, no people, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "F7B-wild",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, prehistoric landscape at night, a herd of ancient mammoths walking through tall grass, volcano with smoke on the horizon, sky full of stars, no people, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "G8A-mirror",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man standing close to an old oval mirror on a wall, seen from behind over his shoulder, his serious face clearly visible in the mirror looking back at him, dark room, side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "G8B-mirror",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man looking at his own face in a tall old mirror with a wooden frame, side view, man on the left and his reflection on the right face each other, dark room, side light, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "H9A-mother",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up portrait of a kind elderly woman sitting at a table facing the viewer, soft tired eyes open, headscarf, one burning candle in front of her, dark room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "H9B-love",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up portrait of a young woman sitting across a small table facing the viewer, gentle sad eyes open, one burning candle in front of her, dark room, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "I10A-knock",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, close-up of a man's closed fist knocking on an old wooden door, sleeve of a coat, warm light coming from under the door and from the keyhole, anatomically correct hand, dark hallway, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "I10B-door",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, a man in a coat standing at the open door of an old house at night, an elderly woman in the bright doorway opens her arms to him, light falls on the ground, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "J11A-hall",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, view into a dark empty old bedroom at night, an open door in the middle of the back wall leads into a black empty corridor, bed on the side, moonlight on the wooden floor, nobody there, realistic proportions, graphic novel, serious, eerie"
+  },
+  {
+   "id": "J11B-mirror",
+   "prompt": "black and white ink illustration with crosshatching on old creased paper, an empty dark old room with one very large tall standing mirror in the middle, the mirror glass is black and empty, wooden floor, moonlight from a window, nobody there, realistic proportions, graphic novel, serious, eerie"
+  }
+ ],
+ "seeds": [
+  5,
+  23,
+  41
+ ],
+ "width": 768,
+ "height": 1344,
+ "steps": 8
+}
